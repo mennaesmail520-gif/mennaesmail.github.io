@@ -4,11 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The Language Library: phonetics, phonology, literature, usage, cultural studies, criticism, morphology, syntax, semantics, pragmatics, translation and a dictionary, for students of English.">
+<meta name="theme-color" content="#f7f4ec">
 <title>The Language Library — Menna Ismail</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
   <script type="module" crossorigin src="/library/assets/index-CLLxY4ch.js"></script>
   <link rel="stylesheet" crossorigin href="/library/assets/index-ar1lHu_z.css">
+  <link rel="stylesheet" href="/assets/library-theme.css">
 </head>
-<body>
-<div id="root"></div>
+<body class="is-library">
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/">Menna Ismail<span class="brand-ar" lang="ar" dir="rtl">منة إسماعيل</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="/#about">About</a><a href="/#translation">Translation</a><a href="/#teaching">Teaching</a>
+      <a href="/library/" aria-current="true">Library</a><a href="/dictionary/">Dictionary</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" id="menu-open" aria-expanded="false" aria-controls="site-index">
+      <span class="bars" aria-hidden="true"><i></i><i></i></span>Index
+    </button>
+  </div>
+</header>
+
+<div class="index-overlay" id="site-index" hidden>
+  <div class="index-top">
+    <span class="brand">Menna Ismail</span>
+    <button class="index-close" type="button" id="menu-close">Close</button>
+  </div>
+  <ul class="index-list">
+    <li><a href="/#about"><span class="n">01</span>About</a></li>
+    <li><a href="/#translation"><span class="n">02</span>Translation</a></li>
+    <li><a href="/#teaching"><span class="n">03</span>Teaching</a></li>
+    <li><a href="/library/"><span class="n">04</span>The Language Library</a></li>
+    <li><a href="/dictionary/"><span class="n">05</span>Dictionary</a></li>
+    <li><a href="/#contact"><span class="n">06</span>Contact</a></li>
+  </ul>
+  <p class="index-foot"><a href="mailto:mennaesmail520@gmail.com">mennaesmail520@gmail.com</a></p>
+</div>
+
+<main class="library-main">
+  <div id="root"></div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div>
+        <p class="foot-name">Menna Ismail</p>
+        <p class="foot-ar" lang="ar" dir="rtl">منة إسماعيل</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#translation">Translation</a></li>
+        <li><a href="/library/">Library</a></li>
+        <li><a href="/dictionary/">Dictionary</a></li>
+        <li><a href="mailto:mennaesmail520@gmail.com">Email</a></li>
+      </ul>
+    </div>
+    <div class="foot-rule"></div>
+    <p class="foot-note">Built from <a href="https://en.wiktionary.org/" target="_blank" rel="noreferrer">Wiktionary</a> through the Wiktextract extract published by <a href="https://kaikki.org/dictionary/English/" target="_blank" rel="noreferrer">kaikki.org</a>. That data is available under Wiktionary&rsquo;s own licences, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA</a> and GFDL, and this page uses it under CC BY-SA; the extractor itself is MIT. Nothing is taken from a commercial dictionary.</p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
