@@ -123,3 +123,45 @@ body.is-library:has(.present) .app-card{
   .app-card{margin:10px 10px 24px;padding:18px 16px 26px;border-radius:12px}
   .app-header-title{margin-bottom:12px}
 }
+
+/* The verse: set like a title page, not decorated. A double hairline on warm
+   paper, the Uthmani text centred with room to breathe, and the surah line
+   under a short rule. Nothing else on the page is framed, so the frame alone
+   marks it as the opening. */
+.course-verse{
+  position:relative;
+  max-width:min(660px,100%);
+  margin:clamp(16px,3vw,26px) auto clamp(20px,3.4vw,30px);
+  padding:clamp(22px,5vw,34px) clamp(16px,4.6vw,42px) clamp(16px,3.6vw,26px);
+  border:1px solid #e2dbca;
+  border-radius:2px;
+  background:#fcfaf3;
+  box-shadow:0 1px 0 #fff inset,0 20px 44px -38px rgb(23 20 31 / .5);
+}
+.course-verse::before{
+  content:"";position:absolute;inset:7px;border:1px solid #efe8d7;border-radius:1px;pointer-events:none;
+}
+.course-verse-text{
+  font-size:clamp(17px,4.4vw,23px);
+  line-height:2.15;
+  color:#1b1720;
+  max-width:34ch;
+  margin-inline:auto;
+}
+.course-verse figcaption{
+  position:relative;
+  margin-top:clamp(12px,2.4vw,16px);
+  padding-top:clamp(11px,2.2vw,14px);
+  font-family:var(--font-text);
+  font-size:.78rem;
+  letter-spacing:0;
+  color:#7d7988;
+}
+.course-verse figcaption::before{
+  content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:36px;height:1px;background:#d9d2c0;
+}
+@media print{
+  .course-verse{max-width:150mm;border-color:#cfc7b4}
+  .course-verse::before{border-color:#e6dfcd}
+}
