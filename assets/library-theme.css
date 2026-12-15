@@ -6,8 +6,16 @@
    the page on paper, and carries the purple through its accents.
    ============================================================ */
 
-/* the sheet: the app reads as a printed page resting on the dark site */
+/* the sheet: the app reads as a printed page resting on the dark site.
+   The paper is restated here for the way the Library is actually read: a
+   phone, at night, for a long sitting. #f5f2ea sits at L*95, which glows next
+   to a #0a0a0d site; this is the same warm paper taken down to L*91, with the
+   greys that ride on it re-cut so nothing loses contrast (secondary text
+   4.7:1, hairlines still visible). White stays white: the bundle's reading
+   cards, controls and diagram stages are white by construction, so the sheet
+   is the one surface that can be toned without turning them into tiles. */
 body.is-library{background:var(--ground);font-family:var(--font-text);color:var(--text)}
+body.is-library{--sheet:#ece5d5}
 .library-main{display:block}
 .app-card{
   max-width:1120px;
@@ -26,10 +34,10 @@ body.is-library{background:var(--ground);font-family:var(--font-text);color:var(
   --ds-page:var(--sheet);
   --ds-ink:#17141f;
   --ds-ink-2:#3c3946;
-  --ds-ink-3:#6b6777;
-  --ds-ink-4:#8b8797;
-  --ds-muted:#6b6777;
-  --ds-hairline:#ded8c9;
+  --ds-ink-3:#67626f;
+  --ds-ink-4:#7d7989;
+  --ds-muted:#67626f;
+  --ds-hairline:#d9d2c0;
   --ds-hover:rgb(110 85 219 / .07);
   --ds-teal:#4a35b8;
   --ds-success-wash:rgb(110 85 219 / .1);
@@ -71,7 +79,7 @@ body.is-library{background:var(--ground);font-family:var(--font-text);color:var(
 }
 .course-picker button::before{
   counter-increment:tab;content:counter(tab,decimal-leading-zero);
-  font-size:.63rem;font-weight:500;letter-spacing:.1em;color:#8b8797;
+  font-size:.63rem;font-weight:500;letter-spacing:.1em;color:#7d7989;
   font-variant-numeric:tabular-nums;flex:none;
 }
 .course-picker button:hover{background:rgb(110 85 219 / .05);color:#17141f}
@@ -83,7 +91,7 @@ body.is-library{background:var(--ground);font-family:var(--font-text);color:var(
 .search-field{min-height:48px;border-radius:8px;background:#fbf9f3;border-color:#ded8c9}
 .search-field:focus-within{border-color:#6e55db;box-shadow:0 0 0 3px rgb(110 85 219 / .14)}
 .search-field input{font-family:var(--font-read);font-size:1.02rem;color:#17141f}
-.search-field input::placeholder{color:#8b8797;font-style:italic}
+.search-field input::placeholder{color:#7d7989;font-style:italic}
 .search-icon{color:#4a35b8}
 .search-panel{border-radius:8px;border-color:#ded8c9;background:#fbf9f3;box-shadow:0 24px 60px -20px rgb(23 20 31 / .3)}
 .search-label{font-family:var(--font-display);font-size:1rem;font-weight:400;color:#17141f}
@@ -96,6 +104,11 @@ body.is-library{background:var(--ground);font-family:var(--font-text);color:var(
 }
 .course-present:hover{background:#17141f;border-color:#17141f;color:var(--sheet)}
 .course-present:focus-visible{outline:2px solid #4a35b8;outline-offset:3px}
+
+/* Two sections carry their own greys rather than reading the tokens above,
+   so they move with the paper too. */
+.is-library .rp-send-note,.is-library .rp-status,.is-library .rp-empty-note,.is-library .rp-meta,.is-library .wp-check-lede{color:#67626f}
+.is-library .rp-shelf,.is-library .wp-does,.is-library .wp-check{border-color:#d9d2c0}
 
 /* section heads inside the Library */
 .is-library .file-title{font-family:var(--font-display);font-weight:400;font-size:clamp(1.45rem,3vw,1.95rem);line-height:1.1;letter-spacing:-.03em;color:#17141f}

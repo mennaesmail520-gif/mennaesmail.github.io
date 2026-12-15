@@ -120,6 +120,15 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .site-nav a:hover::after,.site-nav a:focus-visible::after,.site-nav a[aria-current="true"]::after{transform:scaleX(1)}
 .site-nav a[aria-current="true"]{color:var(--text)}
 
+/* section marks: one family, drawn on a 24 grid at a single 1.5 weight, sized to
+   the cap height of the label rather than to the line box */
+.site-nav a{display:inline-flex;align-items:center;gap:7px}
+.ico{flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.site-nav .ico{width:15px;height:15px;margin-top:-1px}
+/* below 1000 the header has only ~35px of slack: the marks would push the
+   brand onto two lines, so there the labels stand alone as before */
+@media (max-width:999px){.site-nav .ico{display:none}}
+
 .menu-btn{
   display:none;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);
   border-radius:6px;padding:9px 13px;cursor:pointer;color:var(--text-2);
@@ -150,6 +159,12 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 }
 .index-list a:hover{color:var(--purple-soft);padding-left:8px}
 .index-list .n{font-family:var(--font-text);font-size:.67rem;letter-spacing:.14em;color:var(--text-3);font-variant-numeric:tabular-nums}
+/* the same marks in the full-screen index: after the number, on the baseline,
+   and pulled tight so they cost the display type as little measure as possible.
+   Under 360 there is no room left for them without wrapping the longest label. */
+.index-list .ico{width:.72em;height:.72em;margin-inline:-6px;color:var(--text-3)}
+@media (max-width:359px){.index-list .ico{display:none}}
+.index-list a:hover .ico,.index-list a:focus-visible .ico{color:var(--purple-soft)}
 .index-foot{margin-top:auto;padding-top:28px;font-family:var(--font-text);font-size:.78rem;color:var(--text-3);letter-spacing:.02em}
 .index-foot a{color:var(--text-2)}
 
