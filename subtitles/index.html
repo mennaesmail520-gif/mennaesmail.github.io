@@ -12,6 +12,7 @@
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/subtitles/sub.css">
+<link rel="stylesheet" href="/assets/translate.css">
 </head>
 <body class="is-sub">
 <header class="site-head">
@@ -48,8 +49,18 @@
   <div class="sub-intro">
     <p class="sub-kicker">Subtitling</p>
     <h1 class="sub-title">The film on one side, the lines on the other.</h1>
-    <p class="sub-lede">Open the video and its subtitle file. The timed lines run down the left with your Arabic beside each one, and the film plays on the right while you work, so you hear the speaker and see what the scene is doing.</p>
+    <p class="sub-lede">Open the video and its subtitle file. The timed lines run down the left with your translation beside each one, and the film plays on the right while you work, so you hear the speaker and see what the scene is doing. No subtitle file? The film's own sound track can make a first draft of the lines.</p>
     <p class="sub-note">Everything runs in this browser. <b>The video is never uploaded:</b> it opens from your own device and stays there, so no one else can see the film or the translation. Export the subtitle file when you are done, and back the work up if you would hate to lose it.</p>
+
+    <div class="pair-bar" id="pair-bar">
+      <span class="pair-kicker">Languages</span>
+      <label class="pair-field"><span class="pair-label">From</span><select class="pair-sel" id="pair-src" aria-label="Source language"></select></label>
+      <span class="pair-arrow" aria-hidden="true">&rarr;</span>
+      <label class="pair-field"><span class="pair-label">To</span><select class="pair-sel" id="pair-tgt" aria-label="Target language"></select></label>
+      <p class="pair-note" id="pair-note"></p>
+    </div>
+
+    <p class="tool-cross">Working on a document? <a href="/cat/">Open the CAT workspace</a> &mdash; it shares this memory and this term list, sentence for sentence.</p>
   </div>
 
   <div class="sub-shell" id="shell" hidden>
@@ -60,12 +71,14 @@
           <input class="sub-file-name" id="file-name" type="text" autocomplete="off" spellcheck="false" aria-label="Project name" placeholder="Untitled subtitles">
         </div>
         <span class="sub-saved" id="saved" aria-live="polite">Saved</span>
+        <span class="sub-timing" id="timing-src" title="Where the times came from">Times: from the file</span>
         <span class="sub-count" id="count"><b>0</b> / 0 translated</span>
       </div>
       <div class="sub-actions">
         <button class="sub-btn sub-btn--go" type="button" id="btn-subs">Subtitles</button>
         <button class="sub-btn" type="button" id="btn-video">Video</button>
         <button class="sub-btn" type="button" id="btn-timing">Timing</button>
+        <button class="sub-btn" type="button" id="btn-auto" title="Transcribe the film's sound track into timed lines">Make subtitles</button>
         <button class="sub-btn" type="button" id="btn-projects">Projects</button>
         <button class="sub-btn" type="button" id="btn-export">Export</button>
         <button class="sub-btn sub-btn--quiet" type="button" id="btn-next" aria-label="Go to the next line without Arabic">Next open</button>
@@ -105,6 +118,18 @@
             <span class="stage-spacer"></span>
             <span class="cue-now" id="cue-now">line 0 / 0</span>
           </div>
+          <div class="wave-wrap" id="wave-wrap" hidden>
+            <div class="wave-top">
+              <span class="wave-label">The sound track, with your lines on it</span>
+              <span class="wave-tools">
+                <button class="tog tog--icon" type="button" id="wave-in" aria-label="Zoom in" title="Zoom in">&minus;</button>
+                <button class="tog tog--icon" type="button" id="wave-out" aria-label="Zoom out" title="Zoom out">+</button>
+                <button class="tog" type="button" id="wave-all" title="Show the whole film">Whole film</button>
+              </span>
+            </div>
+            <canvas class="wave" id="wave" height="72" aria-label="The sound track of the film, with the cue boundaries on it. Drag an edge of the selected line to move its in or out point."></canvas>
+            <p class="wave-hint" id="wave-hint">Click the wave to jump there. Select a line and drag either edge to move its in or out point.</p>
+          </div>
         </div>
         <p class="stage-hint"><kbd>Space</kbd> play or pause · <kbd>Enter</kbd> in a line moves to the next untranslated · <kbd>Tab</kbd> jumps between lines · clicking a line takes the film to it</p>
       </div>
@@ -129,9 +154,11 @@
       </label>
     </div>
     <div class="paste-row">
+      <button class="sub-btn sub-btn--go" type="button" id="btn-auto2">Make subtitles from the video</button>
       <button class="sub-btn" type="button" id="btn-paste">Paste subtitle text instead</button>
       <button class="sub-btn" type="button" id="btn-projects2">Open a saved project</button>
     </div>
+    <p class="auto-hint">No .srt? The film's sound track can be read here and turned into timed lines to work from. It is a rough first pass, and it is explained before it starts.</p>
   </div>
 
   <noscript><p class="sub-note">This page needs JavaScript. Everything stays in your browser.</p></noscript>
@@ -154,7 +181,7 @@
       </ul>
     </div>
     <div class="foot-rule"></div>
-    <p class="foot-note">The subtitle file, your translation and your place in it are stored in this browser on this device. The video is never stored: after a reload, open the same video file again and the translation is still there. Clearing this site's data deletes the work, so use <b>Projects &rsaquo; Back up</b> to keep a copy.</p>
+    <p class="foot-note">The subtitle file, your translation and your place in it are stored in this browser on this device, and every finished line joins the memory shared with the CAT workspace. The video is never stored: after a reload, open the same video file again and the translation is still there. Clearing this site's data deletes the work, so use <b>Projects &rsaquo; Back up</b> to keep a copy.</p>
   </div>
 </footer>
 
@@ -194,6 +221,15 @@
     </div>
     <div class="sub-dlg-body">
       <p class="hint" style="margin-top:0">Each line's own in and out points sit under the line when it is the one playing. Here you can move every line at once, which is what you want when a whole file is early or late against the video.</p>
+      <div class="timing-src-row">
+        <span class="timing-src" id="timing-src-2">Times: from the file</span>
+        <label class="check"><input type="checkbox" id="lock-timing"> Lock the timings</label>
+      </div>
+      <p class="hint">A file that arrived with its own .srt already has the times the translator needs. Locked, they cannot be moved by a stray click, and only the words change.</p>
+      <div class="timing-snap">
+        <button class="sub-btn" type="button" id="snap-go">Snap every line to the speech</button>
+        <p class="hint" id="snap-status" aria-live="polite">Moves each in and out point to the nearest silence in the film, so no line starts in room tone or cuts a word. It needs the film open, and it changes the timings only.</p>
+      </div>
       <label class="field" style="margin-top:16px">
         <span class="field-label">Move every line by</span>
         <input class="input" id="shift-val" type="number" step="0.1" value="0.5" min="-600" max="600">
@@ -227,6 +263,40 @@
   </div>
 </dialog>
 
+<dialog class="sub-dlg" id="dlg-auto" aria-labelledby="h-auto">
+  <div class="sub-dlg-in">
+    <div class="sub-dlg-top">
+      <h2 id="h-auto">Make subtitles from the film</h2>
+      <button class="sub-x" type="button" data-close id="auto-close">Close</button>
+    </div>
+    <div class="sub-dlg-body">
+      <p class="hint" style="margin-top:0">For a film that arrived with no .srt. The sound track is read here on this device, and what is said comes back as timed lines you can then translate.</p>
+      <p class="hint" id="auto-file"></p>
+      <p class="hint" id="auto-model"></p>
+      <div class="auto-choice" id="auto-choice">
+        <label class="opt"><input type="radio" name="auto-size" value="base" checked><span><b>Better</b><span id="auto-size-base"></span></span></label>
+        <label class="opt"><input type="radio" name="auto-size" value="tiny"><span><b>Faster</b><span id="auto-size-tiny"></span></span></label>
+      </div>
+      <p class="hint" id="auto-estimate"></p>
+      <p class="hint warn" id="auto-warn" hidden></p>
+      <div class="auto-track"><i id="auto-bar"></i></div>
+      <p class="hint" id="auto-status" aria-live="polite"></p>
+      <div class="auto-note">
+        <b>This is a rough first pass, not a finished subtitle file.</b> The model is small enough to run in a browser, so it misses words, mishears names, and sometimes cuts a line in the wrong place. Listen to each line, correct the words and set the timings before you call anything finished. It saves you the timing, not the translation.
+      </div>
+      <p class="hint">The model downloads once and is then kept in this browser, so the next film works without a connection. Nothing about the film leaves the device.</p>
+      <p class="hint">Every line comes back with a time on each word, cut at the pauses, and then moved onto the nearest silence in the sound track. That is what makes the timing usable. It is still a draft: check the lines against the film, and drag any edge on the wave under the player.</p>
+    </div>
+    <div class="sub-dlg-foot">
+      <button class="sub-btn sub-btn--go" type="button" id="auto-go">Make subtitles</button>
+      <button class="sub-btn" type="button" id="auto-stop" hidden>Stop</button>
+      <button class="sub-btn sub-btn--quiet" type="button" id="auto-open-file">Choose a video file</button>
+    </div>
+  </div>
+</dialog>
+
+<input type="file" id="auto-pick" accept="video/mp4,video/webm,video/quicktime,video/x-matroska,video/*" hidden>
+
 <dialog class="sub-dlg" id="dlg-export" aria-labelledby="h-export">
   <div class="sub-dlg-in">
     <div class="sub-dlg-top">
@@ -236,10 +306,10 @@
     <div class="sub-dlg-body">
       <p class="hint" style="margin-top:0" id="export-count"></p>
       <div style="margin-top:16px">
-        <label class="opt"><input type="radio" name="exp" value="ar" checked><span><b>Arabic only, .srt</b><span>The finished subtitle file, numbered from 1, in the original timings. Opens in VLC, DaVinci and on a phone.</span></span></label>
-        <label class="opt"><input type="radio" name="exp" value="bi"><span><b>Bilingual, .srt</b><span>The English line and your Arabic in the same cue, English on top.</span></span></label>
-        <label class="opt"><input type="radio" name="exp" value="vtt"><span><b>Arabic only, .vtt</b><span>The same file as WebVTT, for the browser or a web player.</span></span></label>
-        <label class="opt"><input type="radio" name="exp" value="txt"><span><b>Text, side by side</b><span>Each cue as a pair, English then Arabic, with its timing. For a portfolio or a sample.</span></span></label>
+        <label class="opt"><input type="radio" name="exp" value="ar" checked><span><b id="exp-ar-label">Arabic only, .srt</b><span>The finished subtitle file, numbered from 1, in the original timings. Opens in VLC, DaVinci and on a phone.</span></span></label>
+        <label class="opt"><input type="radio" name="exp" value="bi"><span><b id="exp-bi-label">Bilingual, .srt</b><span>The source line and your translation in the same cue, the source on top.</span></span></label>
+        <label class="opt"><input type="radio" name="exp" value="vtt"><span><b id="exp-vtt-label">Arabic only, .vtt</b><span>The same file as WebVTT, for the browser or a web player.</span></span></label>
+        <label class="opt"><input type="radio" name="exp" value="txt"><span><b>Text, side by side</b><span>Each cue as a pair, source then translation, with its timing. For a portfolio or a sample.</span></span></label>
       </div>
       <p class="hint" id="export-status" aria-live="polite"></p>
     </div>

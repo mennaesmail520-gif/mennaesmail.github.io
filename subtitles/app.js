@@ -5,6 +5,11 @@
 
 import { parseSubs, toSRT, toVTT, toTXT, msToTc, cpsOf, readyCues, baseName } from './lib/srt.js';
 import * as store from './lib/store.js';
+import * as shared from '/assets/tm-store.js';
+import { termRegex, termMap, highlight, escapeHtml } from '../cat/lib/glossary.js';
+import { transcribeFile, cannotRun, modelFor, sizeInfo, SIZES, decodeAudio, audioIfReady } from './lib/whisper.js';
+import { Waveform, peaksFromMono } from './lib/waveform.js';
+import { snapCues } from './lib/timing.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -21,9 +26,61 @@ const state = {
   overlay: true,
   url: '',
   playhead: 0,
+  file: null,       // the video File, kept so the sound track can be read
+  pair: shared.getPair(),
+  auto: null,       // the running transcription, if any
+  timingFrom: 'file',   // 'file' | 'auto' | 'edited'
+  lock: false,          // the file's own timings, protected from a stray click
+  size: 'base',         // which speech model
+  wave: null,           // the waveform under the player
+  sound: null,          // the decoded sound track, once it is ready
 };
 
 const rows = new Map(); // index -> { row, area, tc, flag, state }
+
+const srcDir = () => shared.dirOf(state.pair.src);
+const tgtDir = () => shared.dirOf(state.pair.tgt);
+const srcName = () => shared.langName(state.pair.src);
+const tgtName = () => shared.langName(state.pair.tgt);
+let gRe = termRegex(shared.terms(state.pair.key));
+let gMap = termMap(shared.terms(state.pair.key));
+
+function refreshGloss() {
+  const list = shared.terms(state.pair.key);
+  gRe = termRegex(list);
+  gMap = termMap(list);
+}
+
+/* Switching the pair keeps the words she has written and changes only which
+   memory and which terms are offered. */
+function choosePair(src, tgt, opts) {
+  if (src === state.pair.src && tgt === state.pair.tgt) { syncPairBar(); return; }
+  const written = state.cues.filter((c) => (c.tgt || '').trim()).length;
+  if (written && (!opts || !opts.quiet)) {
+    const ok = window.confirm('Switch this project to ' + shared.langName(src) + ' to ' + shared.langName(tgt)
+      + '? The ' + written + ' line' + (written === 1 ? '' : 's') + ' already written stay as they are, and the memory and terms change to the new pair.');
+    if (!ok) { syncPairBar(); return; }
+  }
+  shared.setPair(src, tgt);
+  state.pair = shared.getPair();
+  refreshGloss();
+  syncPairBar();
+  if (state.cues.length) { render(); paint(); paintOverlay(); }
+  toast('Now working ' + srcName() + ' to ' + tgtName() + '.');
+}
+
+function syncPairBar() {
+  const s = $('pair-src');
+  const t = $('pair-tgt');
+  if (!s || !t) return;
+  s.innerHTML = shared.LANGS.map((l) => '<option value="' + l.code + '"' + (l.code === state.pair.src ? ' selected' : '') + '>' + l.name + '</option>').join('');
+  t.innerHTML = shared.LANGS.map((l) => '<option value="' + l.code + '"' + (l.code === state.pair.tgt ? ' selected' : '') + '>' + l.name + '</option>').join('');
+  const note = $('pair-note');
+  if (note) {
+    const n = shared.entries(state.pair.key).length;
+    note.textContent = n + ' segment' + (n === 1 ? '' : 's') + ' in the shared memory for this pair. A sentence you confirm here or in the CAT workspace comes back in both.';
+  }
+}
 
 /* ---------- the project ---------- */
 
@@ -32,6 +89,9 @@ function projectRecord() {
     key: state.key,
     name: state.name,
     videoName: state.videoName,
+    pair: { src: state.pair.src, tgt: state.pair.tgt },
+    timingFrom: state.timingFrom,
+    lock: state.lock,
     cues: state.cues.map((c) => ({ start: c.start, end: c.end, src: c.src, tgt: c.tgt || '' })),
     at: Date.now(),
   };
@@ -60,8 +120,16 @@ function openProject(key) {
   state.videoName = p.videoName || '';
   state.cues = p.cues.map((c) => ({ start: +c.start || 0, end: +c.end || 0, src: c.src || '', tgt: c.tgt || '' }));
   state.orig = state.cues.map((c) => ({ start: c.start, end: c.end }));
+  state.timingFrom = p.timingFrom || 'file';
+  state.lock = !!p.lock;
   state.active = -1;
   state.playhead = p.playhead || 0;
+  if (p.pair && p.pair.src && p.pair.tgt) {
+    shared.setPair(p.pair.src, p.pair.tgt);
+    state.pair = shared.getPair();
+    refreshGloss();
+  }
+  syncPairBar();
   showWorkspace();
   render();
   paint();
@@ -74,7 +142,7 @@ function openProject(key) {
   return true;
 }
 
-function newProject(fileName, cues) {
+function newProject(fileName, cues, opts) {
   let key = fileName || 'subtitles.srt';
   const existing = store.getProject(key);
   if (existing) {
@@ -85,6 +153,8 @@ function newProject(fileName, cues) {
       state.name = existing.name || baseName(key);
       state.videoName = existing.videoName || '';
       state.orig = cues.map((c) => ({ start: c.start, end: c.end }));
+      state.timingFrom = (opts && opts.timingFrom) || existing.timingFrom || 'file';
+      state.lock = opts && opts.timingFrom ? false : !!existing.lock;
       state.active = -1;
       state.playhead = existing.playhead || 0;
       showWorkspace();
@@ -107,11 +177,14 @@ function newProject(fileName, cues) {
   state.name = baseName(key);
   state.cues = cues.map((c) => ({ start: c.start, end: c.end, src: c.src, tgt: '' }));
   state.orig = cues.map((c) => ({ start: c.start, end: c.end }));
+  state.timingFrom = (opts && opts.timingFrom) || 'file';
+  state.lock = !!(opts && opts.lock);
   state.active = -1;
   state.playhead = 0;
   showWorkspace();
   render();
   paint();
+  paintTiming();
   $('file-name').value = state.name;
   save(true);
 }
@@ -121,6 +194,87 @@ function showWorkspace() {
   $('shell').hidden = false;
   measureBar();
   updateTime();
+}
+
+/* ---------- where the times came from ---------- */
+
+function timingLabel() {
+  if (state.timingFrom === 'auto') return 'Times: from the sound track';
+  if (state.timingFrom === 'edited') return 'Times: edited by hand';
+  return 'Times: from the file';
+}
+
+function paintTiming() {
+  const label = timingLabel();
+  const a = $('timing-src');
+  if (a) {
+    a.textContent = label;
+    a.dataset.kind = state.timingFrom;
+    a.title = state.lock
+      ? 'The timings are locked, so only the words can change.'
+      : 'Where the times came from. Open Timing to lock them or snap them to the speech.';
+  }
+  const b = $('timing-src-2');
+  if (b) { b.textContent = label; b.dataset.kind = state.timingFrom; }
+  const lock = $('lock-timing');
+  if (lock) lock.checked = !!state.lock;
+  const wrap = $('wave-wrap');
+  if (wrap) wrap.hidden = !(state.cues.length || state.sound);
+}
+
+/* The film's sound track, decoded once, shared by the wave and the model. */
+async function ensureSound() {
+  if (!state.file) return null;
+  if (state.sound) return state.sound;
+  const ready = audioIfReady(state.file);
+  if (ready) { state.sound = ready; drawWave(); return ready; }
+  try {
+    const sound = await decodeAudio(state.file);
+    state.sound = sound;
+    drawWave();
+    return sound;
+  } catch (err) {
+    const hint = $('wave-hint');
+    if (hint) hint.textContent = 'The sound track of this file could not be read here, so there is no wave to draw. The lines and their timings still work.';
+    return null;
+  }
+}
+
+function drawWave() {
+  if (!state.wave || !state.sound) return;
+  const peaks = peaksFromMono(state.sound.mono, 2400);
+  state.wave.setData(peaks, Math.round(state.sound.duration * 1000));
+  state.wave.setCues(state.cues, state.active);
+  const hint = $('wave-hint');
+  if (hint) {
+    hint.textContent = state.cues.length
+      ? 'Click the wave to jump there. Select a line and drag either edge to move its in or out point.'
+      : 'The film is open. Make the subtitles and the lines land on this wave, or open a file to see its timings on it.';
+  }
+  paintTiming();
+}
+
+function syncWave() {
+  if (state.wave) state.wave.setCues(state.cues, state.active);
+}
+
+function initWave() {
+  const canvas = $('wave');
+  if (!canvas) return;
+  state.wave = new Waveform(canvas, {
+    onPick: (i) => { if (i >= 0) { setActive(i); syncWave(); } },
+    onSeek: (ms) => { if (state.url) seekTo(Math.max(0, Math.round(ms))); },
+    onDrag: (i, which, ms) => {
+      if (state.lock) return;
+      const c = state.cues[i];
+      if (!c) return;
+      if (which === 'in') c.start = Math.min(ms, c.end - 300);
+      else c.end = Math.max(ms, c.start + 300);
+      state.timingFrom = 'edited';
+      touch(i, { quiet: true });
+    },
+    onDrop: () => { paintTiming(); save(); },
+  });
 }
 
 /* ---------- the list ---------- */
@@ -152,8 +306,8 @@ function render() {
         '</span>' +
       '</div>' +
       '<div class="cue-body">' +
-        '<div class="cue-src"><p>' + esc(c.src) + '</p></div>' +
-        '<div class="cue-tgt"><textarea data-i="' + i + '" dir="rtl" lang="ar" spellcheck="false" placeholder="اكتبي الترجمة هنا"></textarea></div>' +
+        '<div class="cue-src" lang="' + esc(state.pair.src) + '" dir="' + srcDir() + '"><p>' + esc(c.src) + '</p><div class="cue-tm" data-tm="' + i + '"></div></div>' +
+        '<div class="cue-tgt"><textarea data-i="' + i + '" dir="' + tgtDir() + '" lang="' + esc(state.pair.tgt) + '" spellcheck="false" placeholder="' + esc(tgtName()) + '"></textarea></div>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -172,10 +326,14 @@ function render() {
       timOut: row.querySelector('.cue-timing [data-tc="out"]'),
       flag: row.querySelector('[data-flag]'),
       state: row.querySelector('[data-state]'),
+      tm: row.querySelector('[data-tm]'),
     });
     autosize(area);
     markRow(i);
   });
+  if (state.active >= 0) paintMemory(state.active);
+  syncWave();
+  paintTiming();
 }
 
 function autosize(area) {
@@ -215,12 +373,84 @@ function paint() {
   document.title = (state.name ? state.name + ' — ' : '') + 'Subtitling — Menna Ismail Abdelmoneam Elfiky';
 }
 
+/* ---------- the shared memory, per line ---------- */
+
+let tmMatches = [];
+let tmTerms = [];
+const remembered = new Map();   // index -> "src|tgt" last written to the memory
+
+function shorten(text, n) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  return t.length > n ? t.slice(0, n - 1) + '…' : t;
+}
+
+/* The lines above and below stay quiet; the one she is on shows what the
+   memory already has, from this page or from the CAT workspace. */
+function paintMemory(i) {
+  const r = rows.get(i);
+  if (!r || !r.tm) return;
+  const c = state.cues[i];
+  if (!c) { r.tm.innerHTML = ''; return; }
+  tmMatches = [];
+  tmTerms = [];
+  const out = [];
+
+  const found = shared.lookupIn(state.pair.key, c.src, { min: 0.66, max: 2 });
+  for (const m of found) {
+    const at = tmMatches.length;
+    tmMatches.push(m.entry);
+    out.push('<button class="tm-chip" type="button" data-tm-insert="' + at + '" title="' + esc(m.entry.src) + '">'
+      + '<b>' + Math.round(m.score * 100) + '%</b><span>' + esc(shorten(m.entry.tgt, 64)) + '</span></button>');
+  }
+
+  const { hits } = highlight(c.src, gRe, gMap);
+  for (const t of hits.slice(0, 3)) {
+    const at = tmTerms.length;
+    tmTerms.push(t);
+    out.push('<button class="tm-chip tm-chip--term" type="button" data-tm-term="' + at + '" title="' + esc(t.note || t.from) + '">'
+      + esc(t.from) + ' <i>&rarr;</i> <span dir="' + tgtDir() + '">' + esc(t.to) + '</span></button>');
+  }
+
+  r.tm.innerHTML = out.length
+    ? '<span class="cue-tm-label">' + (found.length ? 'Memory' : 'Terms') + '</span>' + out.join('')
+    : '';
+}
+
+function remember(i) {
+  const c = state.cues[i];
+  if (!c) return;
+  const src = (c.src || '').trim();
+  const tgt = (c.tgt || '').trim();
+  if (!src || !tgt) return;
+  const stamp = src + '|' + tgt;
+  if (remembered.get(i) === stamp) return;
+  remembered.set(i, stamp);
+  shared.addSegment({ src, tgt, key: state.pair.key });
+  syncPairBar();
+}
+
+function setCueText(i, text) {
+  const r = rows.get(i);
+  if (!r) return;
+  r.area.value = text;
+  state.cues[i].tgt = text;
+  autosize(r.area);
+  markRow(i);
+  paint();
+  paintOverlay();
+  save();
+  r.area.focus();
+  const n = r.area.value.length;
+  try { r.area.setSelectionRange(n, n); } catch (e) { /* not fatal */ }
+}
+
 function setActive(i, opts) {
   if (state.active === i) return;
   const prev = state.active;
   state.active = i;
-  if (prev >= 0) markRow(prev);
+  if (prev >= 0) { markRow(prev); const pr = rows.get(prev); if (pr && pr.tm) pr.tm.innerHTML = ''; }
   if (i >= 0) markRow(i);
+  paintMemory(i);
   paintOverlay();
   if (i >= 0 && (!opts || opts.scroll !== false)) follow(i);
 }
@@ -245,6 +475,7 @@ function loadVideo(file) {
   if (!isVideo) { toast('That is not a video file.'); return; }
   if (state.url) URL.revokeObjectURL(state.url);
   state.url = URL.createObjectURL(file);
+  state.file = file;
   state.videoName = file.name;
   const v = $('video');
   $('vdrop').hidden = true;
@@ -266,6 +497,7 @@ function loadVideo(file) {
   }, { once: true });
   save();
   updateTime();
+  ensureSound();
 }
 
 function updateTime() {
@@ -307,6 +539,7 @@ function onTime(ms) {
       $('video').currentTime = c.start / 1000 + 0.005;
     }
   }
+  if (state.wave) state.wave.setPlayhead(ms, !(state.wave.drag));
   const now = Date.now();
   if (now - lastPlayheadSave > 2000) {
     lastPlayheadSave = now;
@@ -323,8 +556,19 @@ function paintOverlay() {
   const c = state.cues[i];
   const ar = (c.tgt || '').trim();
   o.classList.add('is-on');
-  if (ar) { o.classList.remove('is-en'); span.textContent = ar; }
-  else { o.classList.add('is-en'); span.textContent = c.src || ''; }
+  if (ar) {
+    o.classList.remove('is-en');
+    o.classList.toggle('is-ltr', tgtDir() === 'ltr');
+    span.textContent = ar;
+    span.lang = state.pair.tgt;
+    span.dir = tgtDir();
+  } else {
+    o.classList.add('is-en');
+    o.classList.toggle('is-ltr', srcDir() === 'ltr');
+    span.textContent = c.src || '';
+    span.lang = state.pair.src;
+    span.dir = srcDir();
+  }
 }
 
 function tick() {
@@ -354,40 +598,56 @@ function goToCue(i, focus) {
 
 /* ---------- timing edits ---------- */
 
-function touch(i) {
+function touch(i, opts) {
   const r = rows.get(i);
   const c = state.cues[i];
-  if (!r) return;
-  r.in.textContent = msToTc(c.start);
-  r.out.textContent = msToTc(c.end);
-  r.timIn.textContent = msToTc(c.start);
-  r.timOut.textContent = msToTc(c.end);
-  markRow(i);
-  paint();
+  if (!c) return;
+  if (r) {
+    r.in.textContent = msToTc(c.start);
+    r.out.textContent = msToTc(c.end);
+    r.timIn.textContent = msToTc(c.start);
+    r.timOut.textContent = msToTc(c.end);
+    markRow(i);
+  }
+  if (!opts || !opts.quiet) { paint(); paintTiming(); }
+  if (state.wave) { state.wave.setCues(state.cues, state.active); state.wave.setPlayhead(state.wave.playhead); }
   save();
+}
+
+/* A file that came with its own timings should not lose them to a slip of the
+   finger. Everything that moves a time asks here first. */
+function timingLocked(what) {
+  if (!state.lock) return false;
+  toast('The timings are locked, so ' + what + ' did not move. Open Timing and untick Lock to change them.');
+  return true;
 }
 
 function nudge(i, which, delta) {
   const c = state.cues[i];
   if (!c) return;
+  if (timingLocked('that line')) return;
   if (which === 'in') c.start = Math.max(0, c.start + delta);
   else c.end = Math.max(c.start + 200, c.end + delta);
+  state.timingFrom = 'edited';
   touch(i);
 }
 
 function setPoint(i, which) {
+  if (timingLocked('that point')) return;
   const v = $('video');
   if (!v || !state.url) { toast('Open the video first, then the playhead can set the point.'); return; }
   const ms = Math.round(v.currentTime * 1000);
   const c = state.cues[i];
   if (which === 'in') { c.start = Math.min(ms, c.end - 200); c.start = Math.max(0, c.start); }
   else { c.end = Math.max(ms, c.start + 200); }
+  state.timingFrom = 'edited';
   touch(i);
 }
 
 function shiftAll(sec) {
   const d = Math.round(sec * 1000);
   if (!d) return;
+  if (timingLocked('the file')) return;
   state.cues.forEach((c) => {
     c.start = Math.max(0, c.start + d);
     c.end = Math.max(c.start + 200, c.end + d);
@@ -396,17 +656,24 @@ function shiftAll(sec) {
     const r = rows.get(i);
     if (r) { r.in.textContent = msToTc(c.start); r.out.textContent = msToTc(c.end); r.timIn.textContent = msToTc(c.start); r.timOut.textContent = msToTc(c.end); }
   });
+  state.timingFrom = 'edited';
+  paintTiming();
+  syncWave();
   save();
   toast('Every line moved ' + (sec > 0 ? 'later' : 'earlier') + ' by ' + Math.abs(sec) + ' s.');
 }
 
 function resetTiming() {
   if (!state.orig) return;
+  if (timingLocked('the file')) return;
   state.cues.forEach((c, i) => { c.start = state.orig[i].start; c.end = state.orig[i].end; });
   state.cues.forEach((c, i) => {
     const r = rows.get(i);
     if (r) { r.in.textContent = msToTc(c.start); r.out.textContent = msToTc(c.end); r.timIn.textContent = msToTc(c.start); r.timOut.textContent = msToTc(c.end); }
   });
+  state.timingFrom = 'file';
+  paintTiming();
+  syncWave();
   save();
   toast('Back to the timings in the original file.');
 }
@@ -424,6 +691,21 @@ function onListClick(e) {
   const row = e.target.closest('.cue');
   if (!row) return;
   const i = +row.dataset.i;
+  const chip = e.target.closest('[data-tm-insert]');
+  if (chip) {
+    const m = tmMatches[+chip.dataset.tmInsert];
+    if (m) setCueText(i, m.tgt);
+    return;
+  }
+  const term = e.target.closest('[data-tm-term]');
+  if (term) {
+    const t = tmTerms[+term.dataset.tmTerm];
+    if (t) {
+      const cur = (state.cues[i].tgt || '').trim();
+      setCueText(i, cur ? cur + ' ' + t.to : t.to);
+    }
+    return;
+  }
   if (actEl) {
     const act = actEl.dataset.act;
     if (act === 'go') goToCue(i, true);
@@ -458,6 +740,7 @@ function onListKey(e) {
   const i = +area.dataset.i;
   if (e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
+    remember(i);
     save(true);
     const n = nextOpen(i);
     if (n < 0) { toast('Every line has Arabic. The file is ready to export.'); return; }
@@ -510,7 +793,7 @@ function openSubsText(text, name) {
     return;
   }
   const fileName = name || 'pasted-subtitles.srt';
-  newProject(fileName, parsed.cues);
+  newProject(fileName, parsed.cues, { timingFrom: 'file' });
   closeDialogs();
   const top = $('shell').getBoundingClientRect().top + window.scrollY - 64;
   if (top > 0) window.scrollTo({ top, behavior: 'smooth' });
@@ -548,12 +831,15 @@ function stamp() {
 function doExport() {
   const mode = (document.querySelector('input[name="exp"]:checked') || {}).value || 'ar';
   const ready = readyCues(state.cues);
-  if (!ready.length) { $('export-status').textContent = 'No line has Arabic yet.'; return; }
+  if (!ready.length) { $('export-status').textContent = 'No line has ' + tgtName() + ' yet.'; return; }
+  // everything that goes into the file also goes into the shared memory
+  state.cues.forEach((c, i) => remember(i));
   const base = baseName(state.key || state.name);
-  if (mode === 'ar') download(base + '.ar.srt', toSRT(ready, false), 'application/x-subrip');
+  const tag = state.pair.tgt;
+  if (mode === 'ar') download(base + '.' + tag + '.srt', toSRT(ready, false), 'application/x-subrip');
   else if (mode === 'bi') download(base + '.bi.srt', toSRT(ready, true), 'application/x-subrip');
-  else if (mode === 'vtt') download(base + '.ar.vtt', toVTT(ready), 'text/vtt');
-  else download(base + '-sample.txt', toTXT(ready, { name: state.name, videoName: state.videoName }), 'text/plain');
+  else if (mode === 'vtt') download(base + '.' + tag + '.vtt', toVTT(ready), 'text/vtt');
+  else download(base + '-sample.txt', toTXT(ready, { name: state.name, videoName: state.videoName, src: state.pair.src, tgt: state.pair.tgt }), 'text/plain');
   $('export-status').textContent = ready.length + ' lines written. The file is in your downloads.';
   toast('Exported ' + ready.length + ' lines.');
 }
@@ -586,6 +872,160 @@ function closeDialogs() {
   document.querySelectorAll('dialog[open]').forEach((d) => d.close());
 }
 
+/* ---------- subtitles made from the film ---------- */
+
+const otherLang = (code) => (shared.LANGS.find((l) => l.code !== code) || shared.LANGS[0]).code;
+
+function openAuto() {
+  const why = cannotRun();
+  const info = sizeInfo(state.size);
+  const mEl = $('auto-model');
+  if (mEl) {
+    mEl.textContent = 'The sound track here is ' + (state.pair.src === 'en' ? 'English' : shared.langName(state.pair.src))
+      + '. The model is ' + info.model.split('/').pop().replace(/_/g, ' ') + ', about ' + info.mb + ' MB.';
+  }
+  const bEl = $('auto-size-base');
+  const tEl = $('auto-size-tiny');
+  if (bEl) bEl.textContent = SIZES.base.note;
+  if (tEl) tEl.textContent = SIZES.tiny.note;
+  const radios = document.querySelectorAll('input[name="auto-size"]');
+  radios.forEach((r) => { r.checked = r.value === state.size; });
+  paintEstimate();
+  const warn = $('auto-warn');
+  if (warn) {
+    warn.textContent = why || '';
+    warn.hidden = !why;
+  }
+  const fileLine = $('auto-file');
+  if (fileLine) {
+    fileLine.textContent = state.file
+      ? 'The film open here: ' + state.file.name + '. Its sound track is read on this device.'
+      : 'No film open yet. Press Video first, or choose the file below.';
+  }
+  const go = $('auto-go');
+  if (go) go.disabled = !!why || !state.file;
+  const status = $('auto-status');
+  if (status) status.textContent = '';
+  const bar = $('auto-bar');
+  if (bar) bar.style.width = '0%';
+  openDlg('dlg-auto');
+}
+
+/* How long it will take, from what this browser actually managed last time. */
+const RATE = { base: 0.7, tiny: 0.43 };   // seconds of work per second of film
+let measured = null;
+
+function paintEstimate() {
+  const el = $('auto-estimate');
+  if (!el) return;
+  const v = $('video');
+  const seconds = state.sound ? state.sound.duration : (v && isFinite(v.duration) ? v.duration : 0);
+  const info = sizeInfo(state.size);
+  const rate = measured && measured.size === state.size ? measured.rate : RATE[state.size] || 0.7;
+  if (!seconds) {
+    el.textContent = 'Open the film and this says how long it will take. As a rule it is about '
+      + (rate < 0.6 ? 'half' : 'three quarters of') + ' the length of the film, plus the model download the first time.';
+    return;
+  }
+  const mins = Math.max(1, Math.round((seconds * rate) / 60));
+  const length = seconds < 90 ? Math.round(seconds) + ' seconds' : Math.round(seconds / 60) + ' minutes';
+  const wait = seconds < 90 ? Math.max(5, Math.round(seconds * rate)) + ' seconds' : mins + ' minute' + (mins === 1 ? '' : 's');
+  el.textContent = 'This film is ' + length + ' long, so expect about ' + wait
+    + ' of listening on a laptop, plus the ' + info.mb + ' MB model the first time. A phone is slower, and a film over about two hours may run out of memory.';
+}
+
+async function runAuto() {
+  if (state.auto) return;
+  if (!state.file) { $('auto-status').textContent = 'Open the video first, then make the subtitles.'; return; }
+  state.auto = { stop: false };
+  const go = $('auto-go');
+  const stopBtn = $('auto-stop');
+  const closeBtn = $('auto-close');
+  go.disabled = true;
+  stopBtn.hidden = false;
+  closeBtn.disabled = true;
+
+  const set = (p) => {
+    $('auto-bar').style.width = Math.max(2, Math.round((p.pct || 0) * 100)) + '%';
+    $('auto-status').textContent = p.label || '';
+  };
+  set({ pct: 0.02, label: 'Getting the speech model ready. The first time, this is the long part.' });
+
+  try {
+    set({ pct: 0.03, label: 'Reading the sound track of the film.' });
+    const sound = await ensureSound();
+    if (!sound) throw new Error('the sound track of this film could not be read in this browser');
+    const res = await transcribeFile({
+      file: state.file,
+      lang: state.pair.src,
+      size: state.size,
+      audio: sound,
+      onProgress: set,
+      shouldStop: () => !state.auto || state.auto.stop,
+    });
+    if (res.stopped) {
+      set({ pct: 0, label: 'Stopped. Nothing was changed.' });
+      return;
+    }
+    if (!res.cues.length) {
+      set({ pct: 1, label: 'The model heard no speech it could write down. A film with music only, or a very quiet track, comes back empty. Nothing was changed.' });
+      return;
+    }
+    if (res.seconds && res.audioSeconds) measured = { size: state.size, rate: res.seconds / res.audioSeconds };
+    const name = baseName(state.videoName || 'film') + ' (from the video).srt';
+    newProject(name, res.cues.map((c) => ({ start: c.start, end: c.end, src: c.src })), { timingFrom: 'auto' });
+    drawWave();
+    paintTiming();
+    closeDialogs();
+    const timing = res.usedWords
+      ? 'Every line is cut where the words are, then moved onto the nearest silence.'
+      : 'This browser could not time single words, so the lines are timed by phrase: a little coarser.';
+    toast(res.cues.length + ' lines in ' + Math.round(res.seconds) + ' s. ' + timing
+      + ' It is still a first pass: listen, and drag any edge on the wave.');
+  } catch (err) {
+    const why = err && err.message ? err.message : 'unknown error';
+    set({ pct: 0, label: 'The subtitles could not be made: ' + why + ' The rest of the page still works: you can open an .srt, or translate by hand.' });
+  } finally {
+    state.auto = null;
+    go.disabled = false;
+    stopBtn.hidden = true;
+    closeBtn.disabled = false;
+  }
+}
+
+/* ---------- moving every line onto the speech ---------- */
+
+async function snapAll() {
+  const status = $('snap-status');
+  if (!state.cues.length) { if (status) status.textContent = 'Open some lines first.'; return; }
+  if (timingLocked('the file')) return;
+  if (status) status.textContent = 'Reading the sound track.';
+  const sound = await ensureSound();
+  if (!sound) {
+    if (status) status.textContent = 'The film has to be open for this: the silence it moves to is in its sound track.';
+    return;
+  }
+  const before = state.cues.map((c) => ({ start: c.start, end: c.end }));
+  const after = snapCues(state.cues, sound.energy, sound.hopMs);
+  let moved = 0;
+  let biggest = 0;
+  for (let i = 0; i < state.cues.length && i < after.length; i++) {
+    const d = Math.abs(after[i].start - before[i].start) + Math.abs(after[i].end - before[i].end);
+    if (d > 20) moved++;
+    biggest = Math.max(biggest, Math.abs(after[i].start - before[i].start), Math.abs(after[i].end - before[i].end));
+  }
+  state.cues = after.map((c, i) => ({ ...state.cues[i], start: c.start, end: c.end }));
+  state.timingFrom = 'edited';
+  render();
+  paintTiming();
+  save();
+  if (status) {
+    status.textContent = moved
+      ? moved + ' line' + (moved === 1 ? '' : 's') + ' moved, by up to ' + (biggest / 1000).toFixed(2) + ' s.'
+      : 'Every line already sits on a silence. Nothing moved.';
+  }
+}
+
 /* ---------- wiring ---------- */
 
 function measureBar() {
@@ -611,8 +1051,34 @@ function boot() {
       if (i !== state.active) setActive(i, { scroll: false });
     }
   });
+  $('cues').addEventListener('focusout', (e) => {
+    if (e.target.tagName === 'TEXTAREA') remember(+e.target.dataset.i);
+  });
 
   $('file-name').addEventListener('input', (e) => { state.name = e.target.value; save(); paint(); });
+
+  $('pair-src').addEventListener('change', (e) => {
+    const src = e.target.value;
+    choosePair(src, src === state.pair.tgt ? otherLang(src) : state.pair.tgt);
+  });
+  $('pair-tgt').addEventListener('change', (e) => {
+    const tgt = e.target.value;
+    choosePair(tgt === state.pair.src ? otherLang(tgt) : state.pair.src, tgt);
+  });
+
+  initWave();
+  $('btn-auto').addEventListener('click', openAuto);
+  if ($('btn-auto2')) $('btn-auto2').addEventListener('click', openAuto);
+  $('auto-go').addEventListener('click', runAuto);
+  $('auto-stop').addEventListener('click', () => {
+    if (state.auto) { state.auto.stop = true; $('auto-status').textContent = 'Stopping after this part…'; }
+  });
+  $('auto-pick').addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if (f) { loadVideo(f); openAuto(); }
+    e.target.value = '';
+  });
+  $('auto-open-file').addEventListener('click', () => $('auto-pick').click());
 
   $('btn-subs').addEventListener('click', () => openDlg('dlg-subs'));
   $('btn-video').addEventListener('click', () => $('video-pick').click());
@@ -621,7 +1087,14 @@ function boot() {
   $('btn-projects2').addEventListener('click', () => { renderProjects(); openDlg('dlg-projects'); });
   $('btn-export').addEventListener('click', () => {
     const ready = readyCues(state.cues);
-    $('export-count').textContent = ready.length + ' of ' + state.cues.length + ' lines have Arabic. The export carries those ' + ready.length + ', numbered from 1, in the timings from the original file.';
+    const l1 = $('exp-ar-label');
+    if (l1) l1.textContent = tgtName() + ' only, .srt';
+    const l2 = $('exp-vtt-label');
+    if (l2) l2.textContent = tgtName() + ' only, .vtt';
+    const l3 = $('exp-bi-label');
+    if (l3) l3.textContent = 'Bilingual, .srt';
+    $('export-count').textContent = ready.length + ' of ' + state.cues.length + ' lines have ' + tgtName()
+      + '. The export carries those ' + ready.length + ', numbered from 1, in their own timings.';
     $('export-status').textContent = '';
     openDlg('dlg-export');
   });
@@ -682,6 +1155,19 @@ function boot() {
   $('vdrop-btn').addEventListener('click', (e) => { e.stopPropagation(); $('video-pick').click(); });
   $('vdrop').addEventListener('click', () => $('video-pick').click());
 
+  $('wave-in').addEventListener('click', () => { if (state.wave) state.wave.zoom(0.5); });
+  $('wave-out').addEventListener('click', () => { if (state.wave) state.wave.zoom(2); });
+  $('wave-all').addEventListener('click', () => { if (state.wave) state.wave.whole(); });
+  document.querySelectorAll('input[name="auto-size"]').forEach((r) => {
+    r.addEventListener('change', () => { state.size = r.value; openAuto(); });
+  });
+  $('snap-go').addEventListener('click', snapAll);
+  $('lock-timing').addEventListener('change', (e) => {
+    state.lock = e.target.checked;
+    paintTiming();
+    save();
+    toast(state.lock ? 'The timings are locked. Only the words can change now.' : 'The timings can be moved again.');
+  });
   $('shift-later').addEventListener('click', () => shiftAll(Math.abs(parseFloat($('shift-val').value) || 0)));
   $('shift-earlier').addEventListener('click', () => shiftAll(-Math.abs(parseFloat($('shift-val').value) || 0)));
   $('shift-reset').addEventListener('click', resetTiming);
@@ -746,6 +1232,13 @@ function boot() {
   window.addEventListener('resize', measureBar);
   requestAnimationFrame(tick);
 
+  shared.subscribe((what) => {
+    if (what !== 'elsewhere' && what !== 'restore') return;
+    refreshGloss();
+    syncPairBar();
+    if (state.active >= 0) paintMemory(state.active);
+  });
+
   const data = store.loadAll();
   if (data.last && store.getProject(data.last)) {
     if (!openProject(data.last)) { $('shell').hidden = true; $('empty').hidden = false; }
@@ -753,6 +1246,7 @@ function boot() {
     $('shell').hidden = true;
     $('empty').hidden = false;
   }
+  syncPairBar();
   measureBar();
 }
 

@@ -2,13 +2,12 @@
    Everything lives in this browser; nothing leaves it. */
 
 import { paragraphsFromText, segmentsFromParagraphs, segmentsFromText, readDocx } from './lib/import.js';
-import { buildIndex, lookup, exactMatch, normKey } from './lib/tm.js';
-import { termRegex, termMap, highlight, escapeHtml, freshGlossary, DEFAULT_TERMS } from './lib/glossary.js';
+import { exactMatch, normKey } from './lib/tm.js';
+import { termRegex, termMap, highlight, escapeHtml } from './lib/glossary.js';
 import { buildDocx, buildTxt } from './lib/docx.js';
+import * as shared from '/assets/tm-store.js';
 
 const K_DOCS = 'mi-cat-docs-v1';
-const K_TM = 'mi-cat-tm-v1';
-const K_GLOSS = 'mi-cat-gloss-v1';
 const CHUNK = 60;
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -42,12 +41,13 @@ function writeJSON(key, value) {
 
 let db = readJSON(K_DOCS, null);
 if (!db || !Array.isArray(db.list)) db = { activeId: null, list: [] };
-let tm = readJSON(K_TM, []);
-if (!Array.isArray(tm)) tm = [];
-let gloss = readJSON(K_GLOSS, null);
-if (!Array.isArray(gloss) || !gloss.length) gloss = freshGlossary(uid);
 
-let tmIndex = buildIndex(tm);
+/* The language pair, the memory and the term list all come from the shared
+   store, so the subtitling workspace sees exactly what is written here. */
+let pair = shared.getPair();
+let tm = shared.entries(pair.key);
+let gloss = shared.terms(pair.key);
+let tmIndex = shared.indexOf(pair.key);
 let gRe = termRegex(gloss);
 let gMap = termMap(gloss);
 let rendered = 0;
@@ -56,6 +56,48 @@ let matchTimer = null;
 const matchStore = new Map();
 let activeRow = -1;
 
+const srcDir = () => shared.dirOf(pair.src);
+const tgtDir = () => shared.dirOf(pair.tgt);
+const srcName = () => shared.langName(pair.src);
+const tgtName = () => shared.langName(pair.tgt);
+
+/* Reload everything that depends on the pair. */
+function refreshPair() {
+  pair = shared.getPair();
+  tm = shared.entries(pair.key);
+  gloss = shared.terms(pair.key);
+  tmIndex = shared.indexOf(pair.key);
+  gRe = termRegex(gloss);
+  gMap = termMap(gloss);
+  syncPairBar();
+}
+
+/* Switching the pair with a document open keeps the words she has written and
+   only changes which memory and which terms are in play. */
+function choosePair(src, tgt, opts) {
+  if (src === pair.src && tgt === pair.tgt) return;
+  if (!opts || !opts.quiet) {
+    const d = doc();
+    const written = d ? d.segments.filter((s) => s.tgt && s.tgt.trim()).length : 0;
+    if (written) {
+      const ok = window.confirm('Switch this document to ' + shared.langName(src) + ' to ' + shared.langName(tgt)
+        + '? The ' + written + ' segment' + (written === 1 ? '' : 's') + ' already written stay as they are, and the memory and terms change to the new pair.');
+      if (!ok) { syncPairBar(); return; }
+    }
+  }
+  shared.setPair(src, tgt);
+  refreshPair();
+  if (d_pairOfDoc()) d_pairOfDoc().pair = { src: pair.src, tgt: pair.tgt };
+  saveNow();
+  renderAll();
+  flash('Now working ' + srcName() + ' to ' + tgtName() + '.');
+}
+
+function d_pairOfDoc() {
+  const d = doc();
+  return d || null;
+}
+
 const doc = () => db.list.find((d) => d.id === db.activeId) || null;
 const segs = () => { const d = doc(); return d ? d.segments : []; };
 
@@ -63,7 +105,7 @@ function newDoc(name, segments) {
   const now = new Date().toISOString();
   return {
     id: uid(), name: name || 'Untitled document', createdAt: now, updatedAt: now,
-    idx: 0,
+    idx: 0, pair: { src: pair.src, tgt: pair.tgt },
     segments: segments.map((s) => ({ id: uid(), src: s.src, tgt: '', heading: !!s.heading, done: false }))
   };
 }
@@ -131,7 +173,7 @@ function progress() {
 
 function termChips(hits, i) {
   const chips = (hits || []).map((t) =>
-    `<button class="term" type="button" data-en="${escapeHtml(t.en)}" title="${escapeHtml(t.note || t.en)}">${escapeHtml(t.en)}<span class="sep">→</span><span class="ar" lang="ar" dir="rtl">${escapeHtml(t.ar)}</span></button>`
+    `<button class="term" type="button" data-from="${escapeHtml(t.from)}" title="${escapeHtml(t.note || t.from)}">${escapeHtml(t.from)}<span class="sep">→</span><span class="tgt" lang="${escapeHtml(pair.tgt)}" dir="${tgtDir()}">${escapeHtml(t.to)}</span></button>`
   ).join('');
   const edit = i == null ? '' : `<button class="mini src-btn" type="button" data-edit="${i}" aria-label="Edit the source of segment ${i + 1}" title="Edit the source">Edit source</button>`;
   return `<div class="seg-terms">${chips}${edit}</div>`;
@@ -142,12 +184,12 @@ function rowHtml(seg, i) {
   const ex = exactMatch(tmIndex, seg.src);
   return `<article class="seg" data-i="${i}" data-done="${seg.done ? 1 : 0}"${seg.heading ? ' data-heading="1"' : ''}>
   <div class="seg-n">${String(i + 1).padStart(2, '0')}</div>
-  <div class="seg-src" lang="en">
+  <div class="seg-src" lang="${escapeHtml(pair.src)}" dir="${srcDir()}">
     <p>${html}</p>
     ${termChips(hits, i)}
   </div>
   <div class="seg-tgt">
-    <textarea dir="rtl" lang="ar" rows="2" spellcheck="false" aria-label="Arabic for segment ${i + 1}" placeholder="الترجمة">${escapeHtml(seg.tgt)}</textarea>
+    <textarea dir="${tgtDir()}" lang="${escapeHtml(pair.tgt)}" rows="2" spellcheck="false" aria-label="${escapeHtml(tgtName())} for segment ${i + 1}" placeholder="${escapeHtml(tgtName())}">${escapeHtml(seg.tgt)}</textarea>
     <div class="seg-meta">
       <span class="seg-state">${seg.done ? 'Confirmed' : (seg.tgt.trim() ? 'Draft' : 'Open')}</span>
       ${ex ? `<button class="tm-score tm-score--fuzzy" type="button" data-matches="${i}">TM 100%</button>` : ''}
@@ -261,7 +303,7 @@ function editSource(i) {
   const cell = $(`.seg[data-i="${i}"] .seg-src`);
   const seg = segs()[i];
   if (!cell || !seg) return;
-  cell.innerHTML = `<textarea class="src-edit" dir="ltr" lang="en" spellcheck="false" aria-label="Source text of segment ${i + 1}">${escapeHtml(seg.src)}</textarea>
+  cell.innerHTML = `<textarea class="src-edit" dir="${srcDir()}" lang="${escapeHtml(pair.src)}" spellcheck="false" aria-label="Source text of segment ${i + 1}">${escapeHtml(seg.src)}</textarea>
     <div class="seg-meta"><span class="seg-state">Editing the source</span><span class="seg-spacer"></span>
       <button class="mini" type="button" data-cancel="${i}">Cancel</button>
       <button class="mini mini--ok" type="button" data-save="${i}">Save</button></div>`;
@@ -309,7 +351,7 @@ function renderMatches(i) {
   const q = seg.tgt.trim();
   const src = seg.src.trim();
   if (!src) { box.innerHTML = ''; matchStore.delete(i); return; }
-  let matches = lookup(tmIndex, src, { min: 0.7, max: q ? 2 : 3 });
+  let matches = lookupIn(src, { min: 0.7, max: q ? 2 : 3 });
   if (q) {
     // once she has started writing, the ones she has not used are less useful
     matches = matches.filter((m) => normKey(m.entry.tgt) !== normKey(q));
@@ -323,8 +365,8 @@ function renderMatches(i) {
         <span class="tm-label">${m.kind === 'exact' ? 'exact match' : 'memory'}</span>
         <button class="mini mini--ok" type="button" data-insert="${i}" data-tm-id="${escapeHtml(m.entry.id || '')}">Insert</button>
       </div>
-      <p class="tm-src" lang="en">${escapeHtml(m.entry.src)}</p>
-      <p class="tm-tgt" lang="ar" dir="rtl">${escapeHtml(m.entry.tgt)}</p>
+      <p class="tm-src" lang="${escapeHtml(pair.src)}" dir="${srcDir()}">${escapeHtml(m.entry.src)}</p>
+      <p class="tm-tgt" lang="${escapeHtml(pair.tgt)}" dir="${tgtDir()}">${escapeHtml(m.entry.tgt)}</p>
     </div>`;
   }).join('');
   matchStore.set(i, matches.map((m) => ({ id: m.entry.id, tgt: m.entry.tgt })));
@@ -335,40 +377,23 @@ function scheduleMatches(i) {
   matchTimer = setTimeout(() => renderMatches(i), 220);
 }
 
+function lookupIn(src, opts) {
+  return shared.lookupIn(pair.key, src, opts);
+}
+
 /* ---------------- memory: adding and deleting ---------------- */
 
 function tmAdd(seg, docId) {
-  const src = String(seg.src || '').trim();
-  const tgt = String(seg.tgt || '').trim();
-  if (!src || !tgt) return;
-  const key = normKey(src);
-  const found = tm.find((e) => normKey(e.src) === key && normKey(e.tgt) === normKey(tgt));
-  if (found) {
-    found.uses = (found.uses || 1) + 1;
-    found.at = new Date().toISOString();
-    return;
-  }
-  const older = tm.find((e) => normKey(e.src) === key);
-  const entry = {
-    id: uid(), src, tgt, at: new Date().toISOString(), uses: 1, doc: docId || null,
-    replaces: older ? older.id : undefined
-  };
-  if (older) {
-    // the same source, written differently now: keep the newer wording on top
-    entry.supersedes = older.id;
-  }
-  tm.unshift(entry);
-  if (tm.length > 4000) tm.length = 4000;
-  tmIndex = buildIndex(tm);
-  writeJSON(K_TM, tm);
+  const entry = shared.addSegment({ src: seg.src, tgt: seg.tgt, key: pair.key, doc: docId });
+  if (!entry) return;
+  tm = shared.entries(pair.key);
+  tmIndex = shared.indexOf(pair.key);
 }
 
 function tmDelete(id) {
-  const before = tm.length;
-  tm = tm.filter((e) => e.id !== id);
-  if (tm.length === before) return;
-  tmIndex = buildIndex(tm);
-  writeJSON(K_TM, tm);
+  if (!shared.removeEntry(pair.key, id)) return;
+  tm = shared.entries(pair.key);
+  tmIndex = shared.indexOf(pair.key);
 }
 
 /* ---------------- confirming ---------------- */
@@ -498,14 +523,14 @@ segsBox.addEventListener('click', (e) => {
   if (term) {
     const art = term.closest('.seg');
     const i = Number(art.dataset.i);
-    const en = term.dataset.en || term.dataset.term || '';
-    const t = gloss.find((g) => String(g.en).toLowerCase() === en.toLowerCase());
-    if (t && t.ar) {
+    const from = term.dataset.from || term.dataset.term || '';
+    const t = gloss.find((g) => String(g.from).toLowerCase() === from.toLowerCase());
+    if (t && t.to) {
       const el = row(i);
       const ta = el.querySelector('textarea');
       const cur = ta.value;
       const sep = cur && !/\s$/.test(cur) ? ' ' : '';
-      ta.value = cur + sep + t.ar;
+      ta.value = cur + sep + t.to;
       segs()[i].tgt = ta.value;
       paintRow(i);
       progress();
@@ -652,11 +677,7 @@ $('#empty-docs').addEventListener('click', () => { renderDocs(); openDlg('#dlg-d
 $('#docs-list').addEventListener('click', (e) => {
   const open = e.target.closest('[data-open]');
   if (open) {
-    db.activeId = open.dataset.open;
-    saveNow();
-    renderAll();
-    closeDlg($('#dlg-docs'));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    openDoc(open.dataset.open);
     return;
   }
   const del = e.target.closest('[data-del]');
@@ -672,10 +693,27 @@ $('#docs-list').addEventListener('click', (e) => {
   }
 });
 
+function openDoc(id) {
+  const d = db.list.find((x) => x.id === id);
+  if (!d) return;
+  db.activeId = d.id;
+  if (d.pair && (d.pair.src !== pair.src || d.pair.tgt !== pair.tgt)) {
+    shared.setPair(d.pair.src, d.pair.tgt);
+    refreshPair();
+  }
+  saveNow();
+  renderAll();
+  closeDlg($('#dlg-docs'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 $('#docs-backup').addEventListener('click', () => {
-  const payload = { app: 'menna-cat', v: 1, at: new Date().toISOString(), docs: db, tm, gloss };
+  const payload = {
+    app: 'menna-cat', v: 2, at: new Date().toISOString(),
+    docs: db, shared: JSON.parse(shared.dump()),
+  };
   download(new Blob([JSON.stringify(payload)], { type: 'application/json' }), `cat-backup-${new Date().toISOString().slice(0, 10)}.json`);
-  flash('Backup downloaded.');
+  flash('Backup downloaded. It carries the documents, the memory and the terms.');
 });
 
 $('#docs-restore').addEventListener('change', async (e) => {
@@ -684,26 +722,33 @@ $('#docs-restore').addEventListener('change', async (e) => {
   try {
     const data = JSON.parse(await f.text());
     if (!data || data.app !== 'menna-cat') throw new Error('wrong file');
-    let docsAdded = 0, tmAdded = 0;
+    let docsAdded = 0;
     for (const d of (data.docs && data.docs.list) || []) {
       if (!db.list.some((x) => x.id === d.id)) { db.list.push(d); docsAdded++; }
     }
-    for (const t of data.tm || []) {
-      if (!tm.some((x) => normKey(x.src) === normKey(t.src) && normKey(x.tgt) === normKey(t.tgt))) { tm.push(t); tmAdded++; }
-    }
-    for (const g of data.gloss || []) {
-      if (!gloss.some((x) => String(x.en).toLowerCase() === String(g.en).toLowerCase())) gloss.push(g);
-    }
-    tmIndex = buildIndex(tm);
-    gRe = termRegex(gloss);
-    gMap = termMap(gloss);
     if (!db.activeId && db.list.length) db.activeId = db.list[0].id;
     saveNow();
-    writeJSON(K_TM, tm);
-    writeJSON(K_GLOSS, gloss);
+    // an older backup keeps the memory and terms in the flat lists; a newer one
+    // carries the shared record whole
+    if (data.shared) {
+      shared.restore(JSON.stringify(data.shared));
+    } else {
+      for (const t of data.tm || []) {
+        shared.addSegment({ src: t.src, tgt: t.tgt, key: 'en>ar', doc: t.doc });
+      }
+      for (const g of data.gloss || []) {
+        const list = shared.terms('en>ar');
+        const from = g.from != null ? g.from : g.en;
+        const to = g.to != null ? g.to : g.ar;
+        if (!from || !to || list.some((x) => String(x.from).toLowerCase() === String(from).toLowerCase())) continue;
+        list.push({ id: g.id || uid(), from, to, note: g.note || '' });
+        shared.saveTerms('en>ar', list);
+      }
+    }
+    refreshPair();
     renderAll();
     renderDocs();
-    flash(`Restored ${docsAdded} document${docsAdded === 1 ? '' : 's'} and ${tmAdded} memory entr${tmAdded === 1 ? 'y' : 'ies'}.`);
+    flash(`Restored ${docsAdded} document${docsAdded === 1 ? '' : 's'} and the memory that came with the file.`);
   } catch (err) {
     flash('That file is not a backup from this page.');
   }
@@ -714,7 +759,7 @@ $('#docs-restore').addEventListener('change', async (e) => {
 function renderTM() {
   const q = $('#tm-search').value.trim().toLowerCase();
   const list = q ? tm.filter((e) => (e.src + ' ' + e.tgt).toLowerCase().includes(q)) : tm;
-  $('#tm-count').textContent = `${tm.length} segment${tm.length === 1 ? '' : 's'} stored, from every document on this device.`;
+  $('#tm-count').textContent = `${tm.length} segment${tm.length === 1 ? '' : 's'} stored for ${srcName()} to ${tgtName()}, from this page and the subtitling workspace.`;
   $('#tm-empty').hidden = list.length > 0;
   const shown = list.slice(0, 200);
   $('#tm-list').innerHTML = shown.map((e) => `<li><div class="rl-main">
@@ -736,23 +781,27 @@ $('#tm-list').addEventListener('click', (e) => {
   renderTM();
 });
 $('#tm-clear').addEventListener('click', () => {
-  if (!tm.length) { flash('The memory is already empty.'); return; }
-  if (!window.confirm(`Delete all ${tm.length} stored segments? Documents and terms stay as they are.`)) return;
+  if (!tm.length) { flash('The memory is already empty for this pair.'); return; }
+  if (!window.confirm(`Delete all ${tm.length} stored segments for ${srcName()} to ${tgtName()}? Documents and terms stay as they are.`)) return;
+  shared.clearMemory(pair.key);
   tm = [];
-  tmIndex = buildIndex(tm);
-  writeJSON(K_TM, tm);
+  tmIndex = shared.indexOf(pair.key);
   renderTM();
-  flash('Memory emptied.');
+  flash('Memory emptied for this pair.');
 });
 
 /* glossary */
 function renderGloss() {
   const q = $('#gloss-search').value.trim().toLowerCase();
-  const list = q ? gloss.filter((g) => (g.en + ' ' + g.ar + ' ' + (g.note || '')).toLowerCase().includes(q)) : gloss;
+  const list = q ? gloss.filter((g) => (g.from + ' ' + g.to + ' ' + (g.note || '')).toLowerCase().includes(q)) : gloss;
   $('#gloss-empty').hidden = list.length > 0;
+  const pairLine = $('#gloss-pair');
+  if (pairLine) {
+    pairLine.textContent = srcName() + ' to ' + tgtName() + '. A term found in a segment is underlined in the source and offered in one tap. Edit any line; it saves as you type.';
+  }
   $('#gloss-rows').innerHTML = list.map((g) => `<div class="gloss-row" data-gid="${g.id}">
-      <input class="input" data-f="en" value="${escapeHtml(g.en)}" placeholder="English term" spellcheck="false" aria-label="English term">
-      <input class="input ar" data-f="ar" value="${escapeHtml(g.ar)}" placeholder="Arabic" lang="ar" dir="rtl" aria-label="Arabic term">
+      <input class="input" data-f="from" value="${escapeHtml(g.from)}" placeholder="${escapeHtml(srcName())} term" lang="${escapeHtml(pair.src)}" dir="${srcDir()}" spellcheck="false" aria-label="${escapeHtml(srcName())} term">
+      <input class="input tgt" data-f="to" value="${escapeHtml(g.to)}" placeholder="${escapeHtml(tgtName())}" lang="${escapeHtml(pair.tgt)}" dir="${tgtDir()}" aria-label="${escapeHtml(tgtName())} term">
       <button class="mini gloss-del" type="button" data-gdel="${g.id}">Delete</button>
       <div class="gloss-note"><input class="input" data-f="note" value="${escapeHtml(g.note || '')}" placeholder="Note (optional)" aria-label="Note"></div>
     </div>`).join('');
@@ -764,7 +813,7 @@ function glossChanged() {
   gMap = termMap(gloss);
   repaintSources();
   clearTimeout(glossTimer);
-  glossTimer = setTimeout(() => writeJSON(K_GLOSS, gloss), 400);
+  glossTimer = setTimeout(() => shared.saveTerms(pair.key, gloss), 400);
 }
 
 function repaintSources() {
@@ -795,32 +844,28 @@ $('#gloss-rows').addEventListener('input', (e) => {
 $('#gloss-rows').addEventListener('click', (e) => {
   const del = e.target.closest('[data-gdel]');
   if (!del) return;
-  gloss = gloss.filter((x) => x.id !== del.dataset.gdel);
+  shared.removeTerm(pair.key, del.dataset.gdel);
+  gloss = shared.terms(pair.key);
   glossChanged();
   renderGloss();
 });
 
 $('#gloss-add').addEventListener('click', () => {
-  const g = { id: uid(), en: '', ar: '', note: '' };
-  gloss.unshift(g);
+  shared.addTerm(pair.key);
+  gloss = shared.terms(pair.key);
   $('#gloss-search').value = '';
   renderGloss();
-  const first = $('#gloss-rows input[data-f="en"]');
+  const first = $('#gloss-rows input[data-f="from"]');
   if (first) first.focus();
   glossChanged();
 });
 
 $('#gloss-restore').addEventListener('click', () => {
-  let added = 0;
-  for (const t of DEFAULT_TERMS) {
-    if (!gloss.some((g) => String(g.en).toLowerCase() === t.en.toLowerCase())) {
-      gloss.push({ id: uid(), en: t.en, ar: t.ar, note: t.note });
-      added++;
-    }
-  }
+  const added = shared.resetTerms(pair.key);
+  gloss = shared.terms(pair.key);
   glossChanged();
   renderGloss();
-  flash(added ? `Put back ${added} starting term${added === 1 ? '' : 's'}.` : 'The starting terms are all there.');
+  flash(added ? `Put back ${added} starting term${added === 1 ? '' : 's'} for ${srcName()} to ${tgtName()}.` : 'The starting terms for this pair are all there.');
 });
 
 /* export */
@@ -832,8 +877,14 @@ function exportMode() {
 $('#open-export').addEventListener('click', () => {
   const { done, total } = progress();
   const left = total - done;
+  const mode = exportMode();
+  const labels = { ar: $('#mode-ar-label'), side: $('#mode-side-label'), alt: $('#mode-alt-label') };
+  if (labels.ar) labels.ar.textContent = tgtName() + ' only';
+  if (labels.side) labels.side.textContent = 'Bilingual, side by side';
+  if (labels.alt) labels.alt.textContent = 'Bilingual, alternating';
   $('#export-count').textContent = `${done} of ${total} segments confirmed.`
-    + (left ? ` The ${left} still open ${left === 1 ? 'is' : 'are'} left out of the file.` : ' Every segment goes in.');
+    + (left ? ` The ${left} still open ${left === 1 ? 'is' : 'are'} left out of the file.` : ' Every segment goes in.')
+    + ` Written ${srcName()} to ${tgtName()}.`;
   $('#export-status').textContent = '';
   openDlg('#dlg-export');
 });
@@ -842,23 +893,71 @@ $('#dl-docx').addEventListener('click', () => {
   const d = doc();
   if (!d) return;
   const mode = exportMode();
-  const bytes = buildDocx({ title: d.name || 'Translation', segments: d.segments, mode });
+  const bytes = buildDocx({ title: d.name || 'Translation', segments: d.segments, mode, src: pair.src, tgt: pair.tgt });
   const kept = d.segments.filter((s) => s.tgt.trim()).length;
   download(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), `${safeName(d.name)}.docx`);
-  $('#export-status').textContent = `Downloaded ${safeName(d.name)}.docx with ${kept} segment${kept === 1 ? '' : 's'}.`;
+  $('#export-status').textContent = `Downloaded ${safeName(d.name)}.docx with ${kept} segment${kept === 1 ? '' : 's'}, laid out ${tgtDir() === 'rtl' ? 'right to left' : 'left to right'}.`;
 });
 
 $('#dl-txt').addEventListener('click', () => {
   const d = doc();
   if (!d) return;
-  const text = buildTxt({ title: d.name || 'Translation', segments: d.segments, mode: exportMode() });
+  const text = buildTxt({ title: d.name || 'Translation', segments: d.segments, mode: exportMode(), src: pair.src, tgt: pair.tgt });
   const kept = d.segments.filter((s) => s.tgt.trim()).length;
   download(new Blob([text], { type: 'text/plain;charset=utf-8' }), `${safeName(d.name)}.txt`);
   $('#export-status').textContent = `Downloaded ${safeName(d.name)}.txt with ${kept} segment${kept === 1 ? '' : 's'}.`;
 });
 
+/* ---------------- the language bar ---------------- */
+
+function fillPairSelect(sel, code) {
+  sel.innerHTML = shared.LANGS.map((l) => `<option value="${l.code}"${l.code === code ? ' selected' : ''}>${l.name}</option>`).join('');
+}
+
+function syncPairBar() {
+  const s = $('#pair-src');
+  const t = $('#pair-tgt');
+  if (!s || !t) return;
+  fillPairSelect(s, pair.src);
+  fillPairSelect(t, pair.tgt);
+  const note = $('#pair-note');
+  if (note) {
+    note.textContent = `${tm.length} segment${tm.length === 1 ? '' : 's'} and ${gloss.length} term${gloss.length === 1 ? '' : 's'} for this pair. The subtitling workspace uses the same memory.`;
+  }
+}
+
+const otherLang = (code) => (shared.LANGS.find((l) => l.code !== code) || shared.LANGS[0]).code;
+
+$('#pair-src').addEventListener('change', (e) => {
+  const src = e.target.value;
+  choosePair(src, src === pair.tgt ? otherLang(src) : pair.tgt);
+});
+
+$('#pair-tgt').addEventListener('change', (e) => {
+  const tgt = e.target.value;
+  choosePair(tgt === pair.src ? otherLang(tgt) : pair.src, tgt);
+});
+
+/* the other tab wrote a segment or changed the pair */
+shared.subscribe((what) => {
+  if (what !== 'elsewhere' && what !== 'restore') return;
+  const before = pair.key;
+  refreshPair();
+  if (pair.key !== before) renderAll();
+  else syncPairBar();
+});
+
 /* ---------------- start ---------------- */
 
+/* A document remembers the pair it was written in. Opening the page straight
+   into it must put the memory, the terms and the direction back on that pair. */
+const opening = doc();
+if (opening && opening.pair && (opening.pair.src !== pair.src || opening.pair.tgt !== pair.tgt)) {
+  shared.setPair(opening.pair.src, opening.pair.tgt);
+  refreshPair();
+}
+
+syncPairBar();
 renderAll();
 if (document.fonts) {
   document.fonts.ready.then(() => growAll());

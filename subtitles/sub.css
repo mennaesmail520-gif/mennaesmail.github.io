@@ -84,7 +84,7 @@
 .cue-src p{margin:0;font-family:var(--font-read);font-size:.98rem;line-height:1.62;color:var(--text-2);overflow-wrap:anywhere;white-space:pre-line}
 .cue[data-done="1"] .cue-src p{color:var(--text-3)}
 .cue-tgt{min-width:0}
-.cue-tgt textarea{display:block;width:100%;min-height:74px;resize:none;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:10px 12px;color:var(--text);font-family:var(--font-arabic);font-size:1.1rem;line-height:1.9;direction:rtl;text-align:right;transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease)}
+.cue-tgt textarea{display:block;width:100%;min-height:74px;resize:none;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:10px 12px;color:var(--text);font-family:var(--font-arabic);font-size:1.1rem;line-height:1.9;text-align:start;unicode-bidi:plaintext;transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease)}
 .cue-tgt textarea::placeholder{color:var(--text-3);font-size:.95rem}
 .cue-tgt textarea:focus{outline:none;border-color:#3d3468;box-shadow:0 0 0 3px rgb(124 99 232 / .18)}
 .cue[data-done="1"] .cue-tgt textarea{background:rgb(124 99 232 / .07);border-color:#2c2745}
@@ -204,4 +204,57 @@ input[type="file"]::file-selector-button{font-family:var(--font-text);font-size:
 }
 @media (max-width:1000px){
   .vol{display:none}
+}
+
+/* ---------- the shared memory on the line she is working ---------- */
+.cue-tm{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.cue-tm:empty{display:none}
+.cue-tm-label{font-family:var(--font-text);font-size:.57rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--text-3);align-self:center;margin-right:2px}
+.tm-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;font-family:var(--font-text);font-size:.66rem;color:var(--text-2);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;cursor:pointer;line-height:1.5;text-align:left}
+.tm-chip:hover{border-color:#3d3468;color:var(--text)}
+.tm-chip b{font-weight:600;color:var(--purple-soft);font-variant-numeric:tabular-nums}
+.tm-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-chip--term{color:var(--text-3)}
+.tm-chip--term i{color:var(--text-3);font-style:normal;opacity:.7}
+
+/* the source can be Arabic, and the target can be Spanish */
+.cue-src p[lang="ar"]{font-family:var(--font-arabic);font-size:1.02rem;line-height:1.9}
+.cue-tgt textarea[dir="rtl"]{direction:rtl;text-align:right}
+.cue-tgt textarea[dir="ltr"]{direction:ltr;text-align:left;font-family:var(--font-read);font-size:1rem;line-height:1.7}
+.overlay.is-ltr span{font-family:var(--font-read);direction:ltr;unicode-bidi:isolate;text-align:center}
+.overlay.is-ltr:not(.is-en) span{font-style:normal;color:#fff;font-size:clamp(.95rem,1.9vw,1.3rem)}
+
+/* ---------- making subtitles from the film ---------- */
+.auto-track{height:3px;background:var(--line-soft);border-radius:999px;overflow:hidden;margin:16px 0 8px}
+.auto-track i{display:block;height:100%;width:0;background:var(--purple-soft);transition:width .3s var(--ease)}
+.auto-note{border:1px solid #3b3560;background:rgb(124 99 232 / .1);border-radius:8px;padding:11px 13px;margin:16px 0 0;font-family:var(--font-text);font-size:.76rem;line-height:1.65;color:var(--text-2)}
+.auto-note b{color:var(--purple-soft);font-weight:600}
+.hint.warn{color:#f0a9a9}
+.auto-hint{font-family:var(--font-text);font-size:.74rem;line-height:1.65;color:var(--text-3);margin:10px 0 0;max-width:62ch}
+
+/* ---------- where the times came from ---------- */
+.sub-timing{font-family:var(--font-text);font-size:.6rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);border:1px solid var(--line);border-radius:5px;padding:3px 7px;flex:none;white-space:nowrap}
+.sub-timing[data-kind="auto"]{color:var(--purple-soft);border-color:#3b3560;background:var(--purple-wash)}
+.sub-timing[data-kind="edited"]{color:#e3c98a;border-color:#4a3f26;background:rgb(201 169 97 / .1)}
+
+.timing-src-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.timing-src{font-family:var(--font-text);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--purple-soft);border:1px solid #3b3560;border-radius:5px;padding:4px 8px;background:var(--purple-wash)}
+.timing-snap{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.timing-snap .sub-btn{margin-bottom:8px}
+
+/* ---------- the wave under the player ---------- */
+.wave-wrap{border-top:1px solid var(--line);background:var(--surface-2);padding:8px 11px 9px}
+.wave-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.wave-label{font-family:var(--font-text);font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.wave-tools{display:flex;gap:5px;flex:none}
+.wave{display:block;width:100%;height:72px;border-radius:6px;background:#0d0d12;touch-action:none;cursor:default}
+.wave-hint{font-family:var(--font-text);font-size:.68rem;line-height:1.5;color:var(--text-3);margin:6px 0 0}
+.auto-choice{display:grid;gap:8px;margin-top:14px}
+.auto-choice .opt{margin:0}
+
+@media (max-width:600px){
+  .wave{height:60px}
+  .wave-hint{font-size:.64rem}
+  .sub-timing{font-size:.55rem;padding:2px 5px}
+  .timing-src-row{gap:10px}
 }

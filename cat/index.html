@@ -12,6 +12,7 @@
 <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/cat/cat.css">
+<link rel="stylesheet" href="/assets/translate.css">
 </head>
 <body class="is-cat">
 <header class="site-head">
@@ -50,6 +51,16 @@
     <h1 class="cat-title">Translate the document here, one segment at a time.</h1>
     <p class="cat-lede">Open a contract, a document or a book. The text is cut into numbered segments, your Arabic sits beside each one, and every sentence you finish is kept so it comes back the next time it appears.</p>
     <p class="cat-note">Everything runs in this browser. <b>No account, no server, nothing sent anywhere:</b> the document, the memory and the term list stay on this device, so export or back up anything you would hate to lose.</p>
+
+    <div class="pair-bar" id="pair-bar">
+      <span class="pair-kicker">Languages</span>
+      <label class="pair-field"><span class="pair-label">From</span><select class="pair-sel" id="pair-src" aria-label="Source language"></select></label>
+      <span class="pair-arrow" aria-hidden="true">&rarr;</span>
+      <label class="pair-field"><span class="pair-label">To</span><select class="pair-sel" id="pair-tgt" aria-label="Target language"></select></label>
+      <p class="pair-note" id="pair-note"></p>
+    </div>
+
+    <p class="tool-cross">Working with film? <a href="/subtitles/">Open the subtitling workspace</a> &mdash; it shares this memory and this term list, sentence for sentence.</p>
   </div>
 
   <div class="cat-shell" id="cat-shell" hidden>
@@ -106,7 +117,7 @@
       </ul>
     </div>
     <div class="foot-rule"></div>
-    <p class="foot-note">The document, the translation memory and the term list are stored in this browser on this device. There is no account and no server, so nothing follows you to another computer, and clearing this site's data in the browser deletes the work. Use <b>Documents &rsaquo; Back up</b> to keep a copy.</p>
+    <p class="foot-note">The document, the translation memory and the term list are stored in this browser on this device, and the memory and terms are shared with the subtitling workspace. There is no account and no server, so nothing follows you to another computer, and clearing this site's data in the browser deletes the work. Use <b>Documents &rsaquo; Back up</b> to keep a copy.</p>
   </div>
 </footer>
 
@@ -190,7 +201,7 @@
       <button class="cat-x" type="button" data-close>Close</button>
     </div>
     <div class="cat-dlg-body">
-      <p class="hint">A term found in a segment is underlined in the source and offered in one tap. Edit any line; it saves as you type.</p>
+      <p class="hint" id="gloss-pair">A term found in a segment is underlined in the source and offered in one tap. Edit any line; it saves as you type.</p>
       <label class="field" style="margin-top:14px">
         <span class="field-label">Search the terms</span>
         <input class="input" id="gloss-search" type="search" placeholder="English or Arabic" autocomplete="off" autofocus>
@@ -215,9 +226,9 @@
     <div class="cat-dlg-body">
       <p class="hint" id="export-count"></p>
       <div style="margin-top:16px">
-        <label class="opt"><input type="radio" name="mode" value="ar" checked><span><b>Arabic only</b><span>A clean Word file of the translation, right to left.</span></span></label>
-        <label class="opt"><input type="radio" name="mode" value="side"><span><b>Bilingual, side by side</b><span>A two-column table: English on the left, Arabic on the right.</span></span></label>
-        <label class="opt"><input type="radio" name="mode" value="alt"><span><b>Bilingual, alternating</b><span>Each English segment, then its Arabic underneath.</span></span></label>
+        <label class="opt"><input type="radio" name="mode" value="ar" checked><span><b id="mode-ar-label">Arabic only</b><span>A clean Word file of the translation, laid out the way the target language reads.</span></span></label>
+        <label class="opt"><input type="radio" name="mode" value="side"><span><b id="mode-side-label">Bilingual, side by side</b><span>A two-column table: the source on one side, your translation on the other.</span></span></label>
+        <label class="opt"><input type="radio" name="mode" value="alt"><span><b id="mode-alt-label">Bilingual, alternating</b><span>Each source segment, then its translation underneath.</span></span></label>
       </div>
       <p class="hint" id="export-status" aria-live="polite"></p>
     </div>

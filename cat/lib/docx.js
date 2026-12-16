@@ -6,6 +6,13 @@ import { zip } from './zip.js';
 
 const A4 = { w: 11906, h: 16838 };
 const MARGIN = 1440;
+
+/* Which way the two languages run in this document. Set by buildDocx from the
+   language pair, so an English into Spanish file is laid out left to right and
+   an English into Arabic one right to left. */
+const BCP = { en: 'en-US', ar: 'ar-EG', es: 'es-ES' };
+const NAME = { en: 'English', ar: 'Arabic', es: 'Spanish' };
+let L = { src: 'en', tgt: 'ar', srcBidi: false, tgtBidi: true };
 const TEXT_W = A4.w - MARGIN * 2; // 9026 twips
 
 const esc = (s) => String(s == null ? '' : s)
@@ -25,7 +32,7 @@ function runXml(text, o = {}) {
   const size = o.size || 24;
   rPr.push(`<w:sz w:val="${size}"/><w:szCs w:val="${size}"/>`);
   if (o.bidi) rPr.push('<w:rtl/>');
-  rPr.push(`<w:lang w:val="en-US" w:bidi="ar-EG"/>`);
+  rPr.push(`<w:lang w:val="${BCP[o.lang] || (o.bidi ? BCP[L.tgt] : BCP[L.src]) || 'en-US'}" w:bidi="${BCP[L.tgt] || 'ar-EG'}"/>`);
 
   const lines = value.split('\n');
   const inner = lines.map((line, i) =>
@@ -47,7 +54,7 @@ function pPrXml(o = {}) {
 }
 
 function paraXml(text, o = {}) {
-  return `<w:p>${pPrXml(o)}${runXml(text, { bidi: o.bidi, bold: o.bold, italic: o.italic, color: o.color, size: o.size })}</w:p>`;
+  return `<w:p>${pPrXml(o)}${runXml(text, { bidi: o.bidi, bold: o.bold, italic: o.italic, color: o.color, size: o.size, lang: o.lang })}</w:p>`;
 }
 
 /* ---------------- bilingual table ---------------- */
@@ -61,13 +68,14 @@ function cellXml(text, { width, bidi, bold, color, size }) {
 function tableXml(segments) {
   const half = Math.round(TEXT_W / 2);
   const border = (side) => `<w:${side} w:val="single" w:sz="4" w:space="0" w:color="D9D9D9"/>`;
+  const tgtHead = L.tgtBidi ? 'الترجمة (العربية)' : 'Translation (' + (NAME[L.tgt] || L.tgt) + ')';
   const head = `<w:tr><w:trPr><w:tblHeader/></w:trPr>`
-    + cellXml('Source (English)', { width: half, bidi: false, bold: true, size: 20 })
-    + cellXml('الترجمة (العربية)', { width: half, bidi: true, bold: true, size: 20 })
+    + cellXml('Source (' + (NAME[L.src] || L.src) + ')', { width: half, bidi: L.srcBidi, lang: L.src, bold: true, size: 20 })
+    + cellXml(tgtHead, { width: half, bidi: L.tgtBidi, lang: L.tgt, bold: true, size: 20 })
     + '</w:tr>';
   const rows = segments.map((s) => '<w:tr>'
-    + cellXml(s.src, { width: half, bidi: false, color: '595959', size: 22 })
-    + cellXml(s.tgt, { width: half, bidi: true, size: 24 })
+    + cellXml(s.src, { width: half, bidi: L.srcBidi, lang: L.src, color: '595959', size: 22 })
+    + cellXml(s.tgt, { width: half, bidi: L.tgtBidi, lang: L.tgt, size: 24 })
     + '</w:tr>').join('');
 
   return '<w:tbl><w:tblPr>'
@@ -94,14 +102,15 @@ function documentXml({ title, segments, mode }) {
     body.push('<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr></w:p>');
   } else if (mode === 'alt') {
     for (const s of segments) {
-      body.push(paraXml(s.src, { after: 40, line: 264, color: '6B6B6B', size: 21 }));
-      body.push(paraXml(s.tgt, { bidi: true, jc: 'both', after: 200, line: 300, size: 24, bold: !!s.heading }));
+      body.push(paraXml(s.src, { after: 40, line: 264, color: '6B6B6B', size: 21, bidi: L.srcBidi, lang: L.src, jc: L.srcBidi ? 'right' : 'left' }));
+      body.push(paraXml(s.tgt, { bidi: L.tgtBidi, lang: L.tgt, jc: 'both', after: 200, line: 300, size: 24, bold: !!s.heading }));
     }
   } else {
     for (const s of segments) {
       body.push(paraXml(s.tgt, {
-        bidi: true,
-        jc: s.heading ? 'right' : 'both',
+        bidi: L.tgtBidi,
+        lang: L.tgt,
+        jc: s.heading ? (L.tgtBidi ? 'right' : 'left') : 'both',
         after: s.heading ? 180 : 140,
         line: 300,
         bold: !!s.heading,
@@ -113,7 +122,7 @@ function documentXml({ title, segments, mode }) {
   const sect = '<w:sectPr>'
     + `<w:pgSz w:w="${A4.w}" w:h="${A4.h}"/>`
     + `<w:pgMar w:top="${MARGIN}" w:right="${MARGIN}" w:bottom="${MARGIN}" w:left="${MARGIN}" w:header="720" w:footer="720" w:gutter="0"/>`
-    + (mode === 'ar' ? '<w:bidi/>' : '')
+    + (L.tgtBidi && mode !== 'side' ? '<w:bidi/>' : '')
     + '</w:sectPr>';
 
   return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -170,7 +179,8 @@ function appXml() {
 }
 
 /* segments: [{ src, tgt, heading }] — segments with an empty target are left out. */
-export function buildDocx({ title, segments, mode = 'ar' }) {
+export function buildDocx({ title, segments, mode = 'ar', src = 'en', tgt = 'ar' }) {
+  L = { src, tgt, srcBidi: src === 'ar', tgtBidi: tgt === 'ar' };
   const kept = (segments || []).filter((s) => s && String(s.tgt || '').trim());
   const doc = documentXml({ title, segments: kept, mode });
 

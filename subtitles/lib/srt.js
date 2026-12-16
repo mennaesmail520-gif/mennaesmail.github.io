@@ -148,15 +148,22 @@ function wrap(text, width) {
   return lines;
 }
 
+const LANG_NAME = { en: 'English', ar: 'Arabic', es: 'Spanish' };
+
 export function toTXT(cues, meta) {
+  const m = meta || {};
+  const srcName = LANG_NAME[m.src] || 'Source';
+  const tgtName = LANG_NAME[m.tgt] || 'Translation';
   const head = ['Menna Ismail — subtitle sample'];
-  if (meta && meta.name) head.push('File: ' + meta.name);
-  if (meta && meta.videoName) head.push('Video: ' + meta.videoName);
-  head.push(cues.length + ' lines, English and Arabic', '', ''.padEnd(60, '-'), '');
+  if (m.name) head.push('File: ' + m.name);
+  if (m.videoName) head.push('Video: ' + m.videoName);
+  head.push(cues.length + ' lines, ' + srcName + ' and ' + tgtName, '', ''.padEnd(60, '-'), '');
+  const a = (m.src || 'src').toUpperCase().slice(0, 3);
+  const b = (m.tgt || 'tgt').toUpperCase().slice(0, 3);
   const body = cues.map((c, i) => {
     const stamp = '[' + msToTc(c.start, ',') + ' – ' + msToTc(c.end, ',') + ']';
-    return (i + 1) + '  ' + stamp + '\n   EN  ' + wrap(c.src || '', 76).join('\n       ') +
-      '\n   AR  ' + wrap(c.tgt || '', 76).join('\n       ') + '\n';
+    return (i + 1) + '  ' + stamp + '\n   ' + a + '  ' + wrap(c.src || '', 76).join('\n       ') +
+      '\n   ' + b + '  ' + wrap(c.tgt || '', 76).join('\n       ') + '\n';
   });
   return head.join('\n') + body.join('\n');
 }
