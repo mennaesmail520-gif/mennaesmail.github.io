@@ -1,7 +1,9 @@
 /* Dictionary in the browser.
    Data lives in /data/dict/ split by the first two letters of the word; a shard
    holds both the entries and the inflected forms for its prefix. A search fetches
-   one shard, so a phone downloads a few kilobytes, not a dictionary. */
+   one shard, so a phone downloads a few kilobytes, not a dictionary.
+   One entry per spelling, case-insensitive: every sense of a spelling lives under
+   one entry, proper-noun meanings last, each block showing its own spelling. */
 (() => {
   const app = document.getElementById('app');
   if (!app) return;
@@ -13,24 +15,22 @@
   const foldAr = (s) => (s || '').replace(/[\u064b-\u0652\u0670\u0640]/g, '').replace(/[\u0622\u0623\u0625\u0627\u0671]/g, '\u0627').replace(/\u0649/g, '\u064a').replace(/\u0629/g, '\u0647').trim();
   const POSNAME = {noun:'noun', verb:'verb', adj:'adjective', adv:'adverb', pron:'pronoun', prep:'preposition', conj:'conjunction', det:'determiner', num:'numeral', intj:'interjection', name:'proper noun', prefix:'prefix', suffix:'suffix', phrase:'phrase', proverb:'proverb', contraction:'contraction', article:'article', particle:'particle', symbol:'symbol', character:'character', punct:'punctuation', postp:'postposition', infix:'infix', interfix:'interfix', prep_phrase:'prepositional phrase'};
   const posName = (p) => POSNAME[p] || p;
+  const cap = (f) => f.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
   const loadManifest = () => {
     if (!manifest) manifest = fetch(ROOT + 'manifest.json').then((r) => r.json()).then((d) => (manifest = d));
     return manifest;
   };
-  const shardKey = (prefix) => 's-' + prefix + '.json';
   const loadShard = (prefix) => {
-    if (!shards.has(prefix)) shards.set(prefix, fetch(ROOT + shardKey(prefix)).then((r) => (r.ok ? r.json() : {w:{}})));
+    if (!shards.has(prefix)) shards.set(prefix, fetch(ROOT + 's-' + prefix + '.json').then((r) => (r.ok ? r.json() : {w:{}})));
     return shards.get(prefix);
   };
   const two = (q) => { const p = foldEn(q).slice(0, 2); return /^[a-z]{2}$/.test(p) ? p : 'zz'; };
 
-  // Which shard files answer a query prefix. Shards are split as deep as the
-  // data needs (two letters, then three, four or five) so no single file is big.
   async function shardsFor(q) {
     await loadManifest();
     const f = foldEn(q);
-    let key = /^[a-z]{2}$/.test(f.slice(0, 2)) ? f.slice(0, 2) : 'zz';
+    let key = two(q);
     let kids = manifest.split[key];
     if (!kids) return [key];
     for (;;) {
@@ -51,6 +51,19 @@
       if (p.f) for (const k of Object.keys(p.f)) forms[k] = p.f[k];
     }
     return { words, forms };
+  }
+
+  function hint(e) {
+    const ps = [];
+    for (const b of e.f) {
+      const n = posName(b.p);
+      if (!ps.includes(n)) ps.push(n);
+    }
+    if (ps.includes('proper noun')) {
+      const other = ps.find((x) => x !== 'proper noun');
+      return other ? other + ', proper noun' : 'proper noun';
+    }
+    return ps.slice(0, 2).join(', ');
   }
 
   function searchBox(q) {
@@ -74,21 +87,23 @@
   function renderEntry(e, formOf) {
     const blocks = e.f.map((b) => {
       const senses = b.s.map((s) => '<li>'
-        + (s.f && s.f.length ? s.f.map((f) => '<span class="fld">' + esc(f.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())) + '</span>').join('') : '')
+        + (s.f && s.f.length ? s.f.map((f) => '<span class="fld">' + esc(cap(f)) + '</span>').join('') : '')
         + (s.t && s.t.length ? s.t.map((t) => '<span class="usg">' + esc(t) + '</span>').join('') : '')
         + '<p class="gloss">' + esc(s.g) + '</p>'
         + (s.x && s.x.length ? '<ul class="examples">' + s.x.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '')
         + (s.a && s.a.length ? '<p class="ar-sense"><span class="ar-label">Arabic</span> <span class="ar-run" dir="rtl">' + s.a.map((a) => '<a class="ar" href="#/search/ar/' + encodeURIComponent(a) + '">' + esc(a) + '</a>').join(' ') + '</span></p>' : '')
         + '</li>').join('');
-      return '<section class="pos"><h2 class="pos-head">' + esc(posName(b.p)) + (b.i && b.i.length ? ' <span class="ipa">' + esc(b.i.join('  ')) + '</span>' : '') + '</h2><ol class="senses">' + senses + '</ol></section>';
+      return '<section class="pos"><h2 class="pos-head">' + esc(posName(b.p)) + (b.h ? ' <span class="alt-spelling">' + esc(b.h) + '</span>' : '') + (b.i && b.i.length ? ' <span class="ipa">' + esc(b.i.join('  ')) + '</span>' : '') + '</h2><ol class="senses">' + senses + '</ol></section>';
     }).join('');
     const etys = [];
     if (e.e) etys.push(e.e);
     for (const b of e.f) if (b.e && b.e !== e.e && !etys.includes(b.e)) etys.push(b.e);
     const fields = new Set();
     e.f.forEach((b) => b.s.forEach((s) => (s.f || []).forEach((f) => fields.add(f.replace(/-/g, ' ')))));
+    const variants = (e.v || []).filter((x) => x !== e.w);
     app.innerHTML = '<article class="entry"><p class="crumb"><a href="#/">Dictionary</a> / ' + esc(e.w) + '</p>'
       + '<h1 class="entry-word">' + esc(e.w) + '</h1>'
+      + (variants.length ? '<p class="entry-variants">Also written ' + variants.map((x) => '<b>' + esc(x) + '</b>').join(', ') + '. Every meaning below is kept, separated by part of speech and field.</p>' : '')
       + (formOf ? '<p class="form-note">An inflected form of <a href="#/word/' + encodeURIComponent(formOf) + '">' + esc(formOf) + '</a>.</p>' : '')
       + blocks
       + (etys.length ? '<div class="ety"><h2>' + (etys.length > 1 ? 'Etymologies' : 'Etymology') + '</h2>' + etys.map((t) => '<p>' + esc(t) + '</p>').join('') + '</div>' : '')
@@ -105,7 +120,8 @@
     const lemma = forms[w] || forms[Object.keys(forms).find((x) => foldEn(x) === foldEn(w)) || ''];
     if (lemma) {
       const s2 = await collect(lemma);
-      if (s2.words[lemma]) { renderEntry(s2.words[lemma], lemma); return; }
+      const l = s2.words[lemma] || s2.words[Object.keys(s2.words).find((x) => foldEn(x) === foldEn(lemma)) || ''];
+      if (l) { renderEntry(l, lemma); return; }
       app.innerHTML = '<p class="aside"><strong>' + esc(w) + '</strong> is a form of <a href="#/word/' + encodeURIComponent(lemma) + '">' + esc(lemma) + '</a>. <a href="#/">Back to the dictionary</a>.</p>';
       return;
     }
@@ -138,8 +154,9 @@
         let ar = '';
         for (const b of e.f) for (const s of b.s) if (s.a && s.a.length) { ar = s.a[0]; break; }
         return '<li><a href="#/word/' + encodeURIComponent(w) + '">' + esc(w) + '</a>'
+          + '<span class="row-meta"><span class="poshint">' + esc(hint(e)) + '</span>'
           + (e.n === 1 ? '<span class="name-tag">name</span>' : '')
-          + (ar ? '<span class="ar">' + esc(ar) + '</span>' : '') + '</li>';
+          + (ar ? '<span class="ar">' + esc(ar) + '</span>' : '') + '</span></li>';
       }).join('') + '</ul>';
   }
 
@@ -179,7 +196,6 @@
   async function renderLetter(l) {
     await loadManifest();
     const kids = Object.keys(manifest.prefixes).filter((p) => p[0] === l).sort();
-    const split = manifest.split;
     app.innerHTML = searchBox('')
       + '<p class="crumb"><a href="#/">Dictionary</a> / ' + esc(l.toUpperCase()) + '</p>'
       + '<p class="counts">' + (manifest.letters[l] || 0).toLocaleString('en-US') + ' headwords</p>'
@@ -197,7 +213,7 @@
     app.innerHTML = searchBox('')
       + '<p class="crumb"><a href="#/">Dictionary</a> / <a href="#/letter/' + esc(p[0]) + '">' + esc(p[0].toUpperCase()) + '</a> / ' + esc(p) + '</p>'
       + '<p class="counts">' + list.length.toLocaleString('en-US') + ' headwords</p>'
-      + '<ul class="results">' + list.map((w) => '<li><a href="#/word/' + encodeURIComponent(w) + '">' + esc(w) + '</a>' + (words[w].n === 1 ? '<span class="name-tag">name</span>' : '') + '</li>').join('') + '</ul>';
+      + '<ul class="results">' + list.map((w) => '<li><a href="#/word/' + encodeURIComponent(w) + '">' + esc(w) + '</a><span class="row-meta"><span class="poshint">' + esc(hint(words[w])) + '</span>' + (words[w].n === 1 ? '<span class="name-tag">name</span>' : '') + '</span></li>').join('') + '</ul>';
     wire();
   }
 
