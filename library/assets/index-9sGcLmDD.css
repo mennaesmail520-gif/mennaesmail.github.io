@@ -466,3 +466,239 @@ details.wp-step { display: block; }
     .wp-shape-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 28px; }
     .wp-shape-list > div:nth-child(2) { border-top: 0; padding-top: 0; }
 }
+
+/* Poetry.
+
+   The same paper, hairline and numbered spine as the rest of the Library.
+   The one thing added is the poem itself: set in the display serif, in
+   stanzas, on a slightly warmer sheet, with nothing else on it. A poem on a
+   page should look like a poem and not like a paragraph. */
+
+.pt-form {
+    display: block;
+    margin-top: 7px;
+    font: 600 11px/1.4 var(--ds-font-text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cs-accent-ink);
+}
+
+.pt-note { margin: 0; max-width: 64ch; font-size: 15.5px; line-height: 1.65; color: #2b2423; }
+
+.pt-part { display: grid; gap: 10px; padding-top: 2px; }
+
+.pt-poem {
+    max-width: 32rem;
+    padding: 22px 22px 18px;
+    background: #fbf9f3;
+    border: 1px solid #ded8c9;
+    border-radius: 12px;
+}
+.pt-stanza {
+    margin: 0 0 1.1em;
+    font: 400 clamp(15px, 1.35vw, 17px)/1.9 var(--font-display, Georgia, serif);
+    letter-spacing: 0.002em;
+    color: #1d1a24;
+}
+/* one line of the poem to a line: a line that has to wrap hangs its
+   continuation under an indent, so a wrap is never read as a new line */
+.pt-line { display: block; padding-left: 1.2em; text-indent: -1.2em; }
+.pt-stanza:last-child { margin-bottom: 0; }
+
+.pt-gloss { display: grid; margin: 0; border-top: 1px solid #e0d9ca; }
+.pt-gloss > div {
+    display: grid;
+    grid-template-columns: minmax(110px, 190px) 1fr;
+    gap: 16px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e9e2d4;
+}
+.pt-gloss dt { font: 600 13px/1.55 var(--ds-font-text); color: var(--cs-accent-ink); }
+.pt-gloss dd { margin: 0; font-size: 14.5px; line-height: 1.55; color: #3c3946; }
+
+.pt-qs-note { margin: 0; max-width: 60ch; font-size: 13.5px; line-height: 1.55; color: #6b6777; }
+.pt-qs { margin: 0; padding-inline-start: 22px; display: grid; gap: 16px; }
+.pt-qs li { break-inside: avoid; }
+.pt-q { margin: 0 0 7px; max-width: 64ch; font-size: 15.5px; line-height: 1.6; color: #241d1d; }
+
+details.pt-a { display: block; }
+details.pt-a > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 6px 13px;
+    border: 1px solid var(--cs-accent-line);
+    border-radius: 999px;
+    background: var(--cs-accent-wash);
+    font: 600 11px/1 var(--ds-font-text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cs-accent-ink);
+    cursor: pointer;
+    list-style: none;
+}
+details.pt-a > summary::-webkit-details-marker { display: none; }
+details.pt-a > summary:hover { background: rgb(110 85 219 / 0.16); }
+details.pt-a > summary:focus-visible { outline: 2px solid var(--cs-accent-ink); outline-offset: 2px; }
+details.pt-a[open] > summary { background: rgb(110 85 219 / 0.2); }
+details.pt-a p { margin: 10px 0 0; max-width: 64ch; font-size: 14.5px; line-height: 1.65; color: #3c3946; }
+
+@media (max-width: 560px) {
+    .pt-poem { max-width: none; padding: 15px 10px 12px; }
+    .pt-stanza { font-size: 14px; line-height: 1.85; }
+    .pt-line { padding-left: 1.1em; text-indent: -1.1em; }
+    .pt-gloss > div { grid-template-columns: 1fr; gap: 3px; padding: 9px 0; }
+    .pt-qs { padding-inline-start: 20px; }
+}
+
+@media print {
+    .pt-poem { padding: 0; background: none; border: 0; }
+    .pt-stanza { font-size: 11.5pt; line-height: 1.6; break-inside: avoid; }
+    .pt-poem { max-width: none; }
+    .pt-part { break-inside: avoid; }
+    .pt-gloss > div { break-inside: avoid; }
+    details.pt-a > summary { display: none !important; }
+    details.pt-a p { margin-top: 2px; }
+}
+
+/* Shakespeare's English.
+
+   A primer in four blocks, a search box, an A to Z jump bar, and the words
+   themselves as a glossary: the word in the display serif, the modern English
+   beside it, and the line it comes from under it. Print drops the search and
+   the jump bar and keeps the whole list. */
+
+.sh-primer {
+    display: grid;
+    gap: 16px;
+    padding: 20px 20px 18px;
+    background: #fbf9f3;
+    border: 1px solid #ded8c9;
+    border-radius: 12px;
+}
+.sh-primer-block { display: grid; gap: 6px; }
+.sh-primer-title {
+    margin: 0;
+    font: 500 15px/1.3 var(--ds-font-text);
+    letter-spacing: 0.01em;
+    color: #17141f;
+}
+.sh-primer-body { margin: 0; max-width: 68ch; font-size: 14.5px; line-height: 1.62; color: #3c3946; }
+.sh-primer-eg { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; }
+.sh-eg {
+    padding: 3px 9px;
+    border: 1px solid rgb(110 85 219 / 0.28);
+    border-radius: 999px;
+    background: rgb(110 85 219 / 0.07);
+    font: 400 12.5px/1.6 var(--font-display, Georgia, serif);
+    color: var(--cs-accent-ink);
+}
+
+.sh-words { display: grid; gap: 14px; }
+.sh-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; }
+.sh-search { display: grid; gap: 6px; flex: 1 1 260px; max-width: 420px; }
+.sh-search-label {
+    font: 600 11px/1 var(--ds-font-text);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cs-accent-ink);
+}
+.sh-search input {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #cfc2ba;
+    border-radius: 8px;
+    background: #fff;
+    font: 400 15px/1.3 var(--ds-font-text);
+    color: #17141f;
+}
+.sh-search input:focus-visible { outline: 2px solid var(--cs-accent-ink); outline-offset: 2px; border-color: var(--cs-accent-line); }
+.sh-count { margin: 0; font-size: 13px; line-height: 1.5; color: #6b6777; }
+
+.sh-az { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 0 6px; border-bottom: 1px solid #e0d9ca; }
+.sh-az-link {
+    display: grid;
+    cursor: pointer;
+    place-items: center;
+    min-width: 30px;
+    min-height: 30px;
+    border: 1px solid rgb(110 85 219 / 0.22);
+    border-radius: 6px;
+    background: rgb(110 85 219 / 0.05);
+    font: 600 12px/1 var(--ds-font-text);
+    letter-spacing: 0.04em;
+    color: var(--cs-accent-ink);
+    text-decoration: none;
+    font-family: var(--ds-font-text);
+}
+.sh-az-link:hover { background: rgb(110 85 219 / 0.14); }
+.sh-az-link:focus-visible { outline: 2px solid var(--cs-accent-ink); outline-offset: 2px; }
+
+.sh-status { margin: 0; font-size: 14.5px; color: #6b6777; }
+.sh-empty {
+    display: grid;
+    gap: 6px;
+    padding: 18px;
+    border: 1px dashed #d6cfbf;
+    border-radius: 12px;
+    background: #fdfbf6;
+}
+.sh-empty-title { margin: 0; font: 500 16px/1.3 var(--ds-font-text); color: #17141f; }
+.sh-empty p { margin: 0; max-width: 64ch; font-size: 14.5px; line-height: 1.55; color: #4a3f3e; }
+.sh-empty code { font-size: 13px; }
+
+.sh-group { display: grid; gap: 4px; scroll-margin-top: 80px; }
+.sh-letter {
+    margin: 18px 0 4px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #d9d2c0;
+    font: 400 clamp(20px, 2.4vw, 24px)/1 var(--font-display, Georgia, serif);
+    letter-spacing: 0.02em;
+    color: var(--cs-accent-ink);
+}
+.sh-list { margin: 0; display: grid; }
+.sh-entry {
+    display: grid;
+    grid-template-columns: minmax(120px, 200px) 1fr;
+    gap: 6px 20px;
+    padding: 11px 0;
+    border-bottom: 1px solid #ece6da;
+    break-inside: avoid;
+}
+.sh-w {
+    font: 400 17px/1.3 var(--font-display, Georgia, serif);
+    letter-spacing: -0.01em;
+    color: #17141f;
+}
+.sh-d { margin: 0; display: grid; gap: 4px; }
+.sh-m { font: 500 14.5px/1.5 var(--ds-font-text); color: #2b2423; }
+.sh-n { font-size: 13.5px; line-height: 1.55; color: #6b6777; }
+.sh-q {
+    font: 400 15px/1.5 var(--font-display, Georgia, serif);
+    color: #1d1a24;
+}
+.sh-c {
+    font: 500 11px/1.4 var(--ds-font-text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cs-accent-ink);
+}
+
+@media (max-width: 620px) {
+    .sh-primer { padding: 16px 15px 14px; }
+    .sh-entry { grid-template-columns: 1fr; gap: 3px; padding: 12px 0; }
+    .sh-w { font-size: 18px; }
+    .sh-letter { margin-top: 14px; }
+}
+
+@media print {
+    .sh-tools, .sh-az { display: none !important; }
+    .sh-primer { padding: 0; background: none; border: 0; }
+    .sh-primer-body { font-size: 10.5pt; }
+    .sh-entry { padding: 5px 0; break-inside: avoid; }
+    .sh-w { font-size: 11pt; }
+    .sh-m { font-size: 9.5pt; }
+    .sh-q { font-size: 10pt; }
+    .sh-letter { margin: 10px 0 2px; }
+}

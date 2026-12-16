@@ -1,0 +1,3511 @@
+{
+ "words": [
+  {
+   "w": "a'",
+   "m": "of, on, he",
+   "n": "a' my heart is of my heart; a' Thursday is on Thursday; a' comes is he comes.",
+   "q": "How, if a’ will not stand?",
+   "c": "Much Ado About Nothing, Act III, Scene iii"
+  },
+  {
+   "w": "abide",
+   "m": "endure, or stay",
+   "n": "",
+   "q": "If it be found so, some will dear abide it.",
+   "c": "Julius Caesar, Act III, Scene ii"
+  },
+  {
+   "w": "aby",
+   "m": "pay for",
+   "n": "To aby is to pay the price of something.",
+   "q": "Lest to thy peril thou aby it dear.",
+   "c": "A Midsummer Night’s Dream, Act III, Scene ii"
+  },
+  {
+   "w": "alack",
+   "m": "alas",
+   "n": "An exclamation of regret.",
+   "q": "Alack, too weak the conflict to support!",
+   "c": "King Lear, Act V, Scene iii"
+  },
+  {
+   "w": "amongst",
+   "m": "among",
+   "n": "",
+   "q": "Flew on him, and amongst them fell’d him dead;",
+   "c": "King Lear, Act IV, Scene ii"
+  },
+  {
+   "w": "an",
+   "m": "if",
+   "n": "Not the article. An you will is if you will; an it please you is if it please you.",
+   "q": "An you will not be answered with reason, I must die.",
+   "c": "As You Like It, Act II, Scene vii"
+  },
+  {
+   "w": "and",
+   "m": "if",
+   "n": "And you will means if you will.",
+   "q": "And if mine eyes can wound, now let them kill thee.",
+   "c": "As You Like It, Act III, Scene v"
+  },
+  {
+   "w": "angel",
+   "m": "a gold coin",
+   "n": "So called from the angel stamped on it.",
+   "q": "For Brutus, as you know, was Caesar’s angel.",
+   "c": "Julius Caesar, Act III, Scene ii"
+  },
+  {
+   "w": "anon",
+   "m": "at once, or soon",
+   "n": "Usually at once: I come anon means I am coming now.",
+   "q": "Well; more anon.—Comes the King forth, I pray you?",
+   "c": "Macbeth, Act IV, Scene iii"
+  },
+  {
+   "w": "appeach",
+   "m": "accuse",
+   "n": "",
+   "q": "I will appeach the villain.",
+   "c": "Richard II, Act V, Scene ii"
+  },
+  {
+   "w": "appertain",
+   "m": "belong",
+   "n": "",
+   "q": "That appertain unto a burial.",
+   "c": "Much Ado About Nothing, Act IV, Scene i"
+  },
+  {
+   "w": "apprehension",
+   "m": "understanding, or fear",
+   "n": "",
+   "q": "If the English had any apprehension, they would run away.",
+   "c": "Henry V, Act III, Scene vii"
+  },
+  {
+   "w": "argue",
+   "m": "prove, show",
+   "n": "To argue a man a fool is to prove him one.",
+   "q": "You would have bid me argue like a father.",
+   "c": "Richard II, Act I, Scene iii"
+  },
+  {
+   "w": "arrant",
+   "m": "thorough, out-and-out",
+   "n": "An arrant knave is a complete knave.",
+   "q": "Prince and Poins be not two arrant cowards, there’s no equity stirring.",
+   "c": "Henry IV, Part 1, Act II, Scene ii"
+  },
+  {
+   "w": "art",
+   "m": "are",
+   "n": "The old second person singular of be: thou art.",
+   "q": "Thou art more lovely and more temperate:",
+   "c": "Sonnet 18"
+  },
+  {
+   "w": "aught",
+   "m": "anything",
+   "n": "",
+   "q": "In neither aught, or in extremity.",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "avoid",
+   "m": "leave, get rid of",
+   "n": "",
+   "q": "Is to avoid the aim. Therefore to horse;",
+   "c": "Macbeth, Act II, Scene iii"
+  },
+  {
+   "w": "awful",
+   "m": "awe-inspiring",
+   "n": "Full of awe, not bad.",
+   "q": "To pay their awful duty to our presence?",
+   "c": "Richard II, Act III, Scene iii"
+  },
+  {
+   "w": "ay",
+   "m": "yes",
+   "n": "Pronounced eye. Not the aye of for ever.",
+   "q": "Ay, tell me that, and unyoke.",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "baggage",
+   "m": "worthless woman",
+   "n": "An insult, sometimes playful.",
+   "q": "Hang thee young baggage, disobedient wretch!",
+   "c": "Romeo and Juliet, Act III, Scene v"
+  },
+  {
+   "w": "base",
+   "m": "low-born, vile",
+   "n": "",
+   "q": "Are base respects of thrift, but none of love.",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "bate",
+   "m": "reduce, abate",
+   "n": "",
+   "q": "Bate, I beseech you, widow Dido.",
+   "c": "The Tempest, Act II, Scene i"
+  },
+  {
+   "w": "bawcock",
+   "m": "fine fellow",
+   "n": "From the French beau coq, a fine cock.",
+   "q": "Good bawcock, bate thy rage; use lenity, sweet chuck!",
+   "c": "Henry V, Act III, Scene ii"
+  },
+  {
+   "w": "bawd",
+   "m": "brothel keeper, go-between",
+   "n": "",
+   "q": "Mercy to thee would prove itself a bawd.",
+   "c": "Measure for Measure, Act III, Scene i"
+  },
+  {
+   "w": "beadle",
+   "m": "parish officer",
+   "n": "",
+   "q": "Thou rascal beadle, hold thy bloody hand!",
+   "c": "King Lear, Act IV, Scene vi"
+  },
+  {
+   "w": "beget",
+   "m": "father, produce",
+   "n": "",
+   "q": "That those whom you call’d fathers did beget you.",
+   "c": "Henry V, Act III, Scene i"
+  },
+  {
+   "w": "belike",
+   "m": "probably",
+   "n": "",
+   "q": "Why then, belike he likes it not, perdie.",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "bend",
+   "m": "aim, direct",
+   "n": "",
+   "q": "When that which makes me bend makes the King bow;",
+   "c": "King Lear, Act III, Scene vi"
+  },
+  {
+   "w": "benison",
+   "m": "blessing",
+   "n": "",
+   "q": "Without our grace, our love, our benison.",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "bereave",
+   "m": "rob, deprive",
+   "n": "",
+   "q": "I’ll not bereave you of your servant.",
+   "c": "Pericles, Act IV, Scene i"
+  },
+  {
+   "w": "beseech",
+   "m": "beg",
+   "n": "",
+   "q": "I do beseech you give him leave to go.",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "beshrew",
+   "m": "curse mildly",
+   "n": "",
+   "q": "And meant to wreck thee. But beshrew my jealousy!",
+   "c": "Hamlet, Act II, Scene i"
+  },
+  {
+   "w": "bestow",
+   "m": "give, place",
+   "n": "",
+   "q": "Bestow this place on us a little while.",
+   "c": "Hamlet, Act IV, Scene i"
+  },
+  {
+   "w": "bethink",
+   "m": "consider, remind oneself",
+   "n": "",
+   "q": "Trust to’t, bethink you, I’ll not be forsworn.",
+   "c": "Romeo and Juliet, Act III, Scene v"
+  },
+  {
+   "w": "betide",
+   "m": "happen to",
+   "n": "Woe betide him.",
+   "q": "If he were dead, what would betide on me?",
+   "c": "Richard II, Act I, Scene iii"
+  },
+  {
+   "w": "betimes",
+   "m": "early, in good time",
+   "n": "",
+   "q": "Since no man has aught of what he leaves, what is’t to leave betimes?",
+   "c": "Hamlet, Act V, Scene ii"
+  },
+  {
+   "w": "betoken",
+   "m": "signify",
+   "n": "",
+   "q": "And with such maimed rites? This doth betoken",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "betwixt",
+   "m": "between",
+   "n": "",
+   "q": "I would have all well betwixt you.",
+   "c": "King Lear, Act II, Scene iv"
+  },
+  {
+   "w": "bid",
+   "m": "ask, command, invite",
+   "n": "To bid a man come is to ask him, not to order him.",
+   "q": "But who did bid thee join with us?",
+   "c": "Macbeth, Act III, Scene iii"
+  },
+  {
+   "w": "blench",
+   "m": "flinch, turn aside",
+   "n": "",
+   "q": "I’ll tent him to the quick. If he but blench,",
+   "c": "Hamlet, Act II, Scene ii"
+  },
+  {
+   "w": "brave",
+   "m": "fine, splendid",
+   "n": "Not only courageous: a brave show is a fine show.",
+   "q": "That slew thy kinsman, brave Mercutio.",
+   "c": "Romeo and Juliet, Act III, Scene i"
+  },
+  {
+   "w": "brook",
+   "m": "tolerate",
+   "n": "",
+   "q": "I can no longer brook thy vanities.",
+   "c": "Henry IV, Part 1, Act V, Scene iv"
+  },
+  {
+   "w": "bully",
+   "m": "fine fellow, darling",
+   "n": "A term of praise or affection, not a threat.",
+   "q": "What sayest thou, bully Bottom?",
+   "c": "A Midsummer Night’s Dream, Act III, Scene i"
+  },
+  {
+   "w": "but",
+   "m": "except, only",
+   "n": "But one is only one; all but he is all except him.",
+   "q": "But out alack, he was but one hour mine,",
+   "c": "Sonnet 33"
+  },
+  {
+   "w": "by and by",
+   "m": "presently, at once",
+   "n": "In Shakespeare it usually means now, not later.",
+   "q": "By and by is easily said. Leave me, friends.",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "caitiff",
+   "m": "wretch, villain",
+   "n": "Literally a captive; a miserable person.",
+   "q": "Here lives a caitiff wretch would sell it him.",
+   "c": "Romeo and Juliet, Act V, Scene i"
+  },
+  {
+   "w": "canst",
+   "m": "can",
+   "n": "With thou: thou canst.",
+   "q": "Thou canst not then be false to any man.",
+   "c": "Hamlet, Act I, Scene iii"
+  },
+  {
+   "w": "cast",
+   "m": "throw, or reckon",
+   "n": "To cast a reckoning is to add up an account.",
+   "q": "Be it lawful, I take up what’s cast away.",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "certes",
+   "m": "certainly",
+   "n": "",
+   "q": "Certes, she did, the kitchen-vestal scorn’d you.",
+   "c": "The Comedy of Errors, Act IV, Scene iv"
+  },
+  {
+   "w": "chafe",
+   "m": "fret, rub",
+   "n": "",
+   "q": "I chafe you, if I tarry; let me go.",
+   "c": "The Taming of the Shrew, Act II, Scene i"
+  },
+  {
+   "w": "chide",
+   "m": "scold",
+   "n": "",
+   "q": "O, what a beast was I to chide at him!",
+   "c": "Romeo and Juliet, Act III, Scene ii"
+  },
+  {
+   "w": "choler",
+   "m": "anger",
+   "n": "From the yellow bile, one of the four humours.",
+   "q": "No, my lord; rather with choler.",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "churl",
+   "m": "peasant, rude fellow",
+   "n": "",
+   "q": "And, tender churl, mak’st waste in niggarding:",
+   "c": "Sonnet 1"
+  },
+  {
+   "w": "civil",
+   "m": "civilised, orderly; also polite",
+   "n": "",
+   "q": "That shall civil sayings show.",
+   "c": "As You Like It, Act III, Scene ii"
+  },
+  {
+   "w": "cleave",
+   "m": "split, or cling",
+   "n": "Two verbs that look alike: to cleave a log, and to cleave to a wife.",
+   "q": "And cleave the general ear with horrid speech;",
+   "c": "Hamlet, Act II, Scene ii"
+  },
+  {
+   "w": "clepe",
+   "m": "call, name",
+   "n": "",
+   "q": "They clepe us drunkards, and with swinish phrase",
+   "c": "Hamlet, Act I, Scene iv"
+  },
+  {
+   "w": "clown",
+   "m": "rustic, comic servant",
+   "n": "A country fellow, or the play's comic part.",
+   "q": "By my soul, a swain, a most simple clown!",
+   "c": "Love’s Labour’s Lost, Act IV, Scene i"
+  },
+  {
+   "w": "cloy",
+   "m": "glut, sate",
+   "n": "",
+   "q": "And now I cloy me with beholding it.",
+   "c": "Richard II, Act IV, Scene iv"
+  },
+  {
+   "w": "comest",
+   "m": "come",
+   "n": "Thou comest.",
+   "q": "Thou wilt fall backward when thou comest to age;",
+   "c": "Romeo and Juliet, Act I, Scene iii"
+  },
+  {
+   "w": "compass",
+   "m": "achieve, go round",
+   "n": "",
+   "q": "It strains me past the compass of my wits.",
+   "c": "Romeo and Juliet, Act IV, Scene i"
+  },
+  {
+   "w": "conceit",
+   "m": "idea, fancy",
+   "n": "What one conceives in the mind, not vanity.",
+   "q": "Conceit in weakest bodies strongest works.",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "conceive",
+   "m": "understand, become pregnant",
+   "n": "",
+   "q": "Tongue nor heart cannot conceive nor name thee!",
+   "c": "Macbeth, Act II, Scene iii"
+  },
+  {
+   "w": "confound",
+   "m": "destroy, ruin",
+   "n": "",
+   "q": "Confound and swallow navigation up;",
+   "c": "Macbeth, Act IV, Scene i"
+  },
+  {
+   "w": "consort",
+   "m": "associate with",
+   "n": "",
+   "q": "Yes, madam, he was of that consort.",
+   "c": "King Lear, Act II, Scene i"
+  },
+  {
+   "w": "constable",
+   "m": "parish policeman",
+   "n": "",
+   "q": "Shall yield them little, tell the Constable.",
+   "c": "Henry V, Act IV, Scene iii"
+  },
+  {
+   "w": "constrain",
+   "m": "force",
+   "n": "",
+   "q": "I would your Grace would constrain me to tell.",
+   "c": "Much Ado About Nothing, Act I, Scene i"
+  },
+  {
+   "w": "content",
+   "m": "satisfy",
+   "n": "",
+   "q": "I am content, so thou wilt have it so.",
+   "c": "Romeo and Juliet, Act III, Scene v"
+  },
+  {
+   "w": "control",
+   "m": "check, restrain",
+   "n": "A controller is one who keeps the accounts.",
+   "q": "May blame, but not control. Who’s there? The traitor?",
+   "c": "King Lear, Act III, Scene vii"
+  },
+  {
+   "w": "convince",
+   "m": "prove wrong",
+   "n": "To convince a man is to defeat him in argument, not to persuade him.",
+   "q": "That time of both this truth shall ne’er convince,",
+   "c": "Pericles, Act I, Scene ii"
+  },
+  {
+   "w": "cope",
+   "m": "meet, encounter",
+   "n": "",
+   "q": "We freely cope your courteous pains withal.",
+   "c": "The Merchant of Venice, Act IV, Scene i"
+  },
+  {
+   "w": "couldst",
+   "m": "could",
+   "n": "With thou: thou couldst.",
+   "q": "Wake Duncan with thy knocking! I would thou couldst!",
+   "c": "Macbeth, Act II, Scene ii"
+  },
+  {
+   "w": "countenance",
+   "m": "support, favour",
+   "n": "Literally the face; to countenance is to put a good face on.",
+   "q": "Both countenance and excuse.—Ho, Guildenstern!",
+   "c": "Hamlet, Act IV, Scene i"
+  },
+  {
+   "w": "coxcomb",
+   "m": "fool",
+   "n": "Literally a jester's cap.",
+   "q": "Sirrah, you were best take my coxcomb.",
+   "c": "King Lear, Act I, Scene iv"
+  },
+  {
+   "w": "coz",
+   "m": "cousin, kinsman",
+   "n": "Used for any relative, and for a close friend.",
+   "q": "Were I my father, coz, would I do this?",
+   "c": "As You Like It, Act I, Scene ii"
+  },
+  {
+   "w": "cull",
+   "m": "pick, select",
+   "n": "",
+   "q": "And do you now cull out a holiday?",
+   "c": "Julius Caesar, Act I, Scene i"
+  },
+  {
+   "w": "cunning",
+   "m": "skilful, knowing",
+   "n": "Not deceitful: a cunning man is one who knows his craft.",
+   "q": "Sirrah, go hire me twenty cunning cooks.",
+   "c": "Romeo and Juliet, Act IV, Scene ii"
+  },
+  {
+   "w": "curious",
+   "m": "careful, intricate",
+   "n": "",
+   "q": "What curious eye doth quote deformities?",
+   "c": "Romeo and Juliet, Act I, Scene iv"
+  },
+  {
+   "w": "curst",
+   "m": "ill-tempered, shrewish",
+   "n": "",
+   "q": "Here she comes, curst and sad.",
+   "c": "A Midsummer Night’s Dream, Act III, Scene ii"
+  },
+  {
+   "w": "daff",
+   "m": "put aside",
+   "n": "To daff a man is to put him off.",
+   "q": "To daff’t for our repose, shall hear a storm.",
+   "c": "Antony and Cleopatra, Act IV, Scene iv"
+  },
+  {
+   "w": "darest",
+   "m": "dare",
+   "n": "Thou darest.",
+   "q": "I say ’tis copper. Darest thou be as good as thy word now?",
+   "c": "Henry IV, Part 1, Act III, Scene iii"
+  },
+  {
+   "w": "deal",
+   "m": "have dealings, behave",
+   "n": "",
+   "q": "Makes thee the happier. Heavens deal so still!",
+   "c": "King Lear, Act IV, Scene i"
+  },
+  {
+   "w": "debate",
+   "m": "consider, discuss",
+   "n": "",
+   "q": "Will not debate the question of this straw!",
+   "c": "Hamlet, Act IV, Scene iv"
+  },
+  {
+   "w": "deck",
+   "m": "adorn, dress",
+   "n": "",
+   "q": "Go thou to Juliet, help to deck up her.",
+   "c": "Romeo and Juliet, Act IV, Scene ii"
+  },
+  {
+   "w": "deem",
+   "m": "judge, think",
+   "n": "",
+   "q": "May deem that you are worthily deposed.",
+   "c": "Richard II, Act IV, Scene i"
+  },
+  {
+   "w": "defy",
+   "m": "reject, renounce",
+   "n": "",
+   "q": "Is it even so? Then I defy you, stars!",
+   "c": "Romeo and Juliet, Act V, Scene i"
+  },
+  {
+   "w": "deliver",
+   "m": "report, speak, hand over",
+   "n": "To deliver a message is to speak it aloud.",
+   "q": "That I have longed long to re-deliver.",
+   "c": "Hamlet, Act III, Scene i"
+  },
+  {
+   "w": "demand",
+   "m": "ask",
+   "n": "Not yet to require.",
+   "q": "What is’t thou canst demand?",
+   "c": "The Tempest, Act I, Scene ii"
+  },
+  {
+   "w": "depart",
+   "m": "part, separate",
+   "n": "",
+   "q": "Come like shadows, so depart!",
+   "c": "Macbeth, Act IV, Scene i"
+  },
+  {
+   "w": "descry",
+   "m": "see, catch sight of",
+   "n": "",
+   "q": "We cannot without circumstance descry.",
+   "c": "Romeo and Juliet, Act V, Scene iii"
+  },
+  {
+   "w": "devise",
+   "m": "plan, invent",
+   "n": "",
+   "q": "This falls out better than I could devise.",
+   "c": "A Midsummer Night’s Dream, Act III, Scene ii"
+  },
+  {
+   "w": "didst",
+   "m": "did",
+   "n": "Second person singular past of do: thou didst.",
+   "q": "If thou didst it, thou art the nonpareil.",
+   "c": "Macbeth, Act III, Scene iv"
+  },
+  {
+   "w": "digest",
+   "m": "arrange, order",
+   "n": "To digest a speech is to set it in order.",
+   "q": "With my two daughters’ dowers digest this third:",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "discourse",
+   "m": "reasoning, conversation",
+   "n": "",
+   "q": "And with the incorporal air do hold discourse?",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "dispatch",
+   "m": "kill, finish",
+   "n": "",
+   "q": "Dispatch I say, and find the forester.",
+   "c": "A Midsummer Night’s Dream, Act IV, Scene i"
+  },
+  {
+   "w": "doff",
+   "m": "take off",
+   "n": "To doff a hat.",
+   "q": "To doff their dire distresses.",
+   "c": "Macbeth, Act IV, Scene iii"
+  },
+  {
+   "w": "doit",
+   "m": "a tiny coin",
+   "n": "Used for a trifle.",
+   "q": "I’d not have given a doit. Hark, how they joy!",
+   "c": "Coriolanus, Act V, Scene iv"
+  },
+  {
+   "w": "dole",
+   "m": "grief, sorrow",
+   "n": "",
+   "q": "In equal scale weighing delight and dole,",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "dost",
+   "m": "do",
+   "n": "Second person singular of do: thou dost.",
+   "q": "What man dost thou dig it for?",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "doth",
+   "m": "does",
+   "n": "Third person singular of do: he doth.",
+   "q": "Which now to claim my vantage doth invite me.",
+   "c": "Hamlet, Act V, Scene ii"
+  },
+  {
+   "w": "doubt",
+   "m": "fear, suspect",
+   "n": "I doubt it means I fear it.",
+   "q": "We doubt it nothing: heartily farewell.",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "dread",
+   "m": "feared, awe-inspiring",
+   "n": "",
+   "q": "From the dread summit of this chalky bourn.",
+   "c": "King Lear, Act IV, Scene vi"
+  },
+  {
+   "w": "ducat",
+   "m": "a gold coin",
+   "n": "",
+   "q": "Dead for a ducat, dead!",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "dwell",
+   "m": "stay, live",
+   "n": "",
+   "q": "Than by destruction dwell in doubtful joy.",
+   "c": "Macbeth, Act III, Scene ii"
+  },
+  {
+   "w": "e'en",
+   "m": "even",
+   "n": "",
+   "q": "Shall I re-deliver you e’en so?",
+   "c": "Hamlet, Act V, Scene ii"
+  },
+  {
+   "w": "e'er",
+   "m": "ever",
+   "n": "",
+   "q": "As e’er my conversation cop’d withal.",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "effect",
+   "m": "accomplish",
+   "n": "",
+   "q": "For this effect defective comes by cause.",
+   "c": "Hamlet, Act II, Scene ii"
+  },
+  {
+   "w": "eke",
+   "m": "add to, lengthen",
+   "n": "To eke out is to make last by adding.",
+   "q": "And eke out our performance with your mind.",
+   "c": "Henry V, Act III"
+  },
+  {
+   "w": "'em",
+   "m": "them",
+   "n": "",
+   "q": "Then you’ll buy ’em to sell again.",
+   "c": "Macbeth, Act IV, Scene ii"
+  },
+  {
+   "w": "engross",
+   "m": "buy up wholesale",
+   "n": "Also to write out in large letters.",
+   "q": "To engross up glorious deeds on my behalf,",
+   "c": "Henry IV, Part 1, Act III, Scene ii"
+  },
+  {
+   "w": "entreat",
+   "m": "beg, ask",
+   "n": "",
+   "q": "Which I’ll entreat to lead me.",
+   "c": "King Lear, Act IV, Scene i"
+  },
+  {
+   "w": "ere",
+   "m": "before",
+   "n": "Of time, not place: ere long is before long.",
+   "q": "That will be ere the set of sun.",
+   "c": "Macbeth, Act I, Scene i"
+  },
+  {
+   "w": "errant",
+   "m": "wandering",
+   "n": "As in knight-errant; also used for utter, by confusion with arrant.",
+   "q": "Come, come, you she knight-errant, come.",
+   "c": "Henry IV, Part 2, Act V, Scene iv"
+  },
+  {
+   "w": "erst",
+   "m": "formerly",
+   "n": "",
+   "q": "Thy company, which erst was irksome to me,",
+   "c": "As You Like It, Act III, Scene v"
+  },
+  {
+   "w": "espy",
+   "m": "see, spy",
+   "n": "",
+   "q": "When his love he doth espy,",
+   "c": "A Midsummer Night’s Dream, Act III, Scene ii"
+  },
+  {
+   "w": "esteem",
+   "m": "value, think",
+   "n": "",
+   "q": "Are not with me esteem’d above thy life.",
+   "c": "The Merchant of Venice, Act IV, Scene i"
+  },
+  {
+   "w": "fadge",
+   "m": "succeed, fit",
+   "n": "It will not fadge means it will not do.",
+   "q": "How will this fadge? My master loves her dearly,",
+   "c": "Twelfth Night, Act V, Scene ii"
+  },
+  {
+   "w": "fancy",
+   "m": "love, imagination",
+   "n": "",
+   "q": "In maiden meditation, fancy-free.",
+   "c": "A Midsummer Night’s Dream, Act II, Scene i"
+  },
+  {
+   "w": "favour",
+   "m": "the face, appearance; also to resemble",
+   "n": "He favours his father is he looks like his father.",
+   "q": "To alter favour ever is to fear.",
+   "c": "Macbeth, Act I, Scene v"
+  },
+  {
+   "w": "fear",
+   "m": "frighten",
+   "n": "To fear a man can be to make him afraid.",
+   "q": "O, fear me not.",
+   "c": "Hamlet, Act I, Scene iii"
+  },
+  {
+   "w": "fearful",
+   "m": "frightening",
+   "n": "Also full of fear.",
+   "q": "So fearful were they of infection.",
+   "c": "Romeo and Juliet, Act V, Scene ii"
+  },
+  {
+   "w": "fee",
+   "m": "value, price; also to hire",
+   "n": "",
+   "q": "I do not set my life at a pin’s fee;",
+   "c": "Hamlet, Act I, Scene iv"
+  },
+  {
+   "w": "feign",
+   "m": "pretend",
+   "n": "",
+   "q": "But old folks, many feign as they were dead;",
+   "c": "Romeo and Juliet, Act II, Scene v"
+  },
+  {
+   "w": "fell",
+   "m": "fierce, cruel",
+   "n": "An adjective, not the past of fall.",
+   "q": "Fell slaughter on their souls: heaven rest them now!",
+   "c": "Macbeth, Act IV, Scene iii"
+  },
+  {
+   "w": "fie",
+   "m": "for shame!",
+   "n": "An exclamation of disgust or disapproval.",
+   "q": "That yet you do not know. Fie on this storm!",
+   "c": "King Lear, Act III, Scene i"
+  },
+  {
+   "w": "fiend",
+   "m": "devil",
+   "n": "",
+   "q": "Ancient damnation! O most wicked fiend!",
+   "c": "Romeo and Juliet, Act III, Scene v"
+  },
+  {
+   "w": "figure",
+   "m": "represent, symbolise",
+   "n": "",
+   "q": "In the same figure, like the King that’s dead.",
+   "c": "Hamlet, Act I, Scene i"
+  },
+  {
+   "w": "flout",
+   "m": "mock, jeer",
+   "n": "",
+   "q": "But you must flout my insufficiency?",
+   "c": "A Midsummer Night’s Dream, Act II, Scene ii"
+  },
+  {
+   "w": "foh",
+   "m": "an exclamation of disgust",
+   "n": "Used at a bad smell.",
+   "q": "As I? Foh! fie upon thee!",
+   "c": "Much Ado About Nothing, Act V, Scene i"
+  },
+  {
+   "w": "foil",
+   "m": "a setting that shows a thing off; also to defeat",
+   "n": "Also the thin sword, and the mark on a jewel.",
+   "q": "Than that which hath no foil to set it off.",
+   "c": "Henry IV, Part 1, Act I, Scene ii"
+  },
+  {
+   "w": "fond",
+   "m": "foolish, doting",
+   "n": "A criticism, not an endearment.",
+   "q": "Shall we their fond pageant see?",
+   "c": "A Midsummer Night’s Dream, Act III, Scene ii"
+  },
+  {
+   "w": "force",
+   "m": "power, strength; also to compel",
+   "n": "I force not means I do not care.",
+   "q": "Being the time the potion’s force should cease.",
+   "c": "Romeo and Juliet, Act V, Scene iii"
+  },
+  {
+   "w": "forsooth",
+   "m": "indeed, truly",
+   "n": "Literally for truth; often ironic.",
+   "q": "Her height, forsooth, she hath prevail’d with him.",
+   "c": "A Midsummer Night’s Dream, Act III, Scene ii"
+  },
+  {
+   "w": "forswear",
+   "m": "swear falsely, renounce",
+   "n": "",
+   "q": "Did my heart love till now? Forswear it, sight!",
+   "c": "Romeo and Juliet, Act I, Scene v"
+  },
+  {
+   "w": "frame",
+   "m": "shape, construct",
+   "n": "",
+   "q": "Chid I for that at frugal Nature’s frame?",
+   "c": "Much Ado About Nothing, Act IV, Scene i"
+  },
+  {
+   "w": "fray",
+   "m": "a fight; also to frighten",
+   "n": "Also a fight.",
+   "q": "Benvolio, who began this bloody fray?",
+   "c": "Romeo and Juliet, Act III, Scene i"
+  },
+  {
+   "w": "friend",
+   "m": "befriend",
+   "n": "",
+   "q": "As I shall find the time to friend, I will.",
+   "c": "Macbeth, Act IV, Scene iii"
+  },
+  {
+   "w": "fume",
+   "m": "rage, smoke",
+   "n": "",
+   "q": "Love is a smoke made with the fume of sighs;",
+   "c": "Romeo and Juliet, Act I, Scene i"
+  },
+  {
+   "w": "furnish",
+   "m": "supply, equip",
+   "n": "",
+   "q": "Did coldly furnish forth the marriage tables.",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "gage",
+   "m": "pledge",
+   "n": "A glove thrown down is a gage, a pledge to fight.",
+   "q": "Cousin, throw up your gage; do you begin.",
+   "c": "Richard II, Act I, Scene i"
+  },
+  {
+   "w": "gall",
+   "m": "vex, chafe",
+   "n": "Also bile, and a sore place.",
+   "q": "And added to the gall. O Lear, Lear, Lear!",
+   "c": "King Lear, Act I, Scene iv"
+  },
+  {
+   "w": "gallant",
+   "m": "fine, brave",
+   "n": "Also a ladies' man.",
+   "q": "Of gallant warriors, noble gentlemen.",
+   "c": "Henry IV, Part 1, Act IV, Scene iv"
+  },
+  {
+   "w": "gentle",
+   "m": "noble, well-born",
+   "n": "Not mild: a gentleman is a man of rank.",
+   "q": "My ever-gentle cousin, welcome hither.",
+   "c": "Macbeth, Act IV, Scene iii"
+  },
+  {
+   "w": "gird",
+   "m": "taunt",
+   "n": "Also to put on a sword: gird thee.",
+   "q": "I thank thee for that gird, good Tranio.",
+   "c": "The Taming of the Shrew, Act V, Scene ii"
+  },
+  {
+   "w": "glut",
+   "m": "fill to excess",
+   "n": "",
+   "q": "And gape at wid’st to glut him.",
+   "c": "The Tempest, Act I, Scene i"
+  },
+  {
+   "w": "goest",
+   "m": "go",
+   "n": "Thou goest.",
+   "q": "Or thou goest to th’ grange or mill.",
+   "c": "The Winter’s Tale, Act IV, Scene iv"
+  },
+  {
+   "w": "good den",
+   "m": "good evening",
+   "n": "From good e'en.",
+   "q": "Good den, brother.",
+   "c": "Much Ado About Nothing, Act III, Scene ii"
+  },
+  {
+   "w": "good morrow",
+   "m": "good morning",
+   "n": "",
+   "q": "God ye good morrow, gentlemen.",
+   "c": "Romeo and Juliet, Act II, Scene iv"
+  },
+  {
+   "w": "goodly",
+   "m": "handsome, fine",
+   "n": "Also considerable: a goodly sum.",
+   "q": "I saw him once; he was a goodly king.",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "goodman",
+   "m": "master, husband",
+   "n": "The title of a man below the rank of gentleman.",
+   "q": "What, goodman boy! I say he shall, go to;",
+   "c": "Romeo and Juliet, Act I, Scene v"
+  },
+  {
+   "w": "gossip",
+   "m": "friend, companion",
+   "n": "Originally a godparent; then a close woman friend, and a woman who talks too much.",
+   "q": "Full often hath she gossip’d by my side;",
+   "c": "A Midsummer Night’s Dream, Act II, Scene i"
+  },
+  {
+   "w": "govern",
+   "m": "control, rule",
+   "n": "",
+   "q": "To be a virtuous and well-govern’d youth.",
+   "c": "Romeo and Juliet, Act I, Scene v"
+  },
+  {
+   "w": "grace",
+   "m": "favour, adorn",
+   "n": "Also a title: your grace.",
+   "q": "That speak him full of grace.",
+   "c": "Macbeth, Act IV, Scene iii"
+  },
+  {
+   "w": "gramercy",
+   "m": "thank you",
+   "n": "From grand mercy, great thanks.",
+   "q": "Gramercy, wouldst thou aught with me?",
+   "c": "The Merchant of Venice, Act II, Scene ii"
+  },
+  {
+   "w": "gratify",
+   "m": "reward, pay",
+   "n": "",
+   "q": "Antonio, gratify this gentleman,",
+   "c": "The Merchant of Venice, Act IV, Scene i"
+  },
+  {
+   "w": "greet",
+   "m": "to greet, to salute",
+   "n": "The Scottish sense, used for weeping.",
+   "q": "And with his former title greet Macbeth.",
+   "c": "Macbeth, Act I, Scene ii"
+  },
+  {
+   "w": "grieve",
+   "m": "trouble, hurt",
+   "n": "",
+   "q": "And yet no man like he doth grieve my heart.",
+   "c": "Romeo and Juliet, Act III, Scene v"
+  },
+  {
+   "w": "groat",
+   "m": "a fourpenny coin",
+   "n": "",
+   "q": "I take thy groat in earnest of revenge.",
+   "c": "Henry V, Act V, Scene i"
+  },
+  {
+   "w": "gross",
+   "m": "coarse, stupid, obvious",
+   "n": "",
+   "q": "Most heathenish and most gross!",
+   "c": "Much Ado About Nothing, Act V, Scene ii"
+  },
+  {
+   "w": "habit",
+   "m": "dwell",
+   "n": "Also dress, clothing.",
+   "q": "My father, in his habit as he liv’d!",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "halt",
+   "m": "limp",
+   "n": "",
+   "q": "And make it halt behind her.",
+   "c": "The Tempest, Act IV, Scene i"
+  },
+  {
+   "w": "haply",
+   "m": "perhaps",
+   "n": "",
+   "q": "May haply purchase him a box o’ the ear.",
+   "c": "Henry V, Act IV, Scene vii"
+  },
+  {
+   "w": "happy",
+   "m": "fortunate, lucky",
+   "n": "",
+   "q": "Not so happy, yet much happier.",
+   "c": "Macbeth, Act I, Scene iii"
+  },
+  {
+   "w": "harbour",
+   "m": "shelter, lodge",
+   "n": "",
+   "q": "Are richly come to harbour suddenly.",
+   "c": "The Merchant of Venice, Act V, Scene i"
+  },
+  {
+   "w": "hark",
+   "m": "listen",
+   "n": "",
+   "q": "Hark!—Who lies i’ th’ second chamber?",
+   "c": "Macbeth, Act II, Scene ii"
+  },
+  {
+   "w": "hast",
+   "m": "have",
+   "n": "Second person singular: thou hast.",
+   "q": "Where hast thou been, sister?",
+   "c": "Macbeth, Act I, Scene iii"
+  },
+  {
+   "w": "hath",
+   "m": "has",
+   "n": "Third person singular: he hath.",
+   "q": "How now? What hath befall’n?",
+   "c": "Hamlet, Act IV, Scene iii"
+  },
+  {
+   "w": "heave",
+   "m": "lift, throw",
+   "n": "",
+   "q": "And with a great heart heave away this storm.",
+   "c": "King John, Act V, Scene ii"
+  },
+  {
+   "w": "heavy",
+   "m": "sorrowful, grave",
+   "n": "",
+   "q": "This is too heavy. Let me see another.",
+   "c": "Hamlet, Act V, Scene ii"
+  },
+  {
+   "w": "heed",
+   "m": "pay attention to",
+   "n": "",
+   "q": "As may dishonour him; take heed of that;",
+   "c": "Hamlet, Act II, Scene i"
+  },
+  {
+   "w": "heigh-ho",
+   "m": "an exclamation of weariness",
+   "n": "",
+   "q": "Then, heigh-ho, the holly!",
+   "c": "As You Like It, Act II, Scene vii"
+  },
+  {
+   "w": "hence",
+   "m": "from here",
+   "n": "Also therefore, or from this time.",
+   "q": "Delay it not; I’ll have him hence tonight.",
+   "c": "Hamlet, Act IV, Scene iii"
+  },
+  {
+   "w": "hent",
+   "m": "seize, take",
+   "n": "",
+   "q": "And merrily hent the stile-a:",
+   "c": "The Winter’s Tale, Act IV, Scene iii"
+  },
+  {
+   "w": "herein",
+   "m": "in this",
+   "n": "",
+   "q": "Herein misled by your suggestion.",
+   "c": "Henry IV, Part 1, Act IV, Scene iii"
+  },
+  {
+   "w": "hereof",
+   "m": "of this",
+   "n": "",
+   "q": "I long to know the truth hereof at large.",
+   "c": "The Comedy of Errors, Act IV, Scene iv"
+  },
+  {
+   "w": "hereupon",
+   "m": "on this",
+   "n": "",
+   "q": "I will hereupon confess I am in love; and as it is base for a soldier",
+   "c": "Love’s Labour’s Lost, Act I, Scene ii"
+  },
+  {
+   "w": "hight",
+   "m": "called, named",
+   "n": "",
+   "q": "This child of fancy, that Armado hight,",
+   "c": "Love’s Labour’s Lost, Act I, Scene i"
+  },
+  {
+   "w": "hilding",
+   "m": "good-for-nothing",
+   "n": "",
+   "q": "To purge this field of such a hilding foe,",
+   "c": "Henry V, Act IV, Scene ii"
+  },
+  {
+   "w": "hither",
+   "m": "to here",
+   "n": "",
+   "q": "Why does the drum come hither?",
+   "c": "Hamlet, Act V, Scene ii"
+  },
+  {
+   "w": "holla",
+   "m": "ho there!",
+   "n": "A call to someone at a distance.",
+   "q": "Was never holla’d to, nor cheer’d with horn,",
+   "c": "A Midsummer Night’s Dream, Act IV, Scene i"
+  },
+  {
+   "w": "honest",
+   "m": "chaste, or truthful",
+   "n": "Of a woman, honest usually means chaste.",
+   "q": "Then I would you were so honest a man.",
+   "c": "Hamlet, Act II, Scene ii"
+  },
+  {
+   "w": "horrid",
+   "m": "dreadful, bristling",
+   "n": "From Latin horridus, hairy; not yet horrible.",
+   "q": "Up, sword, and know thou a more horrid hent:",
+   "c": "Hamlet, Act III, Scene iii"
+  },
+  {
+   "w": "how now",
+   "m": "what is this? how are you?",
+   "n": "The commonest greeting in the plays.",
+   "q": "How now! What noise is that?",
+   "c": "Hamlet, Act IV, Scene v"
+  },
+  {
+   "w": "humour",
+   "m": "mood, temper",
+   "n": "One of the four bodily fluids thought to make a character.",
+   "q": "Well, then, that’s the humour of’t.",
+   "c": "Henry V, Act II, Scene i"
+  },
+  {
+   "w": "i'",
+   "m": "in",
+   "n": "i' the is in the.",
+   "q": "Perchance he’s hurt i’ the battle.",
+   "c": "All’s Well That Ends Well, Act I, Scene v"
+  },
+  {
+   "w": "i'faith",
+   "m": "in faith, truly",
+   "n": "An oath.",
+   "q": "I’faith, I am sorry that thou art not well.",
+   "c": "Romeo and Juliet, Act II, Scene v"
+  },
+  {
+   "w": "idle",
+   "m": "mad, or vain, or useless",
+   "n": "Idle weeds are useless weeds.",
+   "q": "Come, come, you answer with an idle tongue.",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "ill",
+   "m": "bad, evil",
+   "n": "",
+   "q": "Dangerous conjectures in ill-breeding minds.",
+   "c": "Hamlet, Act IV, Scene v"
+  },
+  {
+   "w": "impart",
+   "m": "give, share",
+   "n": "",
+   "q": "What is it that you would impart to me?",
+   "c": "Julius Caesar, Act I, Scene ii"
+  },
+  {
+   "w": "impeach",
+   "m": "accuse, hinder",
+   "n": "",
+   "q": "Why, what an intricate impeach is this!",
+   "c": "The Comedy of Errors, Act V, Scene i"
+  },
+  {
+   "w": "import",
+   "m": "signify, matter",
+   "n": "It imports you is it concerns you.",
+   "q": "What might import my sister’s letter to him?",
+   "c": "King Lear, Act IV, Scene v"
+  },
+  {
+   "w": "improve",
+   "m": "disprove, or turn to profit",
+   "n": "To improve a thing can be to refute it.",
+   "q": "If he improve them, may well stretch so far",
+   "c": "Julius Caesar, Act II, Scene i"
+  },
+  {
+   "w": "impute",
+   "m": "attribute",
+   "n": "",
+   "q": "And not impute this yielding to light love,",
+   "c": "Romeo and Juliet, Act II, Scene ii"
+  },
+  {
+   "w": "in sooth",
+   "m": "in truth",
+   "n": "",
+   "q": "In sooth, you are to blame.",
+   "c": "Much Ado About Nothing, Act III, Scene iv"
+  },
+  {
+   "w": "in't",
+   "m": "in it",
+   "n": "",
+   "q": "For my part, I do not lie in’t, yet it is mine.",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "indue",
+   "m": "clothe, endow",
+   "n": "",
+   "q": "I shall indue you with. Meantime but ask",
+   "c": "King John, Act IV, Scene ii"
+  },
+  {
+   "w": "inform",
+   "m": "teach, form",
+   "n": "",
+   "q": "Would have inform’d for preparation.",
+   "c": "Macbeth, Act I, Scene v"
+  },
+  {
+   "w": "instant",
+   "m": "present, urgent",
+   "n": "",
+   "q": "Which craves the instant use.",
+   "c": "King Lear, Act II, Scene i"
+  },
+  {
+   "w": "issue",
+   "m": "outcome, offspring",
+   "n": "",
+   "q": "What is the issue of the business there.",
+   "c": "Hamlet, Act V, Scene ii"
+  },
+  {
+   "w": "jump",
+   "m": "agree, coincide",
+   "n": "To jump with is to agree with.",
+   "q": "Both our inventions meet and jump in one.",
+   "c": "The Taming of the Shrew, Act I, Scene i"
+  },
+  {
+   "w": "keep",
+   "m": "live, dwell, guard",
+   "n": "",
+   "q": "But keep a farm and carters.",
+   "c": "Hamlet, Act II, Scene ii"
+  },
+  {
+   "w": "kind",
+   "m": "natural, related by blood",
+   "n": "As a noun it means sort or nature: mankind, womankind.",
+   "q": "Shall see their children kind.",
+   "c": "King Lear, Act II, Scene iv"
+  },
+  {
+   "w": "knave",
+   "m": "rogue, servant",
+   "n": "Both a servant boy and a dishonest man.",
+   "q": "Who was in life a foolish prating knave.",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "knowest",
+   "m": "know",
+   "n": "The -est ending marks thou: thou knowest.",
+   "q": "Thou knowest my daughter’s of a pretty age.",
+   "c": "Romeo and Juliet, Act I, Scene iii"
+  },
+  {
+   "w": "lack",
+   "m": "be without",
+   "n": "",
+   "q": "Your noble friends do lack you.",
+   "c": "Macbeth, Act III, Scene iv"
+  },
+  {
+   "w": "league",
+   "m": "about three miles",
+   "n": "",
+   "q": "Ere the leviathan can swim a league.",
+   "c": "A Midsummer Night’s Dream, Act II, Scene i"
+  },
+  {
+   "w": "lest",
+   "m": "in case, for fear that",
+   "n": "",
+   "q": "Lest our old robes sit easier than our new!",
+   "c": "Macbeth, Act II, Scene iv"
+  },
+  {
+   "w": "let",
+   "m": "hinder",
+   "n": "The older sense: to let a man is to stop him. Without let is without hindrance.",
+   "q": "Or else what lets it but he would be here?",
+   "c": "The Comedy of Errors, Act II, Scene i"
+  },
+  {
+   "w": "level",
+   "m": "even, steady; also to aim",
+   "n": "",
+   "q": "So sways she level in her husband’s heart.",
+   "c": "Twelfth Night, Act V, Scene iv"
+  },
+  {
+   "w": "lewd",
+   "m": "base, common",
+   "n": "Not yet specifically sexual.",
+   "q": "If thou wert near a lewd interpreter!",
+   "c": "The Merchant of Venice, Act III, Scene iv"
+  },
+  {
+   "w": "liege",
+   "m": "lord",
+   "n": "The lord to whom one owes service.",
+   "q": "Alas, my liege, my wife is dead tonight.",
+   "c": "Romeo and Juliet, Act V, Scene iii"
+  },
+  {
+   "w": "light",
+   "m": "happen upon",
+   "n": "To light on is to come upon by chance.",
+   "q": "A curse shall light upon the limbs of men;",
+   "c": "Julius Caesar, Act III, Scene i"
+  },
+  {
+   "w": "like",
+   "m": "please",
+   "n": "If it likes you is if it pleases you.",
+   "q": "This likes me well. These foils have all a length?",
+   "c": "Hamlet, Act V, Scene ii"
+  },
+  {
+   "w": "list",
+   "m": "wish, desire",
+   "n": "I list not is I do not wish to.",
+   "q": "That’s as we list to grace him.",
+   "c": "King Lear, Act V, Scene iii"
+  },
+  {
+   "w": "lusty",
+   "m": "strong, vigorous",
+   "n": "",
+   "q": "Direct my suit. On, lusty gentlemen!",
+   "c": "Romeo and Juliet, Act I, Scene iv"
+  },
+  {
+   "w": "maid",
+   "m": "unmarried girl, virgin",
+   "n": "",
+   "q": "Dear maid, kind sister, sweet Ophelia!",
+   "c": "Hamlet, Act IV, Scene v"
+  },
+  {
+   "w": "maintain",
+   "m": "assert, defend",
+   "n": "",
+   "q": "And never could maintain his part but in the force of his will.",
+   "c": "Much Ado About Nothing, Act I, Scene i"
+  },
+  {
+   "w": "manage",
+   "m": "handle, train a horse",
+   "n": "",
+   "q": "Or manage it to part these men with me.",
+   "c": "Romeo and Juliet, Act I, Scene i"
+  },
+  {
+   "w": "mark",
+   "m": "notice, listen to",
+   "n": "Mark me is listen to me.",
+   "q": "That is Laertes, a very noble youth. Mark.",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "marry",
+   "m": "indeed!",
+   "n": "An oath by the Virgin Mary; a mild swear word, often ironic.",
+   "q": "Ay, marry, why was he sent into England?",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "mate",
+   "m": "a companion; also to match, to defeat",
+   "n": "Also a companion, and in chess to checkmate.",
+   "q": "Should rob my bed-mate of my company.",
+   "c": "Titus Andronicus, Act IV, Scene i"
+  },
+  {
+   "w": "mayst",
+   "m": "may",
+   "n": "With thou: thou mayst.",
+   "q": "Where such as thou mayst find him.",
+   "c": "Macbeth, Act IV, Scene ii"
+  },
+  {
+   "w": "mean",
+   "m": "intend",
+   "n": "Also the middle, and lowly.",
+   "q": "What does this mean, my lord?",
+   "c": "Hamlet, Act I, Scene iv"
+  },
+  {
+   "w": "meet",
+   "m": "suitable, proper",
+   "n": "Also to come together.",
+   "q": "My tables. Meet it is I set it down,",
+   "c": "Hamlet, Act I, Scene v"
+  },
+  {
+   "w": "mend",
+   "m": "improve, amend",
+   "n": "",
+   "q": "What here shall miss, our toil shall strive to mend.",
+   "c": "Romeo and Juliet, Act V, Scene iii"
+  },
+  {
+   "w": "mere",
+   "m": "absolute, pure",
+   "n": "A mere fool is an utter fool.",
+   "q": "Without the which we are pictures or mere beasts.",
+   "c": "Hamlet, Act IV, Scene v"
+  },
+  {
+   "w": "methinks",
+   "m": "it seems to me",
+   "n": "The me is not the thinker: the verb is impersonal.",
+   "q": "Methinks it is like a weasel.",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "methought",
+   "m": "it seemed to me",
+   "n": "",
+   "q": "O methought there was nothing meet.",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "mightst",
+   "m": "might",
+   "n": "With thou: thou mightst.",
+   "q": "Thou mightst deserve or they impose this usage,",
+   "c": "King Lear, Act II, Scene iv"
+  },
+  {
+   "w": "mind",
+   "m": "the mind; also to intend, to remember",
+   "n": "I mind to go is I intend to go.",
+   "q": "O, what a noble mind is here o’erthrown!",
+   "c": "Hamlet, Act III, Scene i"
+  },
+  {
+   "w": "minion",
+   "m": "favourite, darling",
+   "n": "A favourite of a prince, not an underling.",
+   "q": "Mars’s hot minion is return’d again;",
+   "c": "The Tempest, Act IV, Scene i"
+  },
+  {
+   "w": "minister",
+   "m": "a servant, an agent; also to supply",
+   "n": "",
+   "q": "That I must be their scourge and minister.",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "miss",
+   "m": "lack, do without",
+   "n": "",
+   "q": "I would the friends we miss were safe arriv’d.",
+   "c": "Macbeth, Act V, Scene viii"
+  },
+  {
+   "w": "mistress",
+   "m": "my lady, sweetheart",
+   "n": "A woman in charge, or a woman loved; not only a lover.",
+   "q": "To stand auspicious mistress.",
+   "c": "King Lear, Act II, Scene i"
+  },
+  {
+   "w": "moe",
+   "m": "more",
+   "n": "",
+   "q": "No, sir, there are moe with him.",
+   "c": "Julius Caesar, Act II, Scene i"
+  },
+  {
+   "w": "monsieur",
+   "m": "sir",
+   "n": "The French form.",
+   "q": "Here comes Monsieur Le Beau.",
+   "c": "As You Like It, Act I, Scene ii"
+  },
+  {
+   "w": "monstrous",
+   "m": "unnatural, enormous",
+   "n": "",
+   "q": "That shapes this monstrous apparition.",
+   "c": "Julius Caesar, Act IV, Scene iii"
+  },
+  {
+   "w": "motion",
+   "m": "movement; also a proposal",
+   "n": "Also movement.",
+   "q": "Itself to motion, like as it would speak.",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "mount",
+   "m": "ascend, get on a horse",
+   "n": "",
+   "q": "What power is it which mounts my love so high,",
+   "c": "All’s Well That Ends Well, Act I, Scene i"
+  },
+  {
+   "w": "muse",
+   "m": "wonder, ponder",
+   "n": "",
+   "q": "Do not muse at me, my most worthy friends.",
+   "c": "Macbeth, Act III, Scene iv"
+  },
+  {
+   "w": "muster",
+   "m": "assemble troops",
+   "n": "",
+   "q": "Come, let us take a muster speedily.",
+   "c": "Henry IV, Part 1, Act IV, Scene i"
+  },
+  {
+   "w": "naught",
+   "m": "nothing",
+   "n": "Also wicked, worthless.",
+   "q": "Hear his speech, but say thou naught.",
+   "c": "Macbeth, Act IV, Scene i"
+  },
+  {
+   "w": "naughty",
+   "m": "wicked, worthless",
+   "n": "Much stronger than the modern word.",
+   "q": "So shines a good deed in a naughty world.",
+   "c": "The Merchant of Venice, Act V, Scene i"
+  },
+  {
+   "w": "nay",
+   "m": "no",
+   "n": "Also adds emphasis: nay, more than that.",
+   "q": "Nay, come, let’s go together.",
+   "c": "Hamlet, Act I, Scene v"
+  },
+  {
+   "w": "ne'er",
+   "m": "never",
+   "n": "",
+   "q": "Howe’er my haps, my joys were ne’er begun.",
+   "c": "Hamlet, Act IV, Scene iii"
+  },
+  {
+   "w": "needs",
+   "m": "of necessity",
+   "n": "Needs must means it must be so, whatever anyone wants.",
+   "q": "Her mood will needs be pitied.",
+   "c": "Hamlet, Act IV, Scene v"
+  },
+  {
+   "w": "nice",
+   "m": "foolish, over-precise",
+   "n": "",
+   "q": "On the nice hazard of one doubtful hour?",
+   "c": "Henry IV, Part 1, Act IV, Scene i"
+  },
+  {
+   "w": "o'",
+   "m": "of, on",
+   "n": "o' the is of the; o' Thursday is on Thursday.",
+   "q": "That you will take your instant leave o’ the king,",
+   "c": "All’s Well That Ends Well, Act I, Scene iv"
+  },
+  {
+   "w": "o'er",
+   "m": "over",
+   "n": "",
+   "q": "Returning were as tedious as go o’er.",
+   "c": "Macbeth, Act III, Scene iv"
+  },
+  {
+   "w": "observe",
+   "m": "treat with respect",
+   "n": "",
+   "q": "Observe his inclination in yourself.",
+   "c": "Hamlet, Act II, Scene i"
+  },
+  {
+   "w": "occasion",
+   "m": "opportunity, cause",
+   "n": "",
+   "q": "Occasion smiles upon a second leave.",
+   "c": "Hamlet, Act I, Scene iii"
+  },
+  {
+   "w": "odd",
+   "m": "single, unmatched",
+   "n": "An odd man is one without a partner.",
+   "q": "Some few odd lads that you remember not.",
+   "c": "The Tempest, Act V, Scene i"
+  },
+  {
+   "w": "oft",
+   "m": "often",
+   "n": "",
+   "q": "But what we do determine, oft we break.",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "oft-times",
+   "m": "often",
+   "n": "",
+   "q": "He did incline to sadness, and oft-times",
+   "c": "Cymbeline, Act I, Scene vii"
+  },
+  {
+   "w": "on't",
+   "m": "of it",
+   "n": "",
+   "q": "From fashion of himself. What think you on’t?",
+   "c": "Hamlet, Act III, Scene i"
+  },
+  {
+   "w": "ostler",
+   "m": "stableman",
+   "n": "",
+   "q": "Out, ye rogue! Shall I be your ostler?",
+   "c": "Henry IV, Part 1, Act II, Scene ii"
+  },
+  {
+   "w": "owe",
+   "m": "own, possess",
+   "n": "More often own than be in debt: what I owe is what is mine.",
+   "q": "What we shall say we have, and what we owe.",
+   "c": "Macbeth, Act V, Scene iv"
+  },
+  {
+   "w": "pace",
+   "m": "move, walk",
+   "n": "",
+   "q": "And hold me pace in deep experiments.",
+   "c": "Henry IV, Part 1, Act III, Scene i"
+  },
+  {
+   "w": "pack",
+   "m": "plot, conspire",
+   "n": "",
+   "q": "I’ll be revenged on the whole pack of you.",
+   "c": "Twelfth Night, Act V, Scene i"
+  },
+  {
+   "w": "part",
+   "m": "depart, divide",
+   "n": "",
+   "q": "Sir, you and I must part, but that’s not it;",
+   "c": "Antony and Cleopatra, Act I, Scene iii"
+  },
+  {
+   "w": "passion",
+   "m": "emotion, suffering",
+   "n": "",
+   "q": "You shall offend him, and extend his passion.",
+   "c": "Macbeth, Act III, Scene iv"
+  },
+  {
+   "w": "pennyworth",
+   "m": "a penny's worth",
+   "n": "",
+   "q": "Sir, your pennyworth is good, an your goose be fat.",
+   "c": "Love’s Labour’s Lost, Act III, Scene i"
+  },
+  {
+   "w": "peradventure",
+   "m": "perhaps",
+   "n": "",
+   "q": "Yet speaks, and peradventure may recover.",
+   "c": "King John, Act V, Scene vi"
+  },
+  {
+   "w": "perchance",
+   "m": "perhaps",
+   "n": "",
+   "q": "What you have spoke, it may be so, perchance.",
+   "c": "Macbeth, Act IV, Scene iii"
+  },
+  {
+   "w": "perdy",
+   "m": "indeed",
+   "n": "A mild oath, from the French par Dieu, by God.",
+   "q": "Perdy, your doors were lock’d, and you shut out.",
+   "c": "The Comedy of Errors, Act IV, Scene iv"
+  },
+  {
+   "w": "perform",
+   "m": "carry out",
+   "n": "",
+   "q": "Perform what you command us.",
+   "c": "Macbeth, Act III, Scene i"
+  },
+  {
+   "w": "persuade",
+   "m": "urge, convince",
+   "n": "",
+   "q": "Persuade me to the murder of your lordship;",
+   "c": "King Lear, Act II, Scene i"
+  },
+  {
+   "w": "pinch",
+   "m": "distress, stint",
+   "n": "",
+   "q": "I shall be pinch’d to death.",
+   "c": "The Tempest, Act V, Scene i"
+  },
+  {
+   "w": "pish",
+   "m": "an exclamation of contempt",
+   "n": "",
+   "q": "Pish for thee, Iceland dog! thou prick-ear’d cur of Iceland!",
+   "c": "Henry V, Act II, Scene i"
+  },
+  {
+   "w": "pluck",
+   "m": "pull, snatch",
+   "n": "Also courage: pluck.",
+   "q": "What hands are here? Ha, they pluck out mine eyes!",
+   "c": "Macbeth, Act II, Scene ii"
+  },
+  {
+   "w": "ply",
+   "m": "work at, urge",
+   "n": "",
+   "q": "Will you go, sister? Shepherd, ply her hard.",
+   "c": "As You Like It, Act III, Scene v"
+  },
+  {
+   "w": "post",
+   "m": "hurry, ride fast",
+   "n": "A post is a messenger riding in relays.",
+   "q": "Of this post-haste and rummage in the land.",
+   "c": "Hamlet, Act I, Scene i"
+  },
+  {
+   "w": "practise",
+   "m": "plot, scheme",
+   "n": "",
+   "q": "I do not, till you practise them on me.",
+   "c": "Julius Caesar, Act IV, Scene iii"
+  },
+  {
+   "w": "pray",
+   "m": "please, I beg you",
+   "n": "Not only prayer to God: pray you, come in.",
+   "q": "Say you? Nay, pray you mark.",
+   "c": "Hamlet, Act IV, Scene v"
+  },
+  {
+   "w": "prefer",
+   "m": "promote, recommend",
+   "n": "",
+   "q": "I would prefer him to a better place.",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "presently",
+   "m": "immediately",
+   "n": "Not in a moment: right now.",
+   "q": "And the Queen too, and that presently.",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "pretend",
+   "m": "intend, claim",
+   "n": "To pretend a right is to claim it.",
+   "q": "What good could they pretend?",
+   "c": "Macbeth, Act II, Scene iv"
+  },
+  {
+   "w": "prevail",
+   "m": "be strong, succeed",
+   "n": "",
+   "q": "Let me upon my knee prevail in this.",
+   "c": "Julius Caesar, Act II, Scene ii"
+  },
+  {
+   "w": "prevent",
+   "m": "come before, anticipate",
+   "n": "To prevent a man is to go before him, not to stop him.",
+   "q": "Unless thou tell me how I may prevent it.",
+   "c": "Romeo and Juliet, Act IV, Scene i"
+  },
+  {
+   "w": "prick",
+   "m": "spur, urge",
+   "n": "Also the mark of a hare's track.",
+   "q": "To prick and sting her. Fare thee well at once!",
+   "c": "Hamlet, Act I, Scene v"
+  },
+  {
+   "w": "prithee",
+   "m": "please, I pray thee",
+   "n": "",
+   "q": "I prithee do not mock me, fellow-student.",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "prodigious",
+   "m": "unnatural, portentous",
+   "n": "",
+   "q": "Prodigious birth of love it is to me,",
+   "c": "Romeo and Juliet, Act I, Scene v"
+  },
+  {
+   "w": "profit",
+   "m": "benefit, improve",
+   "n": "",
+   "q": "That hath in it no profit but the name.",
+   "c": "Hamlet, Act IV, Scene iv"
+  },
+  {
+   "w": "proper",
+   "m": "own, or handsome",
+   "n": "My proper self is my own self.",
+   "q": "I cannot wish the fault undone, the issue of it being so proper.",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "proud",
+   "m": "splendid, or arrogant",
+   "n": "",
+   "q": "And frustrate his proud will.",
+   "c": "King Lear, Act IV, Scene vi"
+  },
+  {
+   "w": "prove",
+   "m": "test, or turn out",
+   "n": "",
+   "q": "I’ll prove the lie thou speak’st.",
+   "c": "Macbeth, Act V, Scene vii"
+  },
+  {
+   "w": "provide",
+   "m": "prepare, supply",
+   "n": "",
+   "q": "You are a fool. You, niece, provide yourself.",
+   "c": "As You Like It, Act I, Scene iii"
+  },
+  {
+   "w": "punk",
+   "m": "prostitute",
+   "n": "",
+   "q": "Marrying a punk, my lord, is pressing to death, whipping, and hanging.",
+   "c": "Measure for Measure, Act V, Scene i"
+  },
+  {
+   "w": "quarrel",
+   "m": "cause of complaint",
+   "n": "Also a crossbow bolt.",
+   "q": "Be like our warranted quarrel. Why are you silent?",
+   "c": "Macbeth, Act IV, Scene iii"
+  },
+  {
+   "w": "quarter",
+   "m": "lodge, or spare",
+   "n": "To quarter soldiers is to house them; to give quarter is to spare a life.",
+   "q": "Follow the noise so far as we have quarter.",
+   "c": "Antony and Cleopatra, Act IV, Scene iii"
+  },
+  {
+   "w": "quean",
+   "m": "hussy, bold woman",
+   "n": "An insult, from the same root as queen.",
+   "q": "Go, you cot-quean, go,",
+   "c": "Romeo and Juliet, Act IV, Scene iv"
+  },
+  {
+   "w": "quicken",
+   "m": "come alive",
+   "n": "",
+   "q": "When we do quicken. Desdemona comes.",
+   "c": "Much Ado About Nothing, Act III, Scene iii"
+  },
+  {
+   "w": "quit",
+   "m": "to leave; also to repay",
+   "n": "To quit a man is to pay him back, not to leave him.",
+   "q": "Avaunt! and quit my sight! let the earth hide thee!",
+   "c": "Macbeth, Act III, Scene iv"
+  },
+  {
+   "w": "quote",
+   "m": "note, observe",
+   "n": "",
+   "q": "Will quote my loathsome trespass in my looks.",
+   "c": "The Rape of Lucrece"
+  },
+  {
+   "w": "quoth",
+   "m": "said",
+   "n": "Always before the speaker, and only in the third person: quoth he, quoth she.",
+   "q": "Thus we may see,” quoth he, “how the world wags.",
+   "c": "As You Like It, Act II, Scene vii"
+  },
+  {
+   "w": "rail",
+   "m": "scold, rant",
+   "n": "",
+   "q": "Why rail’st thou on thy birth, the heaven and earth?",
+   "c": "Romeo and Juliet, Act III, Scene iii"
+  },
+  {
+   "w": "rank",
+   "m": "foul, gross, overgrown",
+   "n": "",
+   "q": "That grows to seed; things rank and gross in nature",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "rare",
+   "m": "splendid, unusual",
+   "n": "",
+   "q": "And nothing pleaseth but rare accidents.",
+   "c": "Henry IV, Part 1, Act I, Scene ii"
+  },
+  {
+   "w": "rate",
+   "m": "scold, berate",
+   "n": "To rate a man is to tell him off, not to assess him.",
+   "q": "You are to blame, my lord, to rate her so.",
+   "c": "Romeo and Juliet, Act III, Scene v"
+  },
+  {
+   "w": "ravel",
+   "m": "unravel, tangle",
+   "n": "",
+   "q": "Make you to ravel all this matter out,",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "reckon",
+   "m": "count, consider",
+   "n": "",
+   "q": "Before we reckon with your several loves,",
+   "c": "Macbeth, Act V, Scene viii"
+  },
+  {
+   "w": "recount",
+   "m": "relate, tell",
+   "n": "",
+   "q": "I prithee recount some of them.",
+   "c": "As You Like It, Act III, Scene ii"
+  },
+  {
+   "w": "rede",
+   "m": "advice, counsel",
+   "n": "",
+   "q": "And recks not his own rede.",
+   "c": "Hamlet, Act I, Scene iii"
+  },
+  {
+   "w": "reduce",
+   "m": "bring back, lead",
+   "n": "",
+   "q": "That would reduce these bloody days again,",
+   "c": "Richard II, Act V, Scene v"
+  },
+  {
+   "w": "reek",
+   "m": "steam, smoke",
+   "n": "",
+   "q": "Now, whilst your purpled hands do reek and smoke,",
+   "c": "Julius Caesar, Act III, Scene i"
+  },
+  {
+   "w": "refer",
+   "m": "assign, attribute",
+   "n": "",
+   "q": "I do refer me to the oracle:",
+   "c": "The Winter’s Tale, Act III, Scene ii"
+  },
+  {
+   "w": "regard",
+   "m": "look at, care for",
+   "n": "",
+   "q": "Feed, and regard him not.—Are you a man?",
+   "c": "Macbeth, Act III, Scene iv"
+  },
+  {
+   "w": "rehearse",
+   "m": "relate, repeat",
+   "n": "",
+   "q": "For every vulgar paper to rehearse?",
+   "c": "Sonnet 38"
+  },
+  {
+   "w": "relent",
+   "m": "soften, pity",
+   "n": "",
+   "q": "Relent, and save your souls.",
+   "c": "Richard II, Act I, Scene iv"
+  },
+  {
+   "w": "remain",
+   "m": "stay",
+   "n": "",
+   "q": "My words fly up, my thoughts remain below.",
+   "c": "Hamlet, Act III, Scene iii"
+  },
+  {
+   "w": "remit",
+   "m": "forgive, slacken",
+   "n": "",
+   "q": "Neither of either; I remit both twain.",
+   "c": "Love’s Labour’s Lost, Act V, Scene ii"
+  },
+  {
+   "w": "remove",
+   "m": "move away, depart",
+   "n": "",
+   "q": "Unless good counsel may the cause remove.",
+   "c": "Romeo and Juliet, Act I, Scene i"
+  },
+  {
+   "w": "render",
+   "m": "give back, surrender",
+   "n": "",
+   "q": "Render me worthy of this noble wife!",
+   "c": "Julius Caesar, Act II, Scene i"
+  },
+  {
+   "w": "rent",
+   "m": "torn",
+   "n": "Also a tear, and the payment for land.",
+   "q": "Lean, rent, and beggar’d by the strumpet wind!",
+   "c": "The Merchant of Venice, Act II, Scene vi"
+  },
+  {
+   "w": "repair",
+   "m": "return",
+   "n": "Also to mend: repair to the castle is go back to it.",
+   "q": "That done, repair to Pompey’s theatre.",
+   "c": "Julius Caesar, Act I, Scene iii"
+  },
+  {
+   "w": "repeal",
+   "m": "recall, revoke",
+   "n": "",
+   "q": "Have an immediate freedom of repeal.",
+   "c": "Julius Caesar, Act III, Scene i"
+  },
+  {
+   "w": "repeat",
+   "m": "relate, tell",
+   "n": "",
+   "q": "Repeat your will and take it.",
+   "c": "Henry VIII, Act I, Scene ii"
+  },
+  {
+   "w": "report",
+   "m": "bring back word",
+   "n": "Also a rumour.",
+   "q": "That, sir, which I will not report after her.",
+   "c": "Macbeth, Act V, Scene i"
+  },
+  {
+   "w": "require",
+   "m": "ask for, demand",
+   "n": "",
+   "q": "We will require her welcome.",
+   "c": "Macbeth, Act III, Scene iv"
+  },
+  {
+   "w": "resolve",
+   "m": "melt, dissolve, or decide",
+   "n": "",
+   "q": "Thaw, and resolve itself into a dew!",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "respect",
+   "m": "consider, regard",
+   "n": "",
+   "q": "My love should kindle to inflam’d respect.",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "rest",
+   "m": "sleep, peace; also to remain, to stay",
+   "n": "Rest you merry is stay merry, not take a rest.",
+   "q": "That keep her from her rest.",
+   "c": "Macbeth, Act V, Scene iii"
+  },
+  {
+   "w": "retire",
+   "m": "withdraw, retreat",
+   "n": "",
+   "q": "At the south entry:—retire we to our chamber.",
+   "c": "Macbeth, Act II, Scene ii"
+  },
+  {
+   "w": "revolve",
+   "m": "consider, turn over",
+   "n": "",
+   "q": "I may revolve and ruminate my grief.",
+   "c": "Henry VI, Part 1, Act V, Scene v"
+  },
+  {
+   "w": "round",
+   "m": "whisper",
+   "n": "To round a man in the ear is to whisper to him.",
+   "q": "As God’s own soldier, rounded in the ear",
+   "c": "King John, Act II, Scene i"
+  },
+  {
+   "w": "rude",
+   "m": "rough, violent",
+   "n": "Also unpolished, as in rude art.",
+   "q": "In noise so rude against me?",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "rue",
+   "m": "regret, be sorry for",
+   "n": "",
+   "q": "I’ll set a bank of rue, sour herb of grace.",
+   "c": "Richard II, Act III, Scene iv"
+  },
+  {
+   "w": "rule",
+   "m": "control, or a principle",
+   "n": "",
+   "q": "By rule of knighthood, I disdain and spurn.",
+   "c": "King Lear, Act V, Scene iii"
+  },
+  {
+   "w": "sack",
+   "m": "a sweet wine; also to plunder",
+   "n": "Also a sweet wine.",
+   "q": "They say he cried out of sack.",
+   "c": "Henry V, Act II, Scene iii"
+  },
+  {
+   "w": "sad",
+   "m": "serious, grave; also sorrowful",
+   "n": "Not unhappy.",
+   "q": "Have follow’d your sad steps.",
+   "c": "King Lear, Act V, Scene iii"
+  },
+  {
+   "w": "saucy",
+   "m": "impudent",
+   "n": "",
+   "q": "To saucy doubts and fears. But Banquo’s safe?",
+   "c": "Macbeth, Act III, Scene iv"
+  },
+  {
+   "w": "save",
+   "m": "except",
+   "n": "",
+   "q": "And how his audit stands, who knows save heaven?",
+   "c": "Hamlet, Act III, Scene iii"
+  },
+  {
+   "w": "savour",
+   "m": "taste, smell",
+   "n": "",
+   "q": "Filths savour but themselves. What have you done?",
+   "c": "King Lear, Act IV, Scene ii"
+  },
+  {
+   "w": "sayest",
+   "m": "say",
+   "n": "Thou sayest.",
+   "q": "What sayest thou to a hare, or the melancholy of Moor-ditch?",
+   "c": "Henry IV, Part 1, Act I, Scene ii"
+  },
+  {
+   "w": "'sblood",
+   "m": "God's blood!",
+   "n": "A strong oath.",
+   "q": "’Sblood, I would my face were in your belly!",
+   "c": "Henry IV, Part 1, Act III, Scene iii"
+  },
+  {
+   "w": "scan",
+   "m": "examine closely",
+   "n": "To scan a verse is to count its feet.",
+   "q": "To scan this thing no further. Leave it to time:",
+   "c": "Much Ado About Nothing, Act III, Scene iii"
+  },
+  {
+   "w": "score",
+   "m": "twenty",
+   "n": "",
+   "q": "Than two tens to a score.",
+   "c": "King Lear, Act I, Scene iv"
+  },
+  {
+   "w": "scour",
+   "m": "clean by rubbing, or move quickly",
+   "n": "",
+   "q": "Would scour these English hence? Hear’st thou of them?",
+   "c": "Macbeth, Act V, Scene iii"
+  },
+  {
+   "w": "screen",
+   "m": "conceal, shelter",
+   "n": "",
+   "q": "And that your Grace hath screen’d and stood between",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "'sdeath",
+   "m": "God's death!",
+   "n": "A strong oath.",
+   "q": "Sicinius Velutus, and I know not. ’Sdeath!",
+   "c": "Coriolanus, Act I, Scene i"
+  },
+  {
+   "w": "secure",
+   "m": "free from care",
+   "n": "",
+   "q": "Wear your eye thus, not jealous nor secure.",
+   "c": "Much Ado About Nothing, Act III, Scene iii"
+  },
+  {
+   "w": "seem",
+   "m": "appear, befit",
+   "n": "It seems me is it befits me.",
+   "q": "For it must seem their guilt.",
+   "c": "Macbeth, Act II, Scene ii"
+  },
+  {
+   "w": "seest",
+   "m": "see",
+   "n": "Thou seest.",
+   "q": "Seest thou this object, Kent?",
+   "c": "King Lear, Act V, Scene iii"
+  },
+  {
+   "w": "sense",
+   "m": "the senses; also to feel, to perceive",
+   "n": "",
+   "q": "Ay, but their sense are shut.",
+   "c": "Macbeth, Act V, Scene i"
+  },
+  {
+   "w": "sentence",
+   "m": "a judgement; also to judge",
+   "n": "Also a maxim, a wise saying.",
+   "q": "And hear the sentence of your moved prince.",
+   "c": "Romeo and Juliet, Act I, Scene i"
+  },
+  {
+   "w": "sever",
+   "m": "separate",
+   "n": "",
+   "q": "So should my thoughts be sever’d from my griefs,",
+   "c": "King Lear, Act IV, Scene vi"
+  },
+  {
+   "w": "several",
+   "m": "separate, various",
+   "n": "",
+   "q": "To every several man, seventy-five drachmas.",
+   "c": "Julius Caesar, Act III, Scene ii"
+  },
+  {
+   "w": "shade",
+   "m": "shadow, darkness; also a ghost",
+   "n": "",
+   "q": "Trip we after night’s shade.",
+   "c": "A Midsummer Night’s Dream, Act IV, Scene i"
+  },
+  {
+   "w": "shadow",
+   "m": "ghost, or a reflection",
+   "n": "",
+   "q": "Such have but a shadow’s bliss.",
+   "c": "The Merchant of Venice, Act II, Scene ix"
+  },
+  {
+   "w": "shalt",
+   "m": "shall",
+   "n": "With thou: thou shalt.",
+   "q": "So art thou to revenge, when thou shalt hear.",
+   "c": "Hamlet, Act I, Scene v"
+  },
+  {
+   "w": "shape",
+   "m": "devise, plan",
+   "n": "",
+   "q": "He’ll shape his old course in a country new.",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "share",
+   "m": "divide, portion",
+   "n": "Also a ploughshare.",
+   "q": "And everyone shall share i’ th’ gains.",
+   "c": "Macbeth, Act IV, Scene i"
+  },
+  {
+   "w": "sharp",
+   "m": "hungry, or harsh",
+   "n": "",
+   "q": "Necessity’s sharp pinch! Return with her?",
+   "c": "King Lear, Act II, Scene iv"
+  },
+  {
+   "w": "shiver",
+   "m": "splinter",
+   "n": "To shiver a lance is to break it in pieces.",
+   "q": "Thou’dst shiver’d like an egg: but thou dost breathe;",
+   "c": "King Lear, Act IV, Scene vi"
+  },
+  {
+   "w": "shore",
+   "m": "the coast; also a sewer",
+   "n": "",
+   "q": "But was not this nigh shore?",
+   "c": "The Tempest, Act I, Scene ii"
+  },
+  {
+   "w": "shouldst",
+   "m": "should",
+   "n": "With thou: thou shouldst.",
+   "q": "Thou shouldst not have been old till thou hadst been wise.",
+   "c": "King Lear, Act I, Scene v"
+  },
+  {
+   "w": "shrewd",
+   "m": "mischievous, cursing",
+   "n": "",
+   "q": "O, when she’s angry, she is keen and shrewd.",
+   "c": "A Midsummer Night’s Dream, Act III, Scene ii"
+  },
+  {
+   "w": "signior",
+   "m": "sir, gentleman",
+   "n": "The Italian form, used in the Italian plays.",
+   "q": "Come thy ways, Signior Fabian.",
+   "c": "Twelfth Night, Act V, Scene v"
+  },
+  {
+   "w": "silly",
+   "m": "simple, innocent; also foolish",
+   "n": "From the old word seely, blessed; not foolish.",
+   "q": "If thou dost, I shall never love thee after. Why, thou silly gentleman!",
+   "c": "Much Ado About Nothing, Act I, Scene iii"
+  },
+  {
+   "w": "sirrah",
+   "m": "sir",
+   "n": "To a servant, a boy or an inferior; never respectful. To an equal it is an insult.",
+   "q": "Take heed, sirrah, the whip.",
+   "c": "King Lear, Act I, Scene iv"
+  },
+  {
+   "w": "'slid",
+   "m": "God's eyelid!",
+   "n": "A mild oath, from God's eyelid.",
+   "q": "I’ll make a shaft or a bolt on ’t. ’Slid, ’tis but venturing.",
+   "c": "The Merry Wives of Windsor, Act III, Scene iv"
+  },
+  {
+   "w": "smack",
+   "m": "kiss, or taste",
+   "n": "",
+   "q": "They smack of honour both.—Go, get him surgeons.",
+   "c": "Macbeth, Act I, Scene ii"
+  },
+  {
+   "w": "smart",
+   "m": "sting, feel pain",
+   "n": "",
+   "q": "How smart a lash that speech doth give my conscience!",
+   "c": "Hamlet, Act III, Scene i"
+  },
+  {
+   "w": "smite",
+   "m": "strike",
+   "n": "",
+   "q": "Well, I will smite his noddles. Pray you follow.",
+   "c": "The Merry Wives of Windsor, Act III, Scene i"
+  },
+  {
+   "w": "so",
+   "m": "provided that",
+   "n": "So thou wilt is if you will.",
+   "q": "So please your majesty, my master hath been an honourable gentleman.",
+   "c": "All’s Well That Ends Well, Act I, Scene iii"
+  },
+  {
+   "w": "soft",
+   "m": "wait, gently",
+   "n": "An interruption: soft, who goes there? means wait, who is there?",
+   "q": "Soft you; a word or two before you go.",
+   "c": "Much Ado About Nothing, Act V, Scene ii"
+  },
+  {
+   "w": "soil",
+   "m": "stain",
+   "n": "Also earth, and to feed an animal green fodder.",
+   "q": "Which give some soil perhaps to my behaviors;",
+   "c": "Julius Caesar, Act I, Scene ii"
+  },
+  {
+   "w": "sometime",
+   "m": "sometimes, once",
+   "n": "Sometime I was a soldier: once I was a soldier.",
+   "q": "As thou my sometime daughter.",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "sooth",
+   "m": "truth",
+   "n": "In sooth means in truth; a soothsayer tells the truth, or claims to.",
+   "q": "Sooth, madam, I hear nothing.",
+   "c": "Julius Caesar, Act II, Scene iv"
+  },
+  {
+   "w": "sort",
+   "m": "arrange, or a lot",
+   "n": "A sort of men is a class of men.",
+   "q": "That sort was well fish’d for.",
+   "c": "The Tempest, Act II, Scene i"
+  },
+  {
+   "w": "sound",
+   "m": "healthy, or measure the depth",
+   "n": "",
+   "q": "Marry and amen. How sound is she asleep!",
+   "c": "Romeo and Juliet, Act IV, Scene v"
+  },
+  {
+   "w": "sovereign",
+   "m": "king, ruler",
+   "n": "",
+   "q": "Give solely sovereign sway and masterdom.",
+   "c": "Macbeth, Act I, Scene v"
+  },
+  {
+   "w": "speed",
+   "m": "prosper, or hurry",
+   "n": "God speed you is may God prosper you.",
+   "q": "Sir, speed you. What’s your will?",
+   "c": "King Lear, Act IV, Scene vi"
+  },
+  {
+   "w": "spend",
+   "m": "use up",
+   "n": "To spend breath is to talk.",
+   "q": "And that I’ll spend for him.",
+   "c": "Macbeth, Act V, Scene viii"
+  },
+  {
+   "w": "spite",
+   "m": "a grudge",
+   "n": "In spite of is in contempt of.",
+   "q": "And sleep in spite of thunder.",
+   "c": "Macbeth, Act IV, Scene i"
+  },
+  {
+   "w": "spleen",
+   "m": "anger, or laughter",
+   "n": "Thought to be the seat of sudden feeling.",
+   "q": "Inspire us with the spleen of fiery dragons!",
+   "c": "Richard II, Act V, Scene iii"
+  },
+  {
+   "w": "spoil",
+   "m": "plunder, ruin",
+   "n": "",
+   "q": "And these same crosses spoil me. Who are you?",
+   "c": "King Lear, Act V, Scene iii"
+  },
+  {
+   "w": "spring",
+   "m": "grow, leap",
+   "n": "Also the season, and a source of water.",
+   "q": "That good effects may spring from words of love.",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "stand",
+   "m": "endure, or take a position",
+   "n": "",
+   "q": "Nay, answer me. Stand and unfold yourself.",
+   "c": "Hamlet, Act I, Scene i"
+  },
+  {
+   "w": "start",
+   "m": "jump, begin suddenly",
+   "n": "",
+   "q": "Why do you show me this?—A fourth!—Start, eyes!",
+   "c": "Macbeth, Act IV, Scene i"
+  },
+  {
+   "w": "stay",
+   "m": "wait, stop, support",
+   "n": "",
+   "q": "Speak of it. Stay, and speak!",
+   "c": "Hamlet, Act I, Scene i"
+  },
+  {
+   "w": "steep",
+   "m": "soak",
+   "n": "",
+   "q": "Till that the conquering wine hath steeped our sense",
+   "c": "Antony and Cleopatra, Act II, Scene vii"
+  },
+  {
+   "w": "still",
+   "m": "always, continually",
+   "n": "Not even now: still is for ever, and still-moving is always moving.",
+   "q": "Yet grace must still look so.",
+   "c": "Macbeth, Act IV, Scene iii"
+  },
+  {
+   "w": "stomach",
+   "m": "temper, appetite",
+   "n": "",
+   "q": "We’ll not offend one stomach with our play.",
+   "c": "Henry V, Act II"
+  },
+  {
+   "w": "stop",
+   "m": "stop up a hole",
+   "n": "Also to halt.",
+   "q": "Might stop a hole to keep the wind away.",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "store",
+   "m": "abundance, supply",
+   "n": "",
+   "q": "That when she dies, with beauty dies her store.",
+   "c": "Romeo and Juliet, Act I, Scene i"
+  },
+  {
+   "w": "stout",
+   "m": "proud, brave",
+   "n": "",
+   "q": "Of stout Mercutio, and then Tybalt fled.",
+   "c": "Romeo and Juliet, Act III, Scene i"
+  },
+  {
+   "w": "straight",
+   "m": "immediately",
+   "n": "Also straightway.",
+   "q": "I’ll call upon you straight: abide within.",
+   "c": "Macbeth, Act III, Scene i"
+  },
+  {
+   "w": "strain",
+   "m": "a tune; also to stretch",
+   "n": "",
+   "q": "And touch thy instrument a strain or two?",
+   "c": "Julius Caesar, Act IV, Scene iii"
+  },
+  {
+   "w": "strike",
+   "m": "lower the sails, or hit",
+   "n": "",
+   "q": "Who did strike out the light?",
+   "c": "Macbeth, Act III, Scene iii"
+  },
+  {
+   "w": "strumpet",
+   "m": "prostitute",
+   "n": "A strong insult.",
+   "q": "Hugg’d and embraced by the strumpet wind!",
+   "c": "The Merchant of Venice, Act II, Scene vi"
+  },
+  {
+   "w": "study",
+   "m": "think, be absorbed",
+   "n": "",
+   "q": "Sir, I shall study deserving.",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "stuff",
+   "m": "material, baggage",
+   "n": "",
+   "q": "My lord, there was no such stuff in my thoughts.",
+   "c": "Hamlet, Act II, Scene ii"
+  },
+  {
+   "w": "succeed",
+   "m": "follow, come after",
+   "n": "",
+   "q": "By him that shall succeed.",
+   "c": "Macbeth, Act IV, Scene iii"
+  },
+  {
+   "w": "sudden",
+   "m": "swift, hasty",
+   "n": "",
+   "q": "Your sudden coming o’er to play with him.",
+   "c": "Hamlet, Act IV, Scene vii"
+  },
+  {
+   "w": "sue",
+   "m": "beg, petition",
+   "n": "",
+   "q": "I must love you, and sue to know you better.",
+   "c": "King Lear, Act I, Scene i"
+  },
+  {
+   "w": "suffer",
+   "m": "allow, endure",
+   "n": "Suffer me to speak is allow me to speak.",
+   "q": "Could my good brother suffer you to do it?",
+   "c": "King Lear, Act IV, Scene ii"
+  },
+  {
+   "w": "suit",
+   "m": "a request, a set of clothes, a lawsuit",
+   "n": "",
+   "q": "You told us of some suit. What is’t, Laertes?",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "supply",
+   "m": "fill up, reinforce",
+   "n": "",
+   "q": "Why say you so? Looks he not for supply?",
+   "c": "Henry IV, Part 1, Act IV, Scene iii"
+  },
+  {
+   "w": "surcease",
+   "m": "cease",
+   "n": "",
+   "q": "Shall keep his native progress, but surcease.",
+   "c": "Romeo and Juliet, Act IV, Scene i"
+  },
+  {
+   "w": "surfeit",
+   "m": "excess, overeating",
+   "n": "",
+   "q": "That suffer surfeit, cloyment, and revolt;",
+   "c": "Twelfth Night, Act V, Scene iv"
+  },
+  {
+   "w": "'t",
+   "m": "it",
+   "n": "Squeezed onto the word before: on't is of it, in't is in it, to't is to it.",
+   "q": "Who is’t that can inform me?",
+   "c": "Hamlet, Act I, Scene i"
+  },
+  {
+   "w": "take",
+   "m": "take, or go",
+   "n": "Take heed is pay attention; take it is understand it.",
+   "q": "Take you me for a sponge, my lord?",
+   "c": "Hamlet, Act IV, Scene ii"
+  },
+  {
+   "w": "tall",
+   "m": "brave, bold",
+   "n": "Not high: a tall man is a bold man.",
+   "q": "He’s as tall a man as any’s in Illyria.",
+   "c": "Twelfth Night, Act V, Scene iii"
+  },
+  {
+   "w": "tapster",
+   "m": "barman",
+   "n": "",
+   "q": "What’s to do here, Thomas Tapster? Let’s withdraw.",
+   "c": "Measure for Measure, Act I, Scene ii"
+  },
+  {
+   "w": "taste",
+   "m": "test, try",
+   "n": "",
+   "q": "I have almost forgot the taste of fears.",
+   "c": "Macbeth, Act V, Scene v"
+  },
+  {
+   "w": "teen",
+   "m": "sorrow, trouble",
+   "n": "",
+   "q": "And each hour’s joy wracked with a week of teen.",
+   "c": "Richard II, Act IV, Scene i"
+  },
+  {
+   "w": "tender",
+   "m": "offer",
+   "n": "Also young, soft, and careful of someone.",
+   "q": "Running it thus,—you’ll tender me a fool.",
+   "c": "Hamlet, Act I, Scene iii"
+  },
+  {
+   "w": "term",
+   "m": "a word, or a time limit",
+   "n": "",
+   "q": "No better term than this: Thou art a villain.",
+   "c": "Romeo and Juliet, Act III, Scene i"
+  },
+  {
+   "w": "tester",
+   "m": "a sixpence",
+   "n": "",
+   "q": "Tester I’ll have in pouch when thou shalt lack,",
+   "c": "The Merry Wives of Windsor, Act I, Scene iii"
+  },
+  {
+   "w": "thee",
+   "m": "you",
+   "n": "The object form of thou: I see thee, to thee, with thee.",
+   "q": "To have thee crown’d withal.",
+   "c": "Macbeth, Act I, Scene v"
+  },
+  {
+   "w": "thence",
+   "m": "from there",
+   "n": "",
+   "q": "From thence the sauce to meat is ceremony;",
+   "c": "Macbeth, Act III, Scene iv"
+  },
+  {
+   "w": "thereto",
+   "m": "to that",
+   "n": "",
+   "q": "Add thereto a tiger’s chaudron,",
+   "c": "Macbeth, Act IV, Scene i"
+  },
+  {
+   "w": "therewith",
+   "m": "with that",
+   "n": "",
+   "q": "Who therewith angry, when it next came there,",
+   "c": "Henry IV, Part 1, Act I, Scene iii"
+  },
+  {
+   "w": "thine",
+   "m": "your, yours",
+   "n": "Used before a vowel (thine eyes) and as a pronoun: the book is thine.",
+   "q": "With blood of thine already.",
+   "c": "Macbeth, Act V, Scene viii"
+  },
+  {
+   "w": "thinkest",
+   "m": "think",
+   "n": "Thou thinkest.",
+   "q": "O thinkest thou we shall ever meet again?",
+   "c": "Romeo and Juliet, Act III, Scene v"
+  },
+  {
+   "w": "thither",
+   "m": "to there",
+   "n": "",
+   "q": "Or I will drag thee on a hurdle thither.",
+   "c": "Romeo and Juliet, Act III, Scene v"
+  },
+  {
+   "w": "thou",
+   "m": "you, singular",
+   "n": "The familiar singular. Used to one person you are close to, or to someone beneath you; to a stranger or a superior it is an insult.",
+   "q": "What dost thou mean by this?",
+   "c": "Hamlet, Act IV, Scene iii"
+  },
+  {
+   "w": "throw",
+   "m": "hurl, or turn",
+   "n": "",
+   "q": "Throw physic to the dogs, I’ll none of it.",
+   "c": "Macbeth, Act V, Scene iii"
+  },
+  {
+   "w": "thus",
+   "m": "in this way, so",
+   "n": "",
+   "q": "How long hath she been thus?",
+   "c": "Hamlet, Act IV, Scene v"
+  },
+  {
+   "w": "thy",
+   "m": "your",
+   "n": "Used before a consonant: thy hand.",
+   "q": "And not have strew’d thy grave.",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "thyself",
+   "m": "yourself",
+   "n": "",
+   "q": "Thyself and office deftly show!",
+   "c": "Macbeth, Act IV, Scene i"
+  },
+  {
+   "w": "tickle",
+   "m": "please",
+   "n": "Also to tickle the ear, to please the hearing.",
+   "q": "Tickle the senseless rushes with their heels;",
+   "c": "Romeo and Juliet, Act I, Scene iv"
+  },
+  {
+   "w": "timely",
+   "m": "early, in good time",
+   "n": "",
+   "q": "He did command me to call timely on him.",
+   "c": "Macbeth, Act II, Scene iii"
+  },
+  {
+   "w": "tire",
+   "m": "dress, or exhaust",
+   "n": "A tire is a headdress; to tire a man is to dress him out.",
+   "q": "And tire the hearer with a book of words.",
+   "c": "Much Ado About Nothing, Act I, Scene i"
+  },
+  {
+   "w": "tired",
+   "m": "weary; also dressed, attired",
+   "n": "From tire, to dress; also exhausted.",
+   "q": "Spurred, galled and tired by jauncing Bolingbroke.",
+   "c": "Richard II, Act V, Scene v"
+  },
+  {
+   "w": "'tis",
+   "m": "it is",
+   "n": "",
+   "q": "For ’tis my limited service.",
+   "c": "Macbeth, Act II, Scene iii"
+  },
+  {
+   "w": "toil",
+   "m": "labour, or a net",
+   "n": "",
+   "q": "Stop thy unhallow’d toil, vile Montague.",
+   "c": "Romeo and Juliet, Act V, Scene iii"
+  },
+  {
+   "w": "touch",
+   "m": "affect, concern",
+   "n": "It touches me is it concerns me.",
+   "q": "This touches me in reputation.",
+   "c": "The Comedy of Errors, Act IV, Scene i"
+  },
+  {
+   "w": "train",
+   "m": "a scheme, a retinue",
+   "n": "Also to lure.",
+   "q": "Saddle my horses; call my train together.",
+   "c": "King Lear, Act I, Scene iv"
+  },
+  {
+   "w": "treat",
+   "m": "negotiate, discuss",
+   "n": "",
+   "q": "To treat of high affairs touching that time.",
+   "c": "King John, Act I, Scene i"
+  },
+  {
+   "w": "trim",
+   "m": "neat, dressed up",
+   "n": "",
+   "q": "Go waken Juliet, go and trim her up.",
+   "c": "Romeo and Juliet, Act IV, Scene iv"
+  },
+  {
+   "w": "triumph",
+   "m": "celebrate a victory",
+   "n": "",
+   "q": "Again in triumph, and Mercutio slain?",
+   "c": "Romeo and Juliet, Act III, Scene i"
+  },
+  {
+   "w": "troth",
+   "m": "truth, faithfulness",
+   "n": "By my troth is an oath: by my faith.",
+   "q": "Ay, by my troth, the case may be amended.",
+   "c": "Romeo and Juliet, Act IV, Scene v"
+  },
+  {
+   "w": "trow",
+   "m": "think, believe",
+   "n": "I trow is I believe.",
+   "q": "Are you so hot? Marry, come up, I trow.",
+   "c": "Romeo and Juliet, Act II, Scene v"
+  },
+  {
+   "w": "trull",
+   "m": "prostitute",
+   "n": "",
+   "q": "And let my spleenful sons this trull deflower.",
+   "c": "Titus Andronicus, Act II, Scene iii"
+  },
+  {
+   "w": "try",
+   "m": "test, prove",
+   "n": "",
+   "q": "Try what repentance can. What can it not?",
+   "c": "Hamlet, Act III, Scene iii"
+  },
+  {
+   "w": "turn",
+   "m": "become, or return",
+   "n": "",
+   "q": "Till our scale turn the beam. O rose of May!",
+   "c": "Hamlet, Act IV, Scene v"
+  },
+  {
+   "w": "tush",
+   "m": "an exclamation of contempt",
+   "n": "",
+   "q": "Tush, thou art deceiv’d.",
+   "c": "Romeo and Juliet, Act V, Scene i"
+  },
+  {
+   "w": "tut",
+   "m": "an exclamation of impatience",
+   "n": "",
+   "q": "Tut! I have lost myself; I am not here.",
+   "c": "Romeo and Juliet, Act I, Scene i"
+  },
+  {
+   "w": "'twas",
+   "m": "it was",
+   "n": "",
+   "q": "Fordo it own life. ’Twas of some estate.",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "'tween",
+   "m": "between",
+   "n": "",
+   "q": "Than my daughters got ’tween the lawful sheets.",
+   "c": "King Lear, Act IV, Scene vi"
+  },
+  {
+   "w": "'twere",
+   "m": "it were",
+   "n": "",
+   "q": "As ’twere a careless trifle.",
+   "c": "Macbeth, Act I, Scene iv"
+  },
+  {
+   "w": "'twill",
+   "m": "it will",
+   "n": "",
+   "q": "Perchance ’twill walk again.",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "twit",
+   "m": "reproach",
+   "n": "",
+   "q": "And twit with cowardice a man half dead?",
+   "c": "Henry VI, Part 1, Act III, Scene ii"
+  },
+  {
+   "w": "'twixt",
+   "m": "between",
+   "n": "",
+   "q": "And they shall hear and judge ’twixt you and me.",
+   "c": "Hamlet, Act IV, Scene v"
+  },
+  {
+   "w": "'twould",
+   "m": "it would",
+   "n": "",
+   "q": "How often have I told you ’twould be thus!",
+   "c": "The Winter’s Tale, Act IV, Scene iv"
+  },
+  {
+   "w": "unkind",
+   "m": "unnatural, ungrateful",
+   "n": "Of a relative who fails the duty of blood.",
+   "q": "Rich gifts wax poor when givers prove unkind.",
+   "c": "Hamlet, Act III, Scene i"
+  },
+  {
+   "w": "utter",
+   "m": "speak, or outer",
+   "n": "",
+   "q": "More grief to hide than hate to utter love.",
+   "c": "Hamlet, Act II, Scene i"
+  },
+  {
+   "w": "varlet",
+   "m": "rascal, servant",
+   "n": "An insult to a man's face; literally a servant.",
+   "q": "Out, varlet, from my sight!",
+   "c": "King Lear, Act II, Scene iv"
+  },
+  {
+   "w": "venture",
+   "m": "dare, risk",
+   "n": "",
+   "q": "And venture madly on a desperate mart.",
+   "c": "The Taming of the Shrew, Act II, Scene i"
+  },
+  {
+   "w": "verily",
+   "m": "truly",
+   "n": "",
+   "q": "Did verily bear blood?",
+   "c": "The Winter’s Tale, Act V, Scene iii"
+  },
+  {
+   "w": "view",
+   "m": "see, examine",
+   "n": "",
+   "q": "For princes to come view fair Portia.",
+   "c": "The Merchant of Venice, Act II, Scene vii"
+  },
+  {
+   "w": "vouchsafe",
+   "m": "grant, condescend",
+   "n": "",
+   "q": "Good my lord, vouchsafe me a word with you.",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "wage",
+   "m": "carry on war",
+   "n": "Also a pledge, a wager.",
+   "q": "To wage an instant trial with the King.",
+   "c": "Henry IV, Part 1, Act IV, Scene iv"
+  },
+  {
+   "w": "wait",
+   "m": "attend, stay",
+   "n": "To wait on a man is to attend him.",
+   "q": "I pray thee, good Horatio, wait upon him.",
+   "c": "Hamlet, Act V, Scene i"
+  },
+  {
+   "w": "want",
+   "m": "lack",
+   "n": "More often lack than desire: I want means I have not.",
+   "q": "Will want true colour; tears perchance for blood.",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "wanton",
+   "m": "playful, ungoverned",
+   "n": "Often sexual, but first of all unrestrained.",
+   "q": "I am afeard you make a wanton of me.",
+   "c": "Hamlet, Act V, Scene ii"
+  },
+  {
+   "w": "ward",
+   "m": "a child in someone’s care; also a guard",
+   "n": "",
+   "q": "His son was but a ward two years ago.",
+   "c": "Romeo and Juliet, Act I, Scene v"
+  },
+  {
+   "w": "warrant",
+   "m": "assure, guarantee",
+   "n": "I warrant you is I assure you.",
+   "q": "I’ll warrant you, Fear me not.",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "wast",
+   "m": "were",
+   "n": "Second person singular past of be: thou wast.",
+   "q": "God pardon sin. Wast thou with Rosaline?",
+   "c": "Romeo and Juliet, Act II, Scene iii"
+  },
+  {
+   "w": "waste",
+   "m": "use up",
+   "n": "Also a wasteland.",
+   "q": "Were nothing but to waste night, day and time.",
+   "c": "Hamlet, Act II, Scene ii"
+  },
+  {
+   "w": "watch",
+   "m": "stay awake, keep guard",
+   "n": "",
+   "q": "My lord, upon the platform where we watch.",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "weal",
+   "m": "well-being, prosperity",
+   "n": "The common weal is the common good.",
+   "q": "Brief sounds determine of my weal or woe.",
+   "c": "Romeo and Juliet, Act III, Scene ii"
+  },
+  {
+   "w": "weigh",
+   "m": "consider",
+   "n": "",
+   "q": "And weigh thy value with an even hand.",
+   "c": "The Merchant of Venice, Act II, Scene vii"
+  },
+  {
+   "w": "weird",
+   "m": "fateful",
+   "n": "The weird sisters are the Fates; not strange.",
+   "q": "I dreamt last night of the three Weird Sisters:",
+   "c": "Macbeth, Act II, Scene i"
+  },
+  {
+   "w": "well-a-day",
+   "m": "alas, woe is me",
+   "n": "",
+   "q": "O, well-a-day that ever I was born.",
+   "c": "Romeo and Juliet, Act IV, Scene v"
+  },
+  {
+   "w": "wench",
+   "m": "girl, young woman",
+   "n": "Often affectionate, sometimes cheeky.",
+   "q": "Before me, she’s a good wench.",
+   "c": "Twelfth Night, Act V, Scene iii"
+  },
+  {
+   "w": "wend",
+   "m": "go, travel",
+   "n": "",
+   "q": "And shall be absent. Wend you with this letter.",
+   "c": "Measure for Measure, Act IV, Scene iii"
+  },
+  {
+   "w": "wert",
+   "m": "were",
+   "n": "Used with thou, especially after if: if thou wert here.",
+   "q": "Thou wert but a lost monster.",
+   "c": "The Tempest, Act IV, Scene i"
+  },
+  {
+   "w": "what ho",
+   "m": "hallo there",
+   "n": "A call to servants inside a house.",
+   "q": "What ho, I say! Peace in this prison!",
+   "c": "Twelfth Night, Act V, Scene ii"
+  },
+  {
+   "w": "whence",
+   "m": "from where",
+   "n": "",
+   "q": "Whence cam’st thou, worthy thane?",
+   "c": "Macbeth, Act I, Scene ii"
+  },
+  {
+   "w": "whereat",
+   "m": "at which",
+   "n": "",
+   "q": "It was against your Highness; whereat griev’d,",
+   "c": "Hamlet, Act II, Scene ii"
+  },
+  {
+   "w": "whereby",
+   "m": "by which",
+   "n": "",
+   "q": "When you do take the means whereby I live.",
+   "c": "The Merchant of Venice, Act IV, Scene i"
+  },
+  {
+   "w": "wherefore",
+   "m": "why",
+   "n": "Not where. Wherefore art thou Romeo means why are you Romeo.",
+   "q": "Wherefore should you do this?",
+   "c": "Hamlet, Act II, Scene i"
+  },
+  {
+   "w": "wherein",
+   "m": "in which",
+   "n": "",
+   "q": "Wherein the spirit held his wont to walk.",
+   "c": "Hamlet, Act I, Scene iv"
+  },
+  {
+   "w": "whereof",
+   "m": "of which",
+   "n": "",
+   "q": "Now, gods that we adore, whereof comes this?",
+   "c": "King Lear, Act I, Scene iv"
+  },
+  {
+   "w": "whereon",
+   "m": "on which",
+   "n": "",
+   "q": "Sprinkle cool patience. Whereon do you look?",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "whereto",
+   "m": "to what",
+   "n": "",
+   "q": "As hell, whereto it goes. My mother stays.",
+   "c": "Hamlet, Act III, Scene iii"
+  },
+  {
+   "w": "wherewith",
+   "m": "with which",
+   "n": "",
+   "q": "Wherewith already France is overrun.",
+   "c": "Henry VI, Part 1, Act I, Scene i"
+  },
+  {
+   "w": "whiles",
+   "m": "while",
+   "n": "",
+   "q": "Which now suits with it.—Whiles I threat, he lives.",
+   "c": "Macbeth, Act II, Scene i"
+  },
+  {
+   "w": "whilst",
+   "m": "while",
+   "n": "",
+   "q": "Whilst we by Antony are all enclos’d.",
+   "c": "Julius Caesar, Act V, Scene iii"
+  },
+  {
+   "w": "whither",
+   "m": "to where",
+   "n": "",
+   "q": "And these are of them. Whither are they vanish’d?",
+   "c": "Macbeth, Act I, Scene iii"
+  },
+  {
+   "w": "wight",
+   "m": "person, creature",
+   "n": "",
+   "q": "O braggart vile and damned furious wight!",
+   "c": "Henry V, Act II, Scene i"
+  },
+  {
+   "w": "wilt",
+   "m": "will",
+   "n": "With thou: thou wilt.",
+   "q": "But wilt thou hear me how I did proceed?",
+   "c": "Hamlet, Act V, Scene ii"
+  },
+  {
+   "w": "win",
+   "m": "gain, reach",
+   "n": "To win the shore is to reach it.",
+   "q": "To win thee, lady. But, alas the while!",
+   "c": "The Merchant of Venice, Act II, Scene i"
+  },
+  {
+   "w": "wind",
+   "m": "turn, twist",
+   "n": "",
+   "q": "Therefore thy threat’ning colours now wind up,",
+   "c": "King John, Act V, Scene ii"
+  },
+  {
+   "w": "wit",
+   "m": "mind, intelligence",
+   "n": "",
+   "q": "And yet, i’ faith, with wit enough for thee.",
+   "c": "Macbeth, Act IV, Scene ii"
+  },
+  {
+   "w": "witty",
+   "m": "clever, quick",
+   "n": "Not funny.",
+   "q": "Well prais’d! How if she be black and witty?",
+   "c": "Much Ado About Nothing, Act II, Scene i"
+  },
+  {
+   "w": "wonder",
+   "m": "marvel",
+   "n": "",
+   "q": "If aught of woe or wonder, cease your search.",
+   "c": "Hamlet, Act V, Scene ii"
+  },
+  {
+   "w": "wont",
+   "m": "be accustomed",
+   "n": "As he was wont is as he usually did.",
+   "q": "When were you wont to be so full of songs, sirrah?",
+   "c": "King Lear, Act I, Scene iv"
+  },
+  {
+   "w": "work",
+   "m": "act, cause",
+   "n": "",
+   "q": "Well said, old mole! Canst work i’ th’earth so fast?",
+   "c": "Hamlet, Act I, Scene v"
+  },
+  {
+   "w": "worship",
+   "m": "honour, dignity",
+   "n": "Your worship is the title of a magistrate or a gentleman.",
+   "q": "And pay no worship to the garish sun.",
+   "c": "Romeo and Juliet, Act III, Scene ii"
+  },
+  {
+   "w": "wot",
+   "m": "know",
+   "n": "I wot is I know; God wot is God knows.",
+   "q": "To comfort you. I wot well where he is.",
+   "c": "Romeo and Juliet, Act III, Scene ii"
+  },
+  {
+   "w": "wouldst",
+   "m": "would",
+   "n": "With thou: thou wouldst.",
+   "q": "What wouldst thou have, Laertes?",
+   "c": "Hamlet, Act I, Scene ii"
+  },
+  {
+   "w": "wreak",
+   "m": "avenge",
+   "n": "",
+   "q": "To send down Justice for to wreak our wrongs.",
+   "c": "Titus Andronicus, Act IV, Scene iii"
+  },
+  {
+   "w": "wrest",
+   "m": "twist",
+   "n": "",
+   "q": "Wrest once the law to your authority.",
+   "c": "The Merchant of Venice, Act IV, Scene i"
+  },
+  {
+   "w": "ye",
+   "m": "you",
+   "n": "The old plural, and the polite form to one person. It is the subject form; you is the object.",
+   "q": "Ay, so, God b’ wi’ ye. Now I am alone.",
+   "c": "Hamlet, Act II, Scene ii"
+  },
+  {
+   "w": "yea",
+   "m": "yes",
+   "n": "",
+   "q": "Yea, curb and woo for leave to do him good.",
+   "c": "Hamlet, Act III, Scene iv"
+  },
+  {
+   "w": "yield",
+   "m": "give way, grant",
+   "n": "Also to produce, as a field yields corn.",
+   "q": "Life would not yield to age.",
+   "c": "King Lear, Act IV, Scene i"
+  },
+  {
+   "w": "yonder",
+   "m": "over there",
+   "n": "",
+   "q": "Do you see yonder cloud that’s almost in shape of a camel?",
+   "c": "Hamlet, Act III, Scene ii"
+  },
+  {
+   "w": "zounds",
+   "m": "God's wounds!",
+   "n": "A strong oath, from God's wounds.",
+   "q": "Zounds, will they not rob us?",
+   "c": "Henry IV, Part 1, Act II, Scene ii"
+  }
+ ]
+}
