@@ -1,0 +1,1 @@
+{"w":{"glvalue":{"w":"glvalue","n":0,"e":"Short for generalized lvalue. According to Bjarne Stroustrup, coined by ISO/IEC JTC 1/SC 22 in 2010.","f":[{"p":"noun","i":[],"e":"","s":[{"g":"A value that is either an xvalue or an lvalue.","f":["computing","engineering"],"t":[],"x":[],"a":[]}]}]}},"f":{"glvalues":"glvalue"}}
