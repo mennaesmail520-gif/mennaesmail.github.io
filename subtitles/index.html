@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtitling — Menna Ismail Abdelmoneam Elfiky</title>
+<meta name="description" content="A subtitling workspace: open a video and its subtitle file, work down the timed lines on one side while the film plays on the other, and export the finished Arabic .srt, bilingual .srt or .vtt.">
+<meta name="author" content="Menna Ismail Abdelmoneam Elfiky">
+<meta name="theme-color" content="#f7f4ec">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/subtitles/sub.css">
+</head>
+<body class="is-sub">
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/"><span class="brand-name">Menna Ismail</span><span class="brand-full">Abdelmoneam Elfiky</span><span class="brand-ar" lang="ar" dir="rtl">منة إسماعيل</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="/#about"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.3" r="3.5"/><path d="M5.6 19.7a6.4 6.4 0 0 1 12.8 0"/></svg>About</a><a href="/#translation" aria-current="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h12.4M13.6 6.2 16.4 9l-2.8 2.8M20 15H7.6M10.4 12.2 7.6 15l2.8 2.8"/></svg>Translation</a><a href="/#teaching"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.6 3 8.6l9 4 9-4z"/><path d="M6.8 10.9v4.3c0 1.6 2.3 2.7 5.2 2.7s5.2-1.1 5.2-2.7v-4.3"/><path d="M21 8.6v5.4"/></svg>Teaching</a>
+      <a href="/library/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 9.4h3.2v10.4H4.8zM10.4 6.2h3.2v13.6h-3.2zM16 10.2h3.2v9.6H16z"/><path d="M3.6 19.8h16.8"/></svg>Library</a><a href="/writing/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.4 3.9h9.3l3.9 3.9v12.3H5.4z"/><path d="M14.4 4.1v3.9h3.9M8.4 11.4h7.2M8.4 14.4h7.2M8.4 17.4h4.4"/></svg>Writing</a><a href="/dictionary/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 18c2.2-1.6 4.9-2.1 7.4-1.5V6.1C16.9 5.5 14.2 6 12 7.6 9.8 6 7.1 5.5 4.6 6.1v10.4c2.5-.6 5.2-.1 7.4 1.5z"/><path d="M12 7.6v10.4"/></svg>Dictionary</a><a href="/#contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.8 6.6h16.4v10.8H3.8z"/><path d="M4.2 7.2 12 12.9l7.8-5.7"/></svg>Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" id="menu-open" aria-expanded="false" aria-controls="site-index">
+      <span class="bars" aria-hidden="true"><i></i><i></i></span>Index
+    </button>
+  </div>
+</header>
+
+<div class="index-overlay" id="site-index" hidden>
+  <div class="index-top">
+    <span class="brand">Menna Ismail Abdelmoneam Elfiky</span>
+    <button class="index-close" type="button" id="menu-close">Close</button>
+  </div>
+  <ul class="index-list">
+    <li><a href="/#about"><span class="n">01</span>About</a></li>
+    <li><a href="/#translation"><span class="n">02</span>Translation</a></li>
+    <li><a href="/#teaching"><span class="n">03</span>Teaching</a></li>
+    <li><a href="/library/"><span class="n">04</span>The Language Library</a></li>
+    <li><a href="/writing/"><span class="n">05</span>Research writing</a></li>
+    <li><a href="/dictionary/"><span class="n">06</span>Dictionary</a></li>
+    <li><a href="/#contact"><span class="n">07</span>Contact</a></li>
+  </ul>
+  <p class="index-foot"><a href="mailto:mennaesmail520@gmail.com">mennaesmail520@gmail.com</a></p>
+</div>
+
+<main class="sub-main">
+  <div class="sub-intro">
+    <p class="sub-kicker">Subtitling</p>
+    <h1 class="sub-title">The film on one side, the lines on the other.</h1>
+    <p class="sub-lede">Open the video and its subtitle file. The timed lines run down the left with your Arabic beside each one, and the film plays on the right while you work, so you hear the speaker and see what the scene is doing.</p>
+    <p class="sub-note">Everything runs in this browser. <b>The video is never uploaded:</b> it opens from your own device and stays there, so no one else can see the film or the translation. Export the subtitle file when you are done, and back the work up if you would hate to lose it.</p>
+  </div>
+
+  <div class="sub-shell" id="shell" hidden>
+    <div class="sub-bar" id="bar">
+      <div class="sub-bar-top">
+        <div class="sub-file">
+          <span class="sub-file-label">Subtitles</span>
+          <input class="sub-file-name" id="file-name" type="text" autocomplete="off" spellcheck="false" aria-label="Project name" placeholder="Untitled subtitles">
+        </div>
+        <span class="sub-saved" id="saved" aria-live="polite">Saved</span>
+        <span class="sub-count" id="count"><b>0</b> / 0 translated</span>
+      </div>
+      <div class="sub-actions">
+        <button class="sub-btn sub-btn--go" type="button" id="btn-subs">Subtitles</button>
+        <button class="sub-btn" type="button" id="btn-video">Video</button>
+        <button class="sub-btn" type="button" id="btn-timing">Timing</button>
+        <button class="sub-btn" type="button" id="btn-projects">Projects</button>
+        <button class="sub-btn" type="button" id="btn-export">Export</button>
+        <button class="sub-btn sub-btn--quiet" type="button" id="btn-next" aria-label="Go to the next line without Arabic">Next open</button>
+      </div>
+      <div class="sub-prog"><i id="prog"></i></div>
+    </div>
+
+    <div class="sub-grid">
+      <div class="sub-list" id="cues"></div>
+
+      <div class="sub-stage" id="stage">
+        <div class="stage-in">
+          <div class="vwrap" id="vwrap">
+            <video id="video" playsinline preload="metadata"></video>
+            <div class="vdrop" id="vdrop">
+              <div>
+                <b>No video open yet.</b>
+                <p>Drop the film here, or open it from this device. Only the subtitle lines are needed to translate, but with the video you can hear the speaker.</p>
+              </div>
+              <button class="sub-btn" type="button" id="vdrop-btn">Open a video</button>
+            </div>
+            <div class="overlay" id="overlay" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="stage-foot">
+            <button class="play-btn" type="button" id="tog-play" aria-pressed="false" aria-label="Play">
+              <svg class="ico-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.4 10.2 6 3 10.6z"/></svg>
+              <svg class="ico-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6h2.1v8.8H3zM6.9 1.6H9v8.8H6.9z"/></svg>
+            </button>
+            <span class="stage-time" id="stage-time">00:00 / 00:00</span>
+            <input class="seek" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the video">
+            <button class="tog tog--icon" type="button" id="tog-full" aria-label="Full screen" title="Full screen">⤢</button>
+          </div>
+          <div class="stage-foot stage-foot--togs">
+            <label class="vol" title="Volume"><span aria-hidden="true">Vol</span><input id="vol" type="range" min="0" max="100" step="1" value="100" aria-label="Volume"></label>
+            <button class="tog" type="button" id="tog-loop" aria-pressed="false" title="Repeat the line you are working on">Loop line</button>
+            <button class="tog" type="button" id="tog-overlay" aria-pressed="true" title="Show the Arabic over the video">Over video</button>
+            <span class="stage-spacer"></span>
+            <span class="cue-now" id="cue-now">line 0 / 0</span>
+          </div>
+        </div>
+        <p class="stage-hint"><kbd>Space</kbd> play or pause · <kbd>Enter</kbd> in a line moves to the next untranslated · <kbd>Tab</kbd> jumps between lines · clicking a line takes the film to it</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-empty" id="empty">
+    <h2>Start with a film and its subtitles.</h2>
+    <p>Both files are read here on this device and nowhere else. You can also begin with only the subtitle file and add the video later.</p>
+    <div class="drops">
+      <label class="drop" id="drop-video">
+        <span class="k">First</span>
+        <span class="t">The video</span>
+        <span class="l">An .mp4, or .webm, .mov, .mkv if this browser can play it. It is opened from your device and never uploaded.</span>
+        <input type="file" id="video-in" accept="video/mp4,video/webm,video/quicktime,video/x-matroska,video/*">
+      </label>
+      <label class="drop" id="drop-subs">
+        <span class="k">Second</span>
+        <span class="t">The subtitle file</span>
+        <span class="l">An .srt or .vtt, in any state: mixed line endings, duplicate numbers, tags, cues out of order.</span>
+        <input type="file" id="subs-in" accept=".srt,.vtt,.sub,text/plain,text/vtt,application/x-subrip">
+      </label>
+    </div>
+    <div class="paste-row">
+      <button class="sub-btn" type="button" id="btn-paste">Paste subtitle text instead</button>
+      <button class="sub-btn" type="button" id="btn-projects2">Open a saved project</button>
+    </div>
+  </div>
+
+  <noscript><p class="sub-note">This page needs JavaScript. Everything stays in your browser.</p></noscript>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div>
+        <p class="foot-name">Menna Ismail Abdelmoneam Elfiky</p>
+        <p class="foot-ar" lang="ar" dir="rtl">منة إسماعيل عبدالمنعم الفقي</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#translation">Translation</a></li>
+        <li><a href="/library/">Library</a></li>
+        <li><a href="/writing/">Writing</a></li>
+        <li><a href="/dictionary/">Dictionary</a></li>
+        <li><a href="mailto:mennaesmail520@gmail.com">Email</a></li>
+      </ul>
+    </div>
+    <div class="foot-rule"></div>
+    <p class="foot-note">The subtitle file, your translation and your place in it are stored in this browser on this device. The video is never stored: after a reload, open the same video file again and the translation is still there. Clearing this site's data deletes the work, so use <b>Projects &rsaquo; Back up</b> to keep a copy.</p>
+  </div>
+</footer>
+
+<input type="file" id="video-pick" accept="video/mp4,video/webm,video/quicktime,video/x-matroska,video/*" hidden>
+<input type="file" id="subs-pick" accept=".srt,.vtt,.sub,text/plain,text/vtt,application/x-subrip" hidden>
+
+<dialog class="sub-dlg" id="dlg-subs" aria-labelledby="h-subs">
+  <div class="sub-dlg-in">
+    <div class="sub-dlg-top">
+      <h2 id="h-subs">Open subtitles</h2>
+      <button class="sub-x" type="button" data-close>Close</button>
+    </div>
+    <div class="sub-dlg-body">
+      <div class="field">
+        <span class="field-label">A file</span>
+        <input type="file" id="subs-file" accept=".srt,.vtt,.sub,text/plain,text/vtt,application/x-subrip">
+        <p class="hint">.srt or .vtt. The file's own timings are kept.</p>
+      </div>
+      <label class="field">
+        <span class="field-label">Or paste the text</span>
+        <textarea class="area" id="subs-paste" placeholder="1&#10;00:00:01,000 --> 00:00:03,000&#10;The agreement was signed this morning."></textarea>
+      </label>
+      <p class="hint" id="subs-status" aria-live="polite"></p>
+    </div>
+    <div class="sub-dlg-foot">
+      <button class="sub-btn sub-btn--go" type="button" id="subs-go">Open</button>
+      <button class="sub-btn sub-btn--quiet" type="button" data-close>Cancel</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sub-dlg" id="dlg-timing" aria-labelledby="h-timing">
+  <div class="sub-dlg-in">
+    <div class="sub-dlg-top">
+      <h2 id="h-timing">Timing</h2>
+      <button class="sub-x" type="button" data-close>Close</button>
+    </div>
+    <div class="sub-dlg-body">
+      <p class="hint" style="margin-top:0">Each line's own in and out points sit under the line when it is the one playing. Here you can move every line at once, which is what you want when a whole file is early or late against the video.</p>
+      <label class="field" style="margin-top:16px">
+        <span class="field-label">Move every line by</span>
+        <input class="input" id="shift-val" type="number" step="0.1" value="0.5" min="-600" max="600">
+      </label>
+      <p class="hint">Seconds. Positive moves the subtitles later, negative earlier.</p>
+      <p class="hint" id="shift-status" aria-live="polite"></p>
+    </div>
+    <div class="sub-dlg-foot">
+      <button class="sub-btn sub-btn--go" type="button" id="shift-later">Later</button>
+      <button class="sub-btn" type="button" id="shift-earlier">Earlier</button>
+      <button class="sub-btn sub-btn--quiet" type="button" id="shift-reset">Original timings</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sub-dlg" id="dlg-projects" aria-labelledby="h-projects">
+  <div class="sub-dlg-in">
+    <div class="sub-dlg-top">
+      <h2 id="h-projects">Projects on this device</h2>
+      <button class="sub-x" type="button" data-close>Close</button>
+    </div>
+    <div class="sub-dlg-body">
+      <ul class="row-list" id="projects-list"></ul>
+      <p class="empty-line" id="projects-empty" hidden>Nothing yet. Open a subtitle file to begin.</p>
+    </div>
+    <div class="sub-dlg-foot">
+      <button class="sub-btn" type="button" id="proj-backup">Back up all</button>
+      <label class="sub-btn sub-btn--quiet" style="cursor:pointer">Restore<input type="file" id="proj-restore" accept=".json,application/json" hidden></label>
+      <button class="sub-btn sub-btn--quiet" type="button" id="proj-subs">Open subtitles</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sub-dlg" id="dlg-export" aria-labelledby="h-export">
+  <div class="sub-dlg-in">
+    <div class="sub-dlg-top">
+      <h2 id="h-export">Export</h2>
+      <button class="sub-x" type="button" data-close>Close</button>
+    </div>
+    <div class="sub-dlg-body">
+      <p class="hint" style="margin-top:0" id="export-count"></p>
+      <div style="margin-top:16px">
+        <label class="opt"><input type="radio" name="exp" value="ar" checked><span><b>Arabic only, .srt</b><span>The finished subtitle file, numbered from 1, in the original timings. Opens in VLC, DaVinci and on a phone.</span></span></label>
+        <label class="opt"><input type="radio" name="exp" value="bi"><span><b>Bilingual, .srt</b><span>The English line and your Arabic in the same cue, English on top.</span></span></label>
+        <label class="opt"><input type="radio" name="exp" value="vtt"><span><b>Arabic only, .vtt</b><span>The same file as WebVTT, for the browser or a web player.</span></span></label>
+        <label class="opt"><input type="radio" name="exp" value="txt"><span><b>Text, side by side</b><span>Each cue as a pair, English then Arabic, with its timing. For a portfolio or a sample.</span></span></label>
+      </div>
+      <p class="hint" id="export-status" aria-live="polite"></p>
+    </div>
+    <div class="sub-dlg-foot">
+      <button class="sub-btn sub-btn--go" type="button" id="export-go">Download</button>
+      <button class="sub-btn sub-btn--quiet" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="drop-veil" id="veil"><p>Drop it here<span>A video, or an .srt / .vtt file</span></p></div>
+<div class="sub-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/site.js" defer></script>
+<script type="module" src="/subtitles/app.js"></script>
+</body>
+</html>
