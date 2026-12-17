@@ -178,3 +178,56 @@ body.is-library:has(.present) .app-card{
   .course-verse{max-width:150mm;border-color:#cfc7b4}
   .course-verse::before{border-color:#e6dfcd}
 }
+
+/* ============================================================
+   The verse: a purple glow around the frame. Dec 16, 2026.
+   She asked for the colour around the Quran verse to be purple, then said
+   she wanted it to glow like the site's purple button. So the frame around
+   the verse now carries the button's own purple and the button's own
+   shadow, and nothing else about the verse changes: the paper stays
+   #fcfaf3, the Arabic stays at full contrast, the double hairline is still
+   there (in a purple tint), and the citation and rule are untouched.
+
+   Values reused from .button in assets/style.css, not invented:
+     --purple            #6e55db
+     ring                0 0 0 1px rgb(124 99 232 / .22)
+     drop shadow         0 10px 34px -10px rgb(124 99 232 / .55)
+     corner radius       8px
+   To undo: delete everything from this comment to the end of the file.
+   ============================================================ */
+body.is-library .course-verse{
+  background:#fcfaf3;
+  border:1px solid rgb(110 85 219 / .40);
+  border-radius:8px;
+  box-shadow:
+    0 0 0 1px rgb(124 99 232 / .26),
+    0 0 12px 0 rgb(124 99 232 / .28),
+    0 0 34px 2px rgb(124 99 232 / .16),
+    0 10px 34px -10px rgb(124 99 232 / .55);
+}
+body.is-library .course-verse::before{
+  border-color:rgb(110 85 219 / .18);
+  border-radius:5px;
+}
+
+/* print keeps the old, ink-light frame: no glow on paper */
+@media print{
+  body.is-library .course-verse{border-color:#cfc7b4;box-shadow:none}
+  body.is-library .course-verse::before{border-color:#e6dfcd}
+}
+
+/* ------------------------------------------------------------
+   The other option, if she prefers a visible purple band around the
+   frame instead of light only. To try it: comment out the first
+   box-shadow above and uncomment this one, plus the two lines under it.
+   ------------------------------------------------------------
+body.is-library .course-verse{
+  box-shadow:
+    0 0 0 1px rgb(124 99 232 / .32),
+    0 0 0 10px rgb(124 99 232 / .12),
+    0 0 0 11px rgb(110 85 219 / .22),
+    0 0 28px 0 rgb(124 99 232 / .26),
+    0 12px 38px -12px rgb(124 99 232 / .50);
+}
+body.is-library .course-verse::before{border-color:rgb(110 85 219 / .18)}
+*/

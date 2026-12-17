@@ -11,28 +11,28 @@ window.PH = (function () {
     var places = [
         { id: 'bilabial', en: 'Bilabial', ar: 'شفوي', sounds: '/p/ /b/ /m/', demo: 'p', demoIpa: '/p/', word: 'pin',
           active: 'Both lips', where: 'Both lips together, and the air stops behind them.',
-          tip: [226, 174], contact: [262, 152], manner: 'stop', voiced: false },
+          tip: [292, 192], contact: [318, 182], part: 'lips', manner: 'stop', voiced: false },
         { id: 'labiodental', en: 'Labiodental', ar: 'شفوي سنّي', sounds: '/f/ /v/', demo: 'v', demoIpa: '/v/', word: 'van',
           active: 'Lower lip and the upper front teeth', where: 'The lower lip presses the edge of the top teeth and the air rubs past.',
-          tip: [228, 172], contact: [250, 166], manner: 'fricative', voiced: true },
+          tip: [292, 192], contact: [312, 188], part: 'lips', manner: 'fricative', voiced: true },
         { id: 'dental', en: 'Dental', ar: 'أسناني', sounds: '/θ/ /ð/', demo: 'th', demoIpa: '/θ/', word: 'think',
           active: 'Tongue tip between the teeth', where: 'The tip comes out between the front teeth, where Arabic never puts it.',
-          tip: [244, 160], contact: [250, 160], manner: 'fricative', voiced: false },
+          tip: [292, 192], contact: [300, 180], part: 'tip', manner: 'fricative', voiced: false },
         { id: 'alveolar', en: 'Alveolar', ar: 'لثوي', sounds: '/t/ /d/ /n/ /l/ /s/ /z/', demo: 't', demoIpa: '/t/', word: 'ten',
           active: 'Tongue tip and the alveolar ridge', where: 'The tip touches the ridge just behind the top teeth.',
-          tip: [232, 132], contact: [232, 128], manner: 'stop', voiced: false },
+          tip: [292, 192], contact: [292, 180], part: 'tip', manner: 'stop', voiced: false },
         { id: 'postalveolar', en: 'Post-alveolar', ar: 'خلف لثوي', sounds: '/ʃ/ /ʒ/ /tʃ/ /dʒ/', demo: 'sh', demoIpa: '/ʃ/', word: 'ship',
           active: 'Blade of the tongue, just behind the ridge', where: 'A little further back than /s/, with the lips a little forward.',
-          tip: [212, 128], contact: [212, 124], manner: 'fricative', voiced: false },
+          tip: [292, 192], contact: [266, 181], part: 'blade', manner: 'fricative', voiced: false },
         { id: 'palatal', en: 'Palatal', ar: 'حنكي', sounds: '/j/', demo: 'j', demoIpa: '/j/', word: 'yes',
           active: 'Body of the tongue at the hard palate', where: 'The body of the tongue comes up close to the hard palate, not the tip.',
-          tip: [188, 124], contact: [188, 120], manner: 'approximant', voiced: true },
+          tip: [292, 192], contact: [236, 180], part: 'front', manner: 'approximant', voiced: true },
         { id: 'velar', en: 'Velar', ar: 'طبقي', sounds: '/k/ /g/ /ŋ/', demo: 'k', demoIpa: '/k/', word: 'cat',
           active: 'Back of the tongue at the soft palate', where: 'The back of the tongue closes against the soft palate.',
-          tip: [158, 126], contact: [158, 122], manner: 'stop', voiced: false },
+          tip: [292, 192], contact: [206, 170], part: 'back', manner: 'stop', voiced: false },
         { id: 'glottal', en: 'Glottal', ar: 'حنجري', sounds: '/h/', demo: 'h', demoIpa: '/h/', word: 'hat',
           active: 'The vocal folds, with the mouth open', where: 'Nothing in the mouth stops the air: the folds do the work.',
-          tip: [196, 178], contact: [148, 208], manner: 'fricative', voiced: false }
+          tip: [292, 192], contact: [186, 299], part: 'folds', manner: 'fricative', voiced: false }
     ];
 
     /* ---------- the seven habits ---------- */

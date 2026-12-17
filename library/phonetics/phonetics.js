@@ -11,6 +11,14 @@
     var NS = 'http://www.w3.org/2000/svg';
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    /* Nothing on this page may make a sound until the visitor presses something.
+       Every entry path loads the same code, so one flag guards them all. */
+    var allowSound = false;
+    function armSound() { allowSound = true; }
+    ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, armSound, { passive: true });
+    });
+
     function $(sel, root) { return (root || document).querySelector(sel); }
     function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
     function svg(tag, attrs, parent) {
@@ -148,6 +156,7 @@
        Additive sines only, no noise, no sawtooth, a slow attack and release,
        and a flat middle, so nothing clicks and nothing wobbles. */
     function hum(points, dur) {
+        if (!allowSound) return 0;
         var c = ctx(); if (!c) return 0;
         dur = dur || 1.5;
         var t = c.currentTime + 0.08;
@@ -213,6 +222,7 @@
     function voiceName() { return voice ? voice.name : 'the device voice'; }
 
     function saySeq(lines, rate) {
+        if (!allowSound) return;
         if (!('speechSynthesis' in window)) return;
         try {
             if (!voice) voice = pickVoice();
@@ -233,6 +243,7 @@
     }
 
     function say(text, rate, pitch) {
+        if (!allowSound) return false;
         if (!('speechSynthesis' in window)) return false;
         try {
             var u = new SpeechSynthesisUtterance(text);
@@ -287,17 +298,10 @@
             clipE.setAttribute('ry', ry.toFixed(2));
             teeth.setAttribute('y', (309 - ry).toFixed(2));
         }
-        function soundP(t) {
-            var rel = t + CLOSE / 1000;
-            burst(rel, 0.042, 1050, 0.8, 0.85);
-            fric(rel + 0.004, 0.16, 1500, 0.6, 0.16, false);
-        }
-        function soundB(t) {
-            var rel = t + CLOSE / 1000;
-            buzz(t, CLOSE / 1000 + 0.01, 112, 0.15);
-            burst(rel, 0.022, 720, 0.9, 0.28);
-            fric(rel + 0.003, 0.045, 1400, 0.7, 0.05, false);
-        }
+        /* the sound is a real word in the device's own voice; the drawing is
+           what the class watches, so the two start on the same beat */
+        function soundP() { say('pea', 0.9); }
+        function soundB() { say('bee', 0.9); }
         function runAir(kind, rel) {
             var big = kind === 'p';
             var rings = big
@@ -405,14 +409,10 @@
             t3 = setTimeout(function () { plays.forEach(function (b) { b.classList.remove('is-live'); }); }, 780);
         }
         function press(kind, btn) {
-            var c = ctx();
             var now = performance.now();
             var t0 = now + LEAD, rel = t0 + CLOSE;
             cancelAnimationFrame(raf); clearAir();
-            if (c) {
-                var a0 = c.currentTime + LEAD / 1000;
-                if (kind === 'p') soundP(a0); else soundB(a0);
-            }
+            if (kind === 'p') soundP(); else soundB();
             runAir(kind, rel);
             setStatus(kind, btn);
         }
@@ -452,6 +452,7 @@
         'eu': ['schwa', 'u'], 'ie': ['i', 'schwa'], 'ee': ['e', 'schwa'], 'ue': ['u', 'schwa']
     };
     function vowelSound(id, dur) {
+        if (!allowSound) return;
         var c = ctx(); if (!c) return;
         var t = c.currentTime + 0.04;
         if (DIPH[id]) {
@@ -471,38 +472,32 @@
         var chips = $$('.ph-chip[data-place]');
         var outName = $('#ph-place-name'), outAr = $('#ph-place-ar'), outSounds = $('#ph-place-sounds');
         var outActive = $('#ph-place-active'), outWhere = $('#ph-place-where');
+        var outPart = $('#ph-place-part');
         var current = PH.places[3];
 
         function setPlace(p, play) {
             current = p;
             chips.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-place') === p.id); });
-            var tx = p.tip[0], ty = p.tip[1];
             var cx = p.contact[0], cy = p.contact[1];
-            tongue.setAttribute('d', 'M 134,190 C 152,' + (ty + 30) + ' ' + (tx - 44) + ',' + (ty + 18) + ' ' + tx + ',' + ty);
-            tipDot.setAttribute('cx', tx); tipDot.setAttribute('cy', ty);
+            $$('[id^="ph-part-"]', document).forEach(function (el) {
+                var on = el.id === 'ph-part-' + p.part;
+                el.setAttribute('fill', on ? 'rgb(110 85 219 / .26)' : 'transparent');
+                el.setAttribute('stroke', on ? 'rgb(110 85 219 / .55)' : 'none');
+                el.setAttribute('stroke-width', on ? '1.4' : '0');
+            });
             contact.setAttribute('cx', cx); contact.setAttribute('cy', cy);
             contact.setAttribute('r', p.id === 'glottal' ? 8 : 6);
-            air.setAttribute('d', 'M 128,272 C 128,252 128,232 128,214 C 128,196 134,182 146,172 C 168,158 ' + (cx - 30) + ',' + (cy + 8) + ' ' + (cx - 6) + ',' + (cy + 2));
+            air.setAttribute('d', 'M185,340 C185,312 186,292 190,272 C196,248 212,226 ' + (cx - 16) + ',' + (cy + 8));
             setText(outName, p.en);
             setText(outAr, p.ar);
             setText(outSounds, p.sounds);
             setText(outActive, p.active);
+            setText(outPart, p.part.charAt(0).toUpperCase() + p.part.slice(1));
             setText(outWhere, p.where);
             if (play) playPlace(p);
         }
         function playPlace(p) {
-            var c = ctx(); if (!c) return;
-            var t = c.currentTime + 0.05;
-            if (p.manner === 'stop') {
-                if (p.voiced) buzz(t, 0.07, 108, 0.13);
-                burst(t + 0.075, 0.035, p.id === 'velar' ? 1600 : 900, 0.8, 0.75);
-                fric(t + 0.08, 0.05, 1400, 0.7, 0.09, false);
-            } else if (p.manner === 'fricative') {
-                var f = { labiodental: 4200, dental: 5200, alveolar: 5800, postalveolar: 2400, glottal: 1600 }[p.id] || 4000;
-                fric(t, p.id === 'glottal' ? 0.16 : 0.24, f, p.id === 'postalveolar' ? 2.2 : 1.6, 0.24, p.voiced);
-            } else {
-                vowel(t, 0.22, 300, 2250, 3000);
-            }
+            say(p.word, 0.88);
             if (air) {
                 air.classList.remove('is-run');
                 void air.getBoundingClientRect();
@@ -571,7 +566,7 @@
                     outWords.appendChild(w);
                 });
             }
-            vowelSound(v.id);
+            if (v.examples && v.examples[0]) say(v.examples[0].before + v.examples[0].target + v.examples[0].after, 0.88);
         }
 
         PH.vowels.forEach(function (v) {
@@ -653,9 +648,8 @@
             var n = nearest(x, y);
             dots.forEach(function (o) { o.c.setAttribute('r', o === n ? 7 : 5); o.c.setAttribute('fill', o === n ? '#6e55db' : '#fff'); });
             if (label) label.textContent = n.v.ipa + ' · ' + n.v.height + ' ' + n.v.backness + (n.v.rounded ? ' · rounded' : ' · unrounded');
-            if (play && (!current || current !== n.v.id)) { current = n.v.id; vowelSound(n.v.id); }
-            else if (play) { current = n.v.id; }
-            if (!play) current = n.v.id;
+            if (play && (!current || current !== n.v.id)) { current = n.v.id; }
+            else if (!play) current = n.v.id;
         }
         function toSvg(e) {
             var r = s.getBoundingClientRect();
@@ -666,7 +660,12 @@
         var dragging = false;
         function down(e) { dragging = true; var p = toSvg(e); place(p[0], p[1], true); e.preventDefault(); }
         function move(e) { if (!dragging) return; var p = toSvg(e); place(p[0], p[1], true); e.preventDefault(); }
-        function up() { dragging = false; }
+        function up() {
+            if (!dragging) return;
+            dragging = false;
+            var n = nearest(parseFloat(handle.getAttribute('cx')), parseFloat(handle.getAttribute('cy')));
+            if (n && n.v.examples && n.v.examples[0]) say(n.v.examples[0].before + n.v.examples[0].target + n.v.examples[0].after, 0.88);
+        }
         s.addEventListener('pointerdown', down);
         window.addEventListener('pointermove', move);
         window.addEventListener('pointerup', up);
