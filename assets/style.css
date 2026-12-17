@@ -303,6 +303,9 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 .foot-note{font-family:var(--font-text);font-size:.71rem;line-height:1.75;color:#8b8797;max-width:82ch;margin:0}
 .foot-note a{color:#b9b6c4;text-decoration:underline;text-underline-offset:2px}
 .foot-note a:hover{color:var(--text-2)}
+.foot-copy{margin:16px 0 0;font-family:var(--font-text);font-size:.71rem;line-height:1.75;letter-spacing:.02em;color:#8b8797}
+.foot-copy a{color:#8b8797;border-bottom:1px solid #2b2b33;padding-bottom:1px}
+.foot-copy a:hover{color:var(--text-2);border-bottom-color:#4a4a57}
 
 /* ---------- dictionary ---------- */
 .search{margin:clamp(6px,1vw,14px) 0 8px;position:relative}
