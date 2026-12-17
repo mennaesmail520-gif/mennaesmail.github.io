@@ -504,16 +504,16 @@ window.PH_QUIZ = {
    "why": "The stress moves the denial onto that word. Every other word stays the same, so the peak alone changes the meaning."
   },
   {
-   "id": "hum",
-   "ask": "Why hum the shape before saying the words?",
+   "id": "line-first",
+   "ask": "Why follow the line before saying the words?",
    "options": [
-    "Because humming is louder",
-    "Because a hum carries the melody with no words, grammar or accent to hide it",
+    "Because the line is louder than the words",
+    "Because the line carries the melody with no words, grammar or accent to hide it",
     "Because the words are too hard to read",
     "Because English voices cannot say the shapes"
    ],
    "answer": 1,
-   "why": "Every student can hum a shape before they can hear it in English words, so the class meets the melody on its own first."
+   "why": "Every student can follow a shape before they can hear it in English words, so the class meets the melody on its own first, then hears the same shape inside the sentence."
   }
  ],
  "sarcasm": [

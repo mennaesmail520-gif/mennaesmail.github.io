@@ -112,83 +112,49 @@
         g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     }
 
-    /* a vowel: three resonances over a voiced source */
-    function vowel(t, dur, f1, f2, f3, glide, pitch) {
-        var c = ctx(); if (!c) return;
-        var f0 = pitch || 116;
-        var src = c.createGain();
-        src.gain.value = 1;
-        /* a soft harmonic series: enough partials for the formants to shape,
-           each one quiet, so the result is a vowel and not a buzz */
-        for (var hn = 1; hn <= 26; hn++) {
-            var o = c.createOscillator();
-            o.type = 'sine';
-            o.frequency.value = f0 * hn;
-            var g = c.createGain();
-            g.gain.value = Math.pow(hn, -1.45);
-            o.connect(g); g.connect(src);
-            o.start(t); o.stop(t + dur + 0.05);
+    /* ---------- the words layer ----------
+       Every sound in the melody lessons is the device's own voice saying a real
+       sentence, so the rise and the fall live inside the words.
+       To swap in her own recordings: put the files in library/sounds/ and list
+       them in RECORDED below, id by id. A listed id plays that recording instead
+       of the device voice, and nothing else needs to change. */
+    var RECORDED = {};   /* e.g. { 'tune-rising': 'sounds/tune-rising.mp3' } */
+    var CLIPS = {
+        'tune-falling':    { text: 'I\u2019d like a cup of tea.',                      rate: 0.90, pitch: 0.95 },
+        'tune-rising':     { text: 'I\u2019d like a cup of tea?',                      rate: 0.92, pitch: 1.15 },
+        'tune-fallrise':   { text: 'I\u2019d like a cup of tea, if that\u2019s all right.', rate: 0.90, pitch: 1.02 },
+        'tune-risefall':   { text: 'I\u2019d like a cup of tea!',                      rate: 0.96, pitch: 1.06 },
+        'tune-level':      { text: 'I\u2019d like a cup of tea.',                      rate: 0.90, pitch: 1.00 },
+        'pair-statement':  { text: 'You\u2019re coming.',                              rate: 0.92, pitch: 0.95 },
+        'pair-question':   { text: 'You\u2019re coming?',                              rate: 0.92, pitch: 1.18 },
+        'meaning-falling': { text: 'You\u2019re coming.',                              rate: 0.92, pitch: 0.95 },
+        'meaning-rising':  { text: 'You\u2019re coming?',                              rate: 0.92, pitch: 1.18 },
+        'meaning-fallrise':{ text: 'You\u2019re coming, I hope.',                      rate: 0.92, pitch: 1.02 },
+        'meaning-risefall':{ text: 'You\u2019re coming!',                              rate: 0.95, pitch: 1.08 },
+        'tag-falling':     { text: 'It\u2019s cold, isn\u2019t it.',                  rate: 0.92, pitch: 0.95 },
+        'tag-rising':      { text: 'It\u2019s cold, isn\u2019t it?',                  rate: 0.92, pitch: 1.16 },
+        'sincere':         { text: 'Oh, brilliant!',                                    rate: 0.90, pitch: 1.06 },
+        'flat':            { text: 'Oh, brilliant.',                                    rate: 0.90, pitch: 0.95 },
+        'vowel-i':         { text: 'see',                                               rate: 0.82, pitch: 1.00 },
+        'vowel-u':         { text: 'two',                                               rate: 0.82, pitch: 1.00 }
+    };
+    var clipAudio = null;
+    function playClip(id) {
+        if (!allowSound) return false;
+        var rec = RECORDED[id];
+        if (rec) {
+            try {
+                if (clipAudio) { try { clipAudio.pause(); } catch (e) {} }
+                clipAudio = new Audio(rec);
+                clipAudio.play();
+                return true;
+            } catch (e) {}
         }
-        var o = src;
-        var out = c.createGain();
-        out.gain.setValueAtTime(0.0001, t);
-        out.gain.linearRampToValueAtTime(1.5, t + 0.03);
-        out.gain.setValueAtTime(1.5, t + dur - 0.06);
-        out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-        out.connect(master);
-        var bands = [[f1, 1, 7], [f2, 0.62, 9], [f3, 0.24, 11]];
-        bands.forEach(function (b, i) {
-            var bp = c.createBiquadFilter();
-            bp.type = 'bandpass';
-            bp.frequency.value = b[0];
-            bp.Q.value = b[2];
-            var g = c.createGain();
-            g.gain.value = b[1];
-            o.connect(bp); bp.connect(g); g.connect(out);
-            if (glide) {
-                bp.frequency.setValueAtTime(b[0], t + 0.02);
-                bp.frequency.linearRampToValueAtTime(glide[i] || b[0], t + dur - 0.04);
-            }
-        });
+        var clip = CLIPS[id];
+        if (!clip) return false;
+        return say(clip.text, clip.rate, clip.pitch);
     }
-
-    /* The hum: a quiet sung "ahh" that follows the drawn line.
-       Additive sines only, no noise, no sawtooth, a slow attack and release,
-       and a flat middle, so nothing clicks and nothing wobbles. */
-    function hum(points, dur) {
-        if (!allowSound) return 0;
-        var c = ctx(); if (!c) return 0;
-        dur = dur || 1.5;
-        var t = c.currentTime + 0.08;
-        var lo = 146, hi = 232;                 /* a comfortable voice, an octave above a man's hum */
-        function pitch(y) { return hi - (hi - lo) * Math.max(0, Math.min(1, y)); }
-        var out = c.createGain();
-        var soft = c.createBiquadFilter();
-        soft.type = 'lowpass';
-        soft.frequency.value = 1600;
-        soft.Q.value = 0.4;
-        out.connect(soft); soft.connect(master);
-        var parts = [[1, 1.0], [2, 0.22], [3, 0.08], [4, 0.03]];
-        var last = points.length - 1;
-        parts.forEach(function (p) {
-            var o = c.createOscillator();
-            o.type = 'sine';
-            o.frequency.setValueAtTime(pitch(points[0][1]) * p[0], t);
-            for (var i = 1; i <= last; i++) {
-                o.frequency.linearRampToValueAtTime(pitch(points[i][1]) * p[0], t + dur * (i / last));
-            }
-            var g = c.createGain();
-            g.gain.value = p[1];
-            o.connect(g); g.connect(out);
-            o.start(t); o.stop(t + dur + 0.3);
-        });
-        var peak = 0.13;
-        out.gain.setValueAtTime(0, t);
-        out.gain.linearRampToValueAtTime(peak, t + 0.13);
-        out.gain.setValueAtTime(peak, t + dur - 0.22);
-        out.gain.linearRampToValueAtTime(0, t + dur);
-        return dur;
-    }
+    function tuneClip(id) { return 'tune-' + (id || 'falling'); }
 
     /* the browser's own English voice, when it has one */
     var voice = null;
@@ -441,29 +407,6 @@
     /* ============================================================
        2. The vocal tract: eight places, one moving tongue
        ============================================================ */
-    var FORMANT = {
-        'i:': [285, 2250, 3000], 'i': [400, 1920, 2600], 'e': [550, 1770, 2500],
-        'ae': [690, 1660, 2450], 'v': [620, 1200, 2400], 'o': [590, 920, 2350],
-        'u': [450, 1020, 2300], 'schwa': [500, 1500, 2400], 'a:': [750, 1050, 2350],
-        'o:': [450, 800, 2300], 'u:': [300, 870, 2250], 'er:': [500, 1350, 2350]
-    };
-    var DIPH = {
-        'ei': ['e', 'i'], 'ai': ['a:', 'i'], 'oi': ['o:', 'i'], 'au': ['a:', 'u'],
-        'eu': ['schwa', 'u'], 'ie': ['i', 'schwa'], 'ee': ['e', 'schwa'], 'ue': ['u', 'schwa']
-    };
-    function vowelSound(id, dur) {
-        if (!allowSound) return;
-        var c = ctx(); if (!c) return;
-        var t = c.currentTime + 0.04;
-        if (DIPH[id]) {
-            var a = FORMANT[DIPH[id][0]], b = FORMANT[DIPH[id][1]];
-            vowel(t, dur || 0.42, a[0], a[1], a[2], [b[0], b[1], b[2]]);
-        } else {
-            var f = FORMANT[id] || FORMANT.schwa;
-            vowel(t, dur || 0.36, f[0], f[1], f[2]);
-        }
-    }
-
     var tract = (function () {
         var host = $('#ph-tract');
         if (!host) return null;
@@ -690,9 +633,8 @@
         var slide = $('#ph-slide');
         if (slide) {
             slide.addEventListener('click', function () {
-                var a = FORMANT['i:'], b = FORMANT['u:'];
-                var c = ctx(); if (!c) return;
-                vowel(c.currentTime + 0.05, 1.1, a[0], a[1], a[2], [b[0], b[1], b[2]]);
+                playClip('vowel-i');
+                setTimeout(function () { playClip('vowel-u'); }, 760);
                 var t0 = performance.now();
                 function step() {
                     var p = Math.min(1, (performance.now() - t0) / 1100);
@@ -706,7 +648,7 @@
     })();
 
     /* ============================================================
-       5. Intonation: the line, the hum, the meaning
+       5. Intonation: the line, the sentence, the meaning
        ============================================================ */
     (function () {
         var host = $('#ph-contour');
@@ -778,7 +720,7 @@
                 currentTune = t.id;
                 chips.forEach(function (x) { x.classList.toggle('is-on', x === b); });
                 draw(); describe();
-                hum(pts, 1.5);
+                playClip(tuneClip(t.id));
             });
         });
         var TUNE_SAY = {
@@ -789,8 +731,7 @@
             level: 'I’d like a cup of tea.'
         };
         var currentTune = 'falling';
-        var playHum = $('#ph-play-hum'), playVoice = $('#ph-play-voice');
-        if (playHum) playHum.addEventListener('click', function () { hum(pts, 1.5); });
+        var playVoice = $('#ph-play-voice');
         if (playVoice) playVoice.addEventListener('click', function () { sayTune(TUNE_SAY[currentTune] || TUNE_SAY.falling); });
         var sayPair = $('#ph-say-pair');
         if (sayPair) sayPair.addEventListener('click', function () { saySeq(['You’re coming.', 'You’re coming?'], 0.94); });
@@ -807,9 +748,6 @@
                 var when = h('p', 'ph-p-sm');
                 when.innerHTML = '<b>Say it when:</b> ' + m.when;
                 var row = h('div', 'ph-tunes');
-                var btn = h('button', 'ph-btn', 'Hum it');
-                var tune = PH.tunes.filter(function (t) { return t.id === m.id; })[0];
-                btn.addEventListener('click', function () { if (tune) hum(tune.points, 1.2); });
                 var spoken = h('button', 'ph-btn', 'Say it');
                 var SAY4 = {
                     falling: 'You’re coming.',
@@ -817,8 +755,8 @@
                     fallrise: 'You’re coming, I hope.',
                     risefall: 'You’re coming!'
                 };
-                spoken.addEventListener('click', function () { sayTune(SAY4[m.id] || 'You’re coming.'); });
-                row.appendChild(btn); row.appendChild(spoken);
+                spoken.addEventListener('click', function () { playClip('meaning-' + m.id); });
+                row.appendChild(spoken);
                 card.appendChild(k); card.appendChild(lab); card.appendChild(says); card.appendChild(when); card.appendChild(row);
                 fourHost.appendChild(card);
             });
@@ -843,7 +781,6 @@
                         p.push([j / (n - 1), Math.min(0.9, y)]);
                     }
                     p.push([1, 0.9]);
-                    hum(p, 1.6);
                     var before = PH.stressWords.slice(0, i).map(function (x) { return x.w; }).join(' ');
                     var after = PH.stressWords.slice(i + 1).map(function (x) { return x.w; }).join(' ');
                     saySeq([before, sw.w, after ? after + '.' : ''].filter(function (x) { return x && x.trim(); }), 0.92);
@@ -866,8 +803,7 @@
                 b.addEventListener('click', function () {
                     $$('button', btns).forEach(function (x) { x.classList.toggle('is-on', x === b); });
                     setText(says, t[2]);
-                    hum(t[1], 1.3);
-                    sayTune(t[3], 0.92);
+                    playClip(t[0].indexOf('Falling') === 0 ? 'tag-falling' : 'tag-rising');
                 });
                 btns.appendChild(b);
             });
@@ -900,11 +836,9 @@
                 }
                 svg('path', { d: d, fill: 'none', stroke: '#6e55db', 'stroke-width': 3, 'stroke-linecap': 'round' }, s);
                 var row = h('div', 'ph-tunes');
-                var b = h('button', 'ph-btn', 'Hum it');
-                b.addEventListener('click', function () { hum(m.points, 1.4); });
                 var sp = h('button', 'ph-btn', 'Say it');
-                sp.addEventListener('click', function () { sayTune(m.id === 'sincere' ? 'Oh, brilliant!' : 'Oh, brilliant.', 0.9); });
-                row.appendChild(b); row.appendChild(sp);
+                sp.addEventListener('click', function () { playClip(m.id === 'sincere' ? 'sincere' : 'flat'); });
+                row.appendChild(sp);
                 card.appendChild(row);
                 host.appendChild(card);
             });
