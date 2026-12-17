@@ -477,23 +477,38 @@
 
         function setPlace(p, play) {
             current = p;
-            chips.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-place') === p.id); });
-            var cx = p.contact[0], cy = p.contact[1];
-            $$('[id^="ph-part-"]', document).forEach(function (el) {
-                var on = el.id === 'ph-part-' + p.part;
-                el.setAttribute('fill', on ? 'rgb(110 85 219 / .26)' : 'transparent');
-                el.setAttribute('stroke', on ? 'rgb(110 85 219 / .55)' : 'none');
-                el.setAttribute('stroke-width', on ? '1.4' : '0');
-            });
-            contact.setAttribute('cx', cx); contact.setAttribute('cy', cy);
-            contact.setAttribute('r', p.id === 'glottal' ? 8 : 6);
-            air.setAttribute('d', 'M185,340 C185,312 186,292 190,272 C196,248 212,226 ' + (cx - 16) + ',' + (cy + 8));
+            var cx = (p.contact && p.contact[0]) || 316;
+            var cy = (p.contact && p.contact[1]) || 204;
+            var part = p.part || 'tip';
+            /* the words first, so the panel is never left describing another place */
             setText(outName, p.en);
             setText(outAr, p.ar);
             setText(outSounds, p.sounds);
             setText(outActive, p.active);
-            setText(outPart, p.part.charAt(0).toUpperCase() + p.part.slice(1));
+            setText(outPart, part.charAt(0).toUpperCase() + part.slice(1));
             setText(outWhere, p.where);
+            /* then the drawing, which cannot take the words down with it */
+            try {
+                chips.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-place') === p.id); });
+                $$('[id^="ph-part-"]', document).forEach(function (el) {
+                    var on = el.id === 'ph-part-' + part;
+                    el.setAttribute('fill', on ? 'rgb(110 85 219 / .26)' : 'transparent');
+                    el.setAttribute('stroke', on ? 'rgb(110 85 219 / .55)' : 'none');
+                    el.setAttribute('stroke-width', on ? '1.4' : '0');
+                });
+                $$('[id^="ph-lbl-"]', document).forEach(function (el) {
+                    var on = el.id === 'ph-lbl-' + part;
+                    el.setAttribute('font-weight', on ? '700' : '400');
+                    el.setAttribute('fill', on ? '#4a35b8' : '#8a6f68');
+                });
+                if (contact) { contact.setAttribute('cx', cx); contact.setAttribute('cy', cy); contact.setAttribute('r', p.id === 'glottal' ? 8 : 6); }
+                if (air) {
+                    var dAir = (p.id === 'glottal')
+                        ? 'M128,380 C124,364 122,352 124,340 C124,334 126,330 126,326'
+                        : 'M128,380 C122,356 118,330 116,304 C114,278 116,252 122,230 C128,212 138,196 152,184 C170,168 200,158 240,156 C272,155 296,160 ' + (cx - 10) + ',' + (cy + 10);
+                    air.setAttribute('d', dAir);
+                }
+            } catch (e) {}
             if (play) playPlace(p);
         }
         function playPlace(p) {
@@ -511,6 +526,7 @@
                 if (p) setPlace(p, true);
             });
         });
+        setTimeout(function () { setPlace(current, false); }, 0);
         $$('[data-place-link]').forEach(function (b) {
             b.addEventListener('click', function () {
                 var p = PH.places.filter(function (x) { return x.id === b.getAttribute('data-place-link'); })[0];

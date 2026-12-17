@@ -157,68 +157,45 @@
       <div class="ph-grid2">
         <figure class="ph-figure">
           <div id="ph-tract">
-            <svg viewBox="0 0 420 380" role="img" aria-label="Side view of the head: the mouth inside the head, the tongue labelled with its five parts, and the place where the air is stopped">
-              <defs>
-                <linearGradient id="ph-tongue-grad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f6ded7"/>
-                  <stop offset="100%" stop-color="#e8c3ba"/>
-                </linearGradient>
-              </defs>
-              <!-- neck, behind the jaw -->
-              <path d="M148,246 L148,300 C148,320 214,320 214,300 L214,246 Z" fill="#fdf7ec" stroke="#3b2f2b" stroke-width="2.2"/>
-              <!-- the head, facing right -->
-              <path d="M96,150 C92,96 130,58 190,54 C246,50 292,80 306,120 C312,134 318,146 326,152 C336,160 344,168 344,174 C344,178 336,180 328,178 C322,177 320,180 320,184 L326,188 C328,192 324,196 318,196 L314,200 L320,204 C322,208 318,212 312,212 C314,222 308,230 298,234 C280,244 250,250 220,250 C180,250 140,240 120,220 C102,202 98,176 96,150 Z" fill="#fdf7ec" stroke="#3b2f2b" stroke-width="2.4" stroke-linejoin="round"/>
-              <!-- nasal cavity, light, never a dark fill -->
-              <path d="M318,150 C300,140 272,136 252,138 C260,150 282,156 302,158 Z" fill="#f6efe0" stroke="#cfc3a6" stroke-width="1.2"/>
-              <!-- hard palate, soft palate, uvula -->
-              <path d="M302,166 L234,152 C222,150 212,154 206,162" fill="none" stroke="#3b2f2b" stroke-width="2" stroke-linecap="round" opacity=".65"/>
-              <path d="M206,162 C202,170 198,178 194,186" fill="none" stroke="#3b2f2b" stroke-width="2" stroke-linecap="round" opacity=".65"/>
-              <!-- teeth -->
-              <rect x="298" y="168" width="12" height="9" rx="1.5" fill="#fffdf8" stroke="#3b2f2b" stroke-width="1.2"/>
-              <rect x="298" y="193" width="12" height="9" rx="1.5" fill="#fffdf8" stroke="#3b2f2b" stroke-width="1.2"/>
-              <!-- lips -->
-              <path d="M312,170 C320,166 328,168 330,172 C328,176 320,178 312,176 Z" fill="#e2a3ae" stroke="#b8747f" stroke-width="1.2"/>
-              <path d="M312,190 C320,188 328,190 330,194 C328,198 320,200 312,198 Z" fill="#e2a3ae" stroke="#b8747f" stroke-width="1.2"/>
-              <!-- pharynx and trachea -->
-              <path d="M166,238 C160,258 162,278 168,296" fill="none" stroke="#3b2f2b" stroke-width="1.8" opacity=".4"/>
-              <path d="M204,214 C206,240 206,262 204,286" fill="none" stroke="#3b2f2b" stroke-width="1.8" opacity=".4"/>
-              <path d="M172,306 L172,338 M198,306 L198,338" fill="none" stroke="#3b2f2b" stroke-width="1.6" opacity=".35"/>
-              <path d="M172,316 L198,316 M172,328 L198,328" fill="none" stroke="#3b2f2b" stroke-width="1.2" opacity=".25"/>
-              <ellipse cx="182" cy="368" rx="24" ry="10" fill="#f6efe0" stroke="#cfc3a6" stroke-width="1.2"/>
-              <!-- the vocal folds -->
-              <path id="ph-folds-mark" d="M176,296 L184,302 M196,296 L188,302" fill="none" stroke="#6e55db" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
-              <!-- the tongue, inside the mouth, nothing outside the head -->
-              <path id="ph-tongue" d="M162,234 C170,206 192,190 222,184 C252,178 286,182 300,190 C302,197 296,205 284,209 C256,217 220,223 190,231 C176,235 166,238 162,234 Z" fill="url(#ph-tongue-grad)" stroke="#c99a92" stroke-width="1.8" stroke-linejoin="round"/>
-              <!-- the five parts, each its own hotspot -->
-              <ellipse id="ph-part-tip" cx="292" cy="192" rx="13" ry="9" fill="transparent"/>
-              <ellipse id="ph-part-blade" cx="266" cy="188" rx="14" ry="10" fill="transparent"/>
-              <ellipse id="ph-part-front" cx="236" cy="187" rx="15" ry="11" fill="transparent"/>
-              <ellipse id="ph-part-back" cx="204" cy="193" rx="16" ry="12" fill="transparent"/>
-              <ellipse id="ph-part-root" cx="174" cy="214" rx="15" ry="14" fill="transparent"/>
-              <ellipse id="ph-part-lips" cx="321" cy="182" rx="12" ry="16" fill="transparent"/>
-              <ellipse id="ph-part-folds" cx="186" cy="299" rx="14" ry="10" fill="transparent"/>
-              <!-- leader lines and labels -->
-              <g font-family="'Instrument Sans',sans-serif" font-size="10" letter-spacing=".9" fill="#8d8799">
-                <path d="M318,214 L338,214" stroke="#cfc3a6" stroke-width="1"/>
-                <text x="344" y="218">LIPS</text>
-                <path d="M296,200 L322,238" stroke="#cfc3a6" stroke-width="1"/>
-                <text x="326" y="248">TIP</text>
-                <path d="M266,200 L282,272" stroke="#cfc3a6" stroke-width="1"/>
-                <text x="286" y="284">BLADE</text>
-                <path d="M236,202 L246,296" stroke="#cfc3a6" stroke-width="1"/>
-                <text x="248" y="308">FRONT</text>
-                <path d="M204,208 L200,328" stroke="#cfc3a6" stroke-width="1"/>
-                <text x="196" y="340">BACK</text>
-                <path d="M172,230 L120,306" stroke="#cfc3a6" stroke-width="1"/>
-                <text x="104" y="318">ROOT</text>
-                <path d="M186,306 L150,282" stroke="#cfc3a6" stroke-width="1"/>
-                <text x="84" y="276">FOLDS</text>
-                <path d="M252,140 L240,118" stroke="#cfc3a6" stroke-width="1"/>
-                <text x="168" y="112">NASAL CAVITY</text>
+            <svg viewBox="0 0 420 420" role="img" aria-label="Side view of the head as a sagittal section: one solid tongue fills the floor of the mouth from behind the lower lip to the pharynx, labelled tip, blade, front, back and root, under the palate with the lips and teeth in front">
+              <defs><linearGradient id="ph-tongue-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#efc7c0"/><stop offset="100%" stop-color="#d9978f"/></linearGradient></defs>
+              <path d="M250.0,0.0 C226.7,3.0 215.0,10.5 200.0,18.0 C185.0,25.5 172.0,34.7 160.0,45.0 C148.0,55.3 137.2,67.5 128.0,80.0 C118.8,92.5 111.0,105.8 105.0,120.0 C99.0,134.2 95.3,149.2 92.0,165.0 C88.7,180.8 87.0,197.5 85.0,215.0 C83.0,232.5 81.5,250.8 80.0,270.0 C78.5,289.2 77.3,305.0 76.0,330.0 C74.7,355.0 50.5,405.0 72.0,420.0 C93.5,435.0 182.0,424.7 205.0,420.0 C228.0,415.3 207.2,401.7 210.0,392.0 C212.8,382.3 216.2,371.5 222.0,362.0 C227.8,352.5 236.7,343.7 245.0,335.0 C253.3,326.3 262.8,317.8 272.0,310.0 C281.2,302.2 291.7,295.0 300.0,288.0 C308.3,281.0 316.0,274.3 322.0,268.0 C328.0,261.7 331.0,256.0 336.0,250.0 C341.0,244.0 348.3,238.3 352.0,232.0 C355.7,225.7 361.0,220.3 358.0,212.0 C355.0,203.7 334.3,192.0 334.0,182.0 C333.7,172.0 349.7,160.0 356.0,152.0 C362.3,144.0 366.7,140.0 372.0,134.0 C377.3,128.0 386.0,122.3 388.0,116.0 C390.0,109.7 387.0,103.0 384.0,96.0 C381.0,89.0 375.3,83.3 370.0,74.0 C364.7,64.7 357.0,52.3 352.0,40.0 C347.0,27.7 357.0,6.7 340.0,0.0 C323.0,-6.7 273.3,-3.0 250.0,0.0 Z" fill="#fcfaf3" stroke="#241d1d" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M330.0,140.0 C327.5,133.0 311.7,110.0 300.0,100.0 C288.3,90.0 274.2,84.3 260.0,80.0 C245.8,75.7 229.2,74.0 215.0,74.0 C200.8,74.0 186.7,76.3 175.0,80.0 C163.3,83.7 153.3,90.0 145.0,96.0 C136.7,102.0 125.8,110.3 125.0,116.0 C124.2,121.7 131.7,126.3 140.0,130.0 C148.3,133.7 161.7,136.0 175.0,138.0 C188.3,140.0 204.2,141.0 220.0,142.0 C235.8,143.0 254.2,144.0 270.0,144.0 C285.8,144.0 305.0,142.7 315.0,142.0 C325.0,141.3 332.5,147.0 330.0,140.0 Z" fill="#f2e9d6" stroke="#b9ab8c" stroke-width="1.4"/>
+              <path d="M146.0,184.0 C147.7,190.7 146.0,209.0 146.0,220.0 C146.0,231.0 145.3,238.3 146.0,250.0 C146.7,261.7 150.0,276.7 150.0,290.0 C150.0,303.3 147.7,318.3 146.0,330.0 C144.3,341.7 144.3,355.0 140.0,360.0 C135.7,365.0 123.7,366.7 120.0,360.0 C116.3,353.3 118.7,335.0 118.0,320.0 C117.3,305.0 116.0,286.7 116.0,270.0 C116.0,253.3 116.3,232.3 118.0,220.0 C119.7,207.7 123.0,202.7 126.0,196.0 C129.0,189.3 132.7,182.0 136.0,180.0 C139.3,178.0 144.3,177.3 146.0,184.0 Z" fill="#f2e9d6" stroke="#a97068" stroke-width="1.4" opacity=".95"/>
+              <path d="M340.0,140.0 C333.3,139.7 314.2,138.7 300.0,138.0 C285.8,137.3 269.2,136.0 255.0,136.0 C240.8,136.0 226.7,137.0 215.0,138.0 C203.3,139.0 193.2,140.0 185.0,142.0 C176.8,144.0 171.2,147.0 166.0,150.0 C160.8,153.0 157.0,156.3 154.0,160.0 C151.0,163.7 149.3,168.0 148.0,172.0 C146.7,176.0 146.3,182.0 146.0,184.0" fill="none" stroke="#241d1d" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+              <path d="M148.0,168.0 C146.7,169.0 144.2,172.3 143.0,176.0 C141.8,179.7 140.7,186.2 141.0,190.0 C141.3,193.8 143.3,197.7 145.0,199.0 C146.7,200.3 149.7,200.2 151.0,198.0 C152.3,195.8 153.0,190.7 153.0,186.0 C153.0,181.3 151.8,173.0 151.0,170.0 C150.2,167.0 149.3,167.0 148.0,168.0 Z" fill="#d9978f" stroke="#a97068" stroke-width="1.4"/>
+              <rect x="328" y="156" width="9" height="26" rx="2" fill="#fffdf8" stroke="#241d1d" stroke-width="1.6"/>
+              <rect x="324" y="192" width="9" height="21" rx="2" fill="#fffdf8" stroke="#241d1d" stroke-width="1.6"/>
+              <path d="M340.0,150.0 C342.0,147.7 347.0,144.0 350.0,144.0 C353.0,144.0 357.0,147.3 358.0,150.0 C359.0,152.7 358.0,157.7 356.0,160.0 C354.0,162.3 349.0,164.3 346.0,164.0 C343.0,163.7 339.0,160.3 338.0,158.0 C337.0,155.7 338.0,152.3 340.0,150.0 Z" fill="#d98f9b" stroke="#a8606c" stroke-width="1.6"/>
+              <path d="M338.0,208.0 C340.3,206.0 346.7,205.0 350.0,206.0 C353.3,207.0 357.0,211.0 358.0,214.0 C359.0,217.0 358.3,222.0 356.0,224.0 C353.7,226.0 347.3,227.0 344.0,226.0 C340.7,225.0 337.0,221.0 336.0,218.0 C335.0,215.0 335.7,210.0 338.0,208.0 Z" fill="#d98f9b" stroke="#a8606c" stroke-width="1.6"/>
+              <path d="M100,366 C92,380 92,396 100,406 C118,418 150,418 160,404 C166,394 164,378 156,366" fill="#f2e9d6" stroke="#241d1d" stroke-width="1.8" opacity=".95"/>
+              <path d="M110,374 L126,384 M142,374 L126,384" fill="none" stroke="#6e55db" stroke-width="2.4" stroke-linecap="round" opacity=".75" id="ph-folds-mark"/>
+              <path d="M106,410 L106,420 M152,410 L152,420" fill="none" stroke="#241d1d" stroke-width="1.6" opacity=".3"/>
+              <path id="ph-tongue" d="M312.0,176.0 C310.3,171.0 306.3,169.0 302.0,166.0 C297.7,163.0 292.0,160.0 286.0,158.0 C280.0,156.0 273.3,155.0 266.0,154.0 C258.7,153.0 250.0,152.3 242.0,152.0 C234.0,151.7 225.7,151.5 218.0,152.0 C210.3,152.5 203.0,153.7 196.0,155.0 C189.0,156.3 180.7,157.5 176.0,160.0 C171.3,162.5 171.0,166.3 168.0,170.0 C165.0,173.7 160.7,177.3 158.0,182.0 C155.3,186.7 153.3,191.3 152.0,198.0 C150.7,204.7 150.0,214.7 150.0,222.0 C150.0,229.3 151.3,237.0 152.0,242.0 C152.7,247.0 151.3,249.0 154.0,252.0 C156.7,255.0 162.3,257.7 168.0,260.0 C173.7,262.3 180.7,264.7 188.0,266.0 C195.3,267.3 203.7,268.0 212.0,268.0 C220.3,268.0 229.7,267.3 238.0,266.0 C246.3,264.7 254.7,262.7 262.0,260.0 C269.3,257.3 276.0,254.0 282.0,250.0 C288.0,246.0 293.7,241.7 298.0,236.0 C302.3,230.3 305.7,222.7 308.0,216.0 C310.3,209.3 311.3,202.7 312.0,196.0 C312.7,189.3 313.7,181.0 312.0,176.0 Z" fill="url(#ph-tongue-grad)" stroke="#a97068" stroke-width="2.2" stroke-linejoin="round"/>
+              <g font-family="'Instrument Sans',sans-serif" font-size="10" letter-spacing=".6" fill="#6b5b55" text-anchor="middle">
+                <ellipse id="ph-part-tip" cx="296" cy="198" rx="17" ry="18" fill="transparent"/>
+                <text id="ph-lbl-tip" x="296" y="202">TIP</text>
+                <ellipse id="ph-part-blade" cx="268" cy="176" rx="19" ry="17" fill="transparent"/>
+                <text id="ph-lbl-blade" x="268" y="180">BLADE</text>
+                <ellipse id="ph-part-front" cx="232" cy="166" rx="20" ry="16" fill="transparent"/>
+                <text id="ph-lbl-front" x="232" y="170">FRONT</text>
+                <ellipse id="ph-part-back" cx="192" cy="172" rx="19" ry="18" fill="transparent"/>
+                <text id="ph-lbl-back" x="192" y="176">BACK</text>
+                <ellipse id="ph-part-root" cx="156" cy="214" rx="16" ry="26" fill="transparent"/>
+                <text id="ph-lbl-root" x="156" y="218">ROOT</text>
               </g>
-              <!-- the place the air stops, and the way the air goes -->
-              <path id="ph-tract-air" d="M185,340 C185,320 185,308 186,300 C188,278 196,254 210,238 C226,220 250,206 280,196" fill="none" stroke="#6e55db" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" opacity="0"/>
-              <circle id="ph-contact" cx="292" cy="192" r="6" fill="#6e55db" opacity=".85"/>
+              <g font-family="'Instrument Sans',sans-serif" font-size="10" letter-spacing=".9" fill="#7a7186">
+                <ellipse id="ph-part-lips" cx="348" cy="184" rx="16" ry="28" fill="transparent"/>
+                <text x="394" y="196" text-anchor="middle">LIPS</text>
+                <path d="M376,194 L384,195" stroke="#cfc3a6" stroke-width="1"/>
+                <ellipse id="ph-part-folds" cx="126" cy="384" rx="34" ry="22" fill="transparent"/>
+                <text x="268" y="396" text-anchor="middle">VOCAL FOLDS</text>
+                <path d="M234,393 L164,386" stroke="#cfc3a6" stroke-width="1"/>
+                <text x="250" y="56" text-anchor="middle">NASAL CAVITY</text>
+                <path d="M250,60 L252,80" stroke="#cfc3a6" stroke-width="1"/>
+              </g>
+              <path id="ph-tract-air" d="M128,380 C122,356 118,330 116,304 C114,278 116,252 122,230 C128,212 138,196 152,184 C170,168 200,158 240,156 C272,155 296,160 310,178" fill="none" stroke="#6e55db" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" opacity="0"/>
+              <circle id="ph-contact" cx="320" cy="168" r="6" fill="#6e55db" opacity=".85"/>
             </svg>
           </div>
           <figcaption class="ph-cap" id="ph-place-where">The tip touches the ridge just behind the top teeth.</figcaption>
