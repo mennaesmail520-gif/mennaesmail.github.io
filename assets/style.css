@@ -105,17 +105,23 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px;
 }
 .brand{
-  display:grid;grid-template-columns:auto auto;align-items:baseline;column-gap:12px;
+  display:flex;align-items:center;gap:11px;
   color:var(--text);font-family:var(--font-display);font-size:1.1rem;letter-spacing:-.015em;
 }
 .brand:hover{color:var(--text)}
+/* the mark: the emblem on its own paper disc, so it holds up on the dark ground */
+.brand-mark{
+  width:38px;height:38px;flex:0 0 auto;display:block;border-radius:50%;
+  box-shadow:0 0 0 1px rgb(255 255 255 / .06),0 6px 18px -10px rgb(0 0 0 / .9);
+}
+.brand-txt{display:grid;grid-template-columns:auto auto;align-items:baseline;column-gap:12px}
 .brand-name{grid-column:1;grid-row:1;line-height:1.05;white-space:nowrap}
 .brand-full{
   grid-column:1;grid-row:2;font-family:var(--font-text);font-size:.52rem;font-weight:500;
   letter-spacing:.185em;text-transform:uppercase;color:var(--text-3);line-height:1.5;
   margin-top:3px;white-space:nowrap;
 }
-.brand-ar{grid-column:2;grid-row:1/3;align-self:center;font-family:var(--font-arabic);font-size:.95rem;color:var(--text-3);letter-spacing:0}
+.brand-ar{grid-column:2;grid-row:1/3;align-self:center;font-family:var(--font-arabic);font-size:.95rem;color:var(--text-3);letter-spacing:0;white-space:nowrap}
 .site-nav{display:flex;align-items:center;gap:clamp(16px,2.3vw,30px)}
 .site-nav a{
   position:relative;font-family:var(--font-text);font-size:.71rem;font-weight:500;
@@ -396,12 +402,22 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
 }
 
 
-/* seven labels in the header: from 860 to about 1120 they need to sit tighter
+/* seven labels and the mark: from 860 to about 1180 they need to sit tighter
    so the masthead stays on one line */
-@media (min-width:860px) and (max-width:1139px){
-  .site-head-in{gap:14px}
-  .site-nav{gap:clamp(10px,1.5vw,20px)}
+@media (min-width:860px) and (max-width:1199px){
+  .site-head-in{gap:12px;padding-inline:clamp(18px,3.4vw,40px)}
+  .site-nav{gap:clamp(10px,1.4vw,18px)}
   .site-nav a{font-size:.64rem;letter-spacing:.1em}
+  .site-nav .ico{display:none}
+  .brand{gap:9px}
+  .brand-mark{width:34px;height:34px}
+}
+/* below about 960 the Arabic name would break across two lines and the row
+   runs out of room, so it steps aside until there is space for it again */
+@media (min-width:860px) and (max-width:959px){
+  .site-nav{gap:10px}
+  .site-nav a{font-size:.6rem;letter-spacing:.08em}
+  .brand-ar{display:none}
 }
 
 /* ---------- responsive ---------- */
@@ -409,6 +425,11 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   .site-nav{display:none}
   .menu-btn{display:inline-flex}
   .brand-ar{display:none}
+  .brand{gap:8px}
+  .brand-mark{width:30px;height:30px}
+  .brand-txt{column-gap:0}
+  .site-head-in{gap:12px}
+
   .section{grid-template-columns:1fr;gap:14px;padding-block:clamp(28px,6.5vw,42px)}
   .section-head{position:static;grid-column:1;display:flex;align-items:baseline;gap:14px}
   .section-head .n{margin:0}
@@ -419,6 +440,26 @@ hr{border:0;border-top:1px solid var(--line);margin:0}
   .search-go{flex:0 0 auto}
   .foot-top{flex-direction:column;align-items:flex-start}
   .button{padding:13px 18px}
+}
+@media (max-width:430px){
+  .site-head-in{column-gap:8px;padding-inline:14px}
+  .brand{gap:7px}
+  .brand-mark{width:28px;height:28px}
+  .brand{font-size:1rem}
+  .brand-full{letter-spacing:.15em}
+  .menu-btn{padding:9px 11px}
+}
+@media (max-width:389px){
+  .brand-full{display:none}
+  .brand{font-size:.95rem}
+  .brand-mark{width:26px;height:26px}
+  .menu-btn{padding:9px 10px}
+}
+/* the widest screens: the mark sits beside the name, so the nav breathes a little less.
+   search.js writes its own gap for the search state, hence the extra weight here. */
+@media (min-width:1200px){
+  .site-nav{gap:clamp(12px,1.3vw,18px)}
+  html .site-head-in.has-search .site-nav{gap:14px}
 }
 @media (min-width:860px){
   .index-overlay{display:none!important}
