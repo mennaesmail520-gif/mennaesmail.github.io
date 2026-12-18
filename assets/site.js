@@ -87,6 +87,8 @@
      visitors       one per browser, ever
      visits         one per page opened here
      d-YYYY-MM-DD   one per page opened that day, so the last seven can be read
+     bot-devices    the same two counts for automated browsers, kept apart so
+     bot-visits     the numbers above stay people only
    Menna's own browsers are left out: she opens /?me=1 once on each device.
 
    The service is free and sometimes slow, so the last good numbers are kept in
@@ -109,6 +111,28 @@
   const RETRY = 700;                  /* then wait this long and ask once more */
   const QUIET = 1500;                 /* mark the number stale after this */
 
+  /* An automated browser must never move the people numbers. A check made by an
+     agent writes to its own pair of keys, bot-devices and bot-visits, and the
+     panel shows those on one quiet line. Only strong signals count here, so a
+     real visitor is never mistaken for a check. */
+  const BOT_VISITS = 'bot-visits';
+  const BOT_DEVICES = 'bot-devices';
+  const BOT_SEEN = 'mi.visits.bot';   /* this browser is a check, counted once */
+  const looksAutomated = () => {
+    try {
+      if (navigator.webdriver === true) return true;
+      if (/headless|instinct/i.test(String(navigator.userAgent || ''))) return true;
+      const el = document.documentElement;
+      if (el && el.getAttribute('webdriver')) return true;
+      if (document.body && document.body.getAttribute('webdriver')) return true;
+      const w = window;
+      return !!(w.__playwright || w.__puppeteer_evaluation_script__ || w.__webdriver_evaluate ||
+        w.__selenium_evaluate || w.__driver_evaluate || w.__fxdriver_evaluate || w.callPhantom ||
+        w._phantom || w.__nightmare || w.Cypress || w._Selenium_IDE_Recorder);
+    } catch (e) { return false; }
+  };
+  const automated = looksAutomated();
+
   const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const drop = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
@@ -130,12 +154,15 @@
 
   const isSelf = read(SELF) === '1' || hasCookie('mi_self');
   const counted = read(SEEN) === '1';
+  const botCounted = read(BOT_SEEN) === '1';
   const head = document.querySelector('.site-head-in');
   if (!head) return;
 
-  /* this browser's own tally, kept here rather than asked for */
-  const mine = (Number(read(MINE)) || 0) + 1;
-  write(MINE, String(mine));
+  /* this browser's own tally, kept here rather than asked for. A check does
+     not move it, so "This device" stays the count of pages a person opened. */
+  const mineBefore = Number(read(MINE)) || 0;
+  const mine = automated ? mineBefore : mineBefore + 1;
+  if (!automated) write(MINE, String(mine));
 
   /* the last numbers this browser saw, so something is on screen at once */
   let memo = { days: {} };
@@ -214,6 +241,9 @@
     '.visit-row dt{margin:0;font-family:var(--font-text,system-ui,sans-serif);font-size:.76rem;color:var(--text-3,#8b8797)}',
     '.visit-row dd{margin:0;font-family:var(--font-text,system-ui,sans-serif);font-size:.92rem;font-weight:500;',
     'color:var(--text,#edebf2);font-variant-numeric:tabular-nums}',
+    '.visit-bots{margin:12px 0 0;font-family:var(--font-text,system-ui,sans-serif);font-size:.65rem;',
+    'line-height:1.5;color:var(--text-3,#8b8797)}',
+    '.visit-bots[hidden]{display:none}',
     '.visit-chart{display:flex;align-items:flex-end;gap:6px;height:44px;margin:15px 0 0;border-bottom:1px solid var(--line-soft,#1b1b21)}',
     '.visit-chart[hidden],.visit-days[hidden]{display:none}',
     '.visit-col{flex:1;display:flex;align-items:flex-end;height:100%}',
@@ -251,6 +281,7 @@
         '<div class="visit-row" data-row="avg"><dt>Visits per device</dt><dd>0</dd></div>' +
         '<div class="visit-row" data-row="mine"><dt>This device</dt><dd>0</dd></div>' +
       '</dl>' +
+      '<p class="visit-bots" hidden></p>' +
       '<div class="visit-chart" aria-hidden="true"></div>' +
       '<div class="visit-days" aria-hidden="true"></div>' +
       '<p class="visit-again" hidden>Showing the last numbers saved on this device.</p>' +
@@ -265,6 +296,7 @@
   const daysRow = wrap.querySelector('.visit-days');
   const off = wrap.querySelector('.visit-off');
   const again = wrap.querySelector('.visit-again');
+  const bots = wrap.querySelector('.visit-bots');
   const rows = {};
   wrap.querySelectorAll('.visit-row').forEach((r) => { rows[r.getAttribute('data-row')] = r; });
 
@@ -315,9 +347,23 @@
 
   /* numbers this page load already learned, so the panel need not ask again */
   const known = {};
+  /* the last Instinct numbers this page learned, kept in memory only */
+  const botSeen = { dev: null, vis: null };
 
-  /* the per-visit writes: two requests, fired and forgotten */
-  if (!isSelf) {
+  /* the per-visit writes: two requests, fired and forgotten. A check writes to
+     its own pair of keys instead, and never to a day, so the people numbers and
+     the seven-day chart only move when a person opens the page. */
+  if (!isSelf && automated) {
+    ask(BOT_VISITS, 'hit', 1).then((n) => { if (n !== null) botSeen.vis = n; });
+    let botDevices;
+    if (botCounted) {
+      botDevices = ask(BOT_DEVICES, 'get', 2);
+    } else {
+      write(BOT_SEEN, '1');
+      botDevices = ask(BOT_DEVICES, 'hit', 1);
+    }
+    botDevices.then((n) => { if (n !== null) botSeen.dev = n; });
+  } else if (!isSelf) {
     const todayKey = dayKey(new Date());
     ask(VISITS, 'hit', 1).then((n) => { if (n !== null) known.vis = n; });
     ask(todayKey, 'hit', 1).then((n) => { if (n !== null) { known.today = n; known.todayKey = todayKey; } });
@@ -325,7 +371,7 @@
 
   /* the number on the eye is the device count */
   let devices;
-  if (!isSelf && !counted) {
+  if (!isSelf && !automated && !counted) {
     write(SEEN, '1');
     devices = ask(DEVICES, 'hit', 1).then((n) => { if (n !== null) { memo.dev = n; save(); } return n; });
   } else {
@@ -344,7 +390,9 @@
   const fromMemo = () => ({
     dev: seen(memo.dev) ? memo.dev : null,
     vis: seen(memo.vis) ? memo.vis : null,
-    days: keys.map((x) => (seen(memo.days[x.k]) ? memo.days[x.k] : null))
+    days: keys.map((x) => (seen(memo.days[x.k]) ? memo.days[x.k] : null)),
+    bdev: botSeen.dev,
+    bvis: botSeen.vis
   });
 
   let at = 0;
@@ -354,9 +402,16 @@
     const out = await Promise.all([
       known.dev === undefined ? ask(DEVICES, 'get', 2) : known.dev,
       known.vis === undefined ? ask(VISITS, 'get', 2) : known.vis
-    ].concat(keys.map((x) => (known.todayKey === x.k ? known.today : ask(x.k, 'get', 2)))));
+    ].concat(
+      keys.map((x) => (known.todayKey === x.k ? known.today : ask(x.k, 'get', 2))),
+      [botSeen.dev === null ? ask(BOT_DEVICES, 'get', 2) : botSeen.dev,
+       botSeen.vis === null ? ask(BOT_VISITS, 'get', 2) : botSeen.vis]
+    ));
     if (out.every((v) => v === null)) throw new Error('no answer');
-    cache = { dev: out[0], vis: out[1], days: out.slice(2) };
+    const end = out.length;
+    cache = { dev: out[0], vis: out[1], days: out.slice(2, end - 2), bdev: out[end - 2], bvis: out[end - 1] };
+    if (seen(cache.bdev)) botSeen.dev = cache.bdev;
+    if (seen(cache.bvis)) botSeen.vis = cache.bvis;
     at = Date.now();
     if (cache.dev !== null) memo.dev = cache.dev;
     if (cache.vis !== null) memo.vis = cache.vis;
@@ -370,6 +425,19 @@
     put('vis', d.vis === null ? null : d.vis.toLocaleString('en-GB'));
     put('avg', d.dev === null || d.vis === null ? null : (d.dev > 0 ? (d.vis / d.dev).toFixed(1) : '0'));
     put('mine', mine.toLocaleString('en-GB'));
+
+    /* the checks, on one quiet line, never mixed into the numbers above */
+    const bdev = seen(d.bdev) ? d.bdev : botSeen.dev;
+    const bvis = seen(d.bvis) ? d.bvis : botSeen.vis;
+    if (!seen(bdev) && !seen(bvis)) {
+      bots.hidden = true;
+    } else {
+      const count = (v) => (seen(v) ? v.toLocaleString('en-GB') : '\u2013');
+      bots.hidden = false;
+      bots.textContent = 'From Instinct (not counted): ' +
+        count(bdev) + (bdev === 1 ? ' device, ' : ' devices, ') +
+        count(bvis) + (bvis === 1 ? ' visit.' : ' visits.');
+    }
 
     const vals = d.days.map((v) => (v === null ? 0 : v));
     const top = Math.max(1, Math.max.apply(null, vals));
