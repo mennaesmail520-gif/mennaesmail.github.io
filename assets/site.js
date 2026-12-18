@@ -84,11 +84,12 @@
 
 /* ---------- visitors: the numbers behind the eye ----------
    The counts live on abacus.jasoncameron.dev (free, no signup, no account):
-     visitors       one per browser, ever
-     visits         one per page opened here
-     d-YYYY-MM-DD   one per page opened that day, so the last seven can be read
-     bot-devices    the same two counts for automated browsers, kept apart so
-     bot-visits     the numbers above stay people only
+     visitors-rN    one per browser, ever
+     visits-rN      one per page opened here
+     d-rN-YYYY-MM-DD  one per page opened that day, so the last seven can be read
+     bot-devices-rN the same two counts for automated browsers, kept apart so
+     bot-visits-rN  the numbers above stay people only
+   The rN is a generation: bumping it starts every number again at zero.
    Menna's own browsers are left out: she opens /?me=1 once on each device.
 
    The service is free and sometimes slow, so the last good numbers are kept in
@@ -99,12 +100,22 @@
 (() => {
   const API = 'https://abacus.jasoncameron.dev';
   const NS = 'mennaesmail520-gif.github.io';
-  const DEVICES = 'visitors';
-  const VISITS = 'visits';
-  const SELF = 'mi.visits.self';      /* this browser is Menna's */
-  const SEEN = 'mi.visits.counted';   /* this browser is in the device count */
-  const MINE = 'mi.visits.mine';      /* pages opened on this browser */
-  const LAST = 'mi.visits.last';      /* the last numbers this browser saw */
+  /* A counter cannot be reset on the service: a key made by a hit has no admin
+     key, and /set and /reset are refused without one. So starting over means new
+     key names, and this one word is the switch. Bump it and every number begins
+     again at zero. The browser's own flags carry it too, so each browser counts
+     as one device again under the new names; ?me=1 does not, because her own
+     browsers must stay out of the count either way. */
+  const GEN = 'r2';
+  const DEVICES = 'visitors-' + GEN;
+  const VISITS = 'visits-' + GEN;
+  const BOT_VISITS = 'bot-visits-' + GEN;
+  const BOT_DEVICES = 'bot-devices-' + GEN;
+  const SELF = 'mi.visits.self';              /* this browser is Menna's */
+  const SEEN = 'mi.visits.counted.' + GEN;    /* this browser is in the device count */
+  const BOT_SEEN = 'mi.visits.bot.' + GEN;    /* this browser is a check, counted once */
+  const MINE = 'mi.visits.mine';              /* pages opened on this browser */
+  const LAST = 'mi.visits.last.' + GEN;       /* the last numbers this browser saw */
   const YEAR = 31536000;
   const CACHE = 60000;
   const WAIT = 4000;                  /* one request may take this long */
@@ -115,9 +126,6 @@
      agent writes to its own pair of keys, bot-devices and bot-visits, and the
      panel shows those on one quiet line. Only strong signals count here, so a
      real visitor is never mistaken for a check. */
-  const BOT_VISITS = 'bot-visits';
-  const BOT_DEVICES = 'bot-devices';
-  const BOT_SEEN = 'mi.visits.bot';   /* this browser is a check, counted once */
   const looksAutomated = () => {
     try {
       if (navigator.webdriver === true) return true;
@@ -179,7 +187,7 @@
   const seen = (v) => typeof v === 'number' && isFinite(v);
 
   const two = (n) => (n < 10 ? '0' + n : String(n));
-  const dayKey = (d) => 'd-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+  const dayKey = (d) => 'd-' + GEN + '-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
 
   /* one request. {ok:true,n} is an answer, ok:false means no answer at all. */
   const once = async (key, mode) => {
@@ -490,4 +498,15 @@
   document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) close(); });
   window.addEventListener('resize', () => { if (!panel.hidden) place(); });
+})();
+
+/* Site search: the index first, then the magnifier that reads it. */
+(() => {
+  const add = (src, next) => {
+    const s = document.createElement('script');
+    s.src = src;
+    if (next) s.onload = next;
+    document.head.appendChild(s);
+  };
+  add('/assets/search-index.js', () => add('/assets/search.js'));
 })();
