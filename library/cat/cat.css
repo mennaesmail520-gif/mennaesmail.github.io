@@ -1,0 +1,146 @@
+/* CAT Tools: the section block the Library build carries, then the page's own search. */
+.cat-note {
+    margin: 12px 0 0;
+    max-width: 64ch;
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid var(--cs-accent-line);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--cs-secondary);
+}
+.cat-part-block, .cat-glance, .cat-choose { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.cat-part {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font: 400 clamp(20px, 3vw, 25px)/1.15 var(--ds-font-display);
+    letter-spacing: -0.02em;
+}
+.cat-part-line {
+    max-width: 62ch;
+    font: 400 15px/1.5 var(--ds-font-text);
+    letter-spacing: 0;
+    color: var(--cs-secondary);
+}
+.cat-facts { margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.cat-fact { padding: 12px 14px; border: 1px solid var(--ds-hairline); border-radius: 12px; background: #fff; }
+.cat-fact dt {
+    margin: 0 0 5px;
+    font: 600 11px/1 var(--ds-font-text);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cs-accent-ink);
+}
+.cat-fact dd { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--cs-ink); }
+.cat-who { margin: 0; max-width: 62ch; font-size: 15.5px; line-height: 1.55; }
+.cat-who strong { font-weight: 600; }
+.cat-block { display: flex; flex-direction: column; gap: 8px; }
+/* The steps are numbered on purpose, so the list keeps its markers: a flex or
+   grid list drops them in Chrome, which is why this one stays block. */
+.cat-steps { margin: 0; padding-inline-start: 24px; list-style: decimal; }
+.cat-steps li { font-size: 15.5px; line-height: 1.55; padding-inline-start: 4px; }
+.cat-steps li + li { margin-top: 8px; }
+.cat-steps li::marker { color: var(--cs-accent-ink); font-weight: 600; }
+.cat-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.cat-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--ds-hairline);
+    background: #fff;
+    font: 600 12px/1.4 var(--ds-font-text);
+    color: var(--cs-secondary);
+    white-space: nowrap;
+}
+.cat-chip.is-free { color: #4a35b8; border-color: var(--cs-accent-line); background: var(--cs-accent-wash); }
+.cat-chip.is-freemium { color: #8a5a12; border-color: rgb(138 90 18 / 0.35); background: rgb(138 90 18 / 0.09); }
+.cat-chip.is-paid { color: #8f3a44; border-color: rgb(191 85 96 / 0.4); background: rgb(191 85 96 / 0.1); }
+.cat-chip.is-subs { color: var(--cs-ink); border-color: rgb(36 29 29 / 0.35); }
+/* The glance list moves focus to a lesson so a screen reader lands there. The
+   browser would draw its own rectangle around the whole lesson, so the ring is
+   taken off the container and left on the summary, which is the control. */
+.cat-page .cs-lecture:focus { outline: none; }
+.cat-glance-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.cat-glance-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 14px;
+    align-items: center;
+    padding: 11px 0;
+    border-top: 1px solid var(--ds-hairline);
+}
+.cat-glance-list li:last-child { border-bottom: 1px solid var(--ds-hairline); }
+.cat-glance-list a { font: 600 15.5px/1.3 var(--ds-font-text); color: var(--cs-accent-ink); text-underline-offset: 3px; }
+.cat-glance-list a:hover { color: var(--cs-ink); }
+.cat-glance-list a:focus-visible { outline: 2px solid var(--cs-accent-ink); outline-offset: 3px; border-radius: 4px; }
+.cat-paths { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+.cat-path {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 14px;
+    background: #fff;
+}
+.cat-path h4 { margin: 0; font: 600 17px/1.25 var(--ds-font-text); }
+.cat-path-line { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--cs-secondary); }
+.cat-picks { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.cat-picks li { display: flex; flex-direction: column; gap: 2px; padding-inline-start: 11px; border-inline-start: 2px solid var(--cs-accent-line); }
+.cat-pick-name { font: 600 14.5px/1.3 var(--ds-font-text); }
+.cat-pick-why { font-size: 14px; line-height: 1.5; color: var(--cs-secondary); }
+.cat-last {
+    margin: 0;
+    max-width: 64ch;
+    padding: 14px 16px;
+    border: 1px solid var(--cs-accent-line);
+    border-radius: 12px;
+    background: var(--cs-accent-wash);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--cs-ink);
+}
+@media (max-width: 560px) {
+    .cat-glance-list li { grid-template-columns: minmax(0, 1fr); }
+    .cat-facts { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+    .cat-chip { border-color: #999 !important; background: none !important; color: #000 !important; }
+    .cat-path, .cat-fact { break-inside: avoid; }
+}
+
+/* ---- the CAT Tools page: the same pieces as the Library, plus its own search ---- */
+.cat-page { max-width: 1040px; margin: 0 auto; padding: 4px 24px 72px; }
+.cat-back { margin: 20px 0 0; font-size: 14px; letter-spacing: .02em; }
+.cat-back a { color: var(--cs-accent-ink, #4a35b8); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.cat-search { margin: 22px 0 0; max-width: 620px; position: relative; }
+.cat-search-field { display: flex; align-items: center; gap: 8px; border: 1px solid var(--cs-rule, #e2dbca); border-radius: 10px; background: #fffdf8; padding: 9px 12px; }
+.cat-search-field:focus-within { border-color: var(--cs-accent, #6e55db); box-shadow: 0 0 0 3px rgb(110 85 219 / .16); }
+.cat-search-field svg { flex: none; color: var(--cs-secondary, #514746); }
+.cat-search input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--cs-ink, #241d1d); }
+.cat-search-results { list-style: none; margin: 8px 0 0; padding: 6px; border: 1px solid var(--cs-rule, #e2dbca); border-radius: 12px; background: #fffdf8; box-shadow: 0 18px 40px -28px rgb(36 29 29 / .45); }
+.cat-search-results li + li { border-top: 1px solid var(--cs-rule-soft, #efe8d7); }
+.cat-search-results button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 9px 10px; cursor: pointer; font: inherit; border-radius: 8px; }
+.cat-search-results button:hover, .cat-search-results button:focus-visible { background: var(--cs-wash, rgb(110 85 219 / .07)); outline: none; }
+.cat-search-label { display: block; font-weight: 600; color: var(--cs-ink, #241d1d); font-size: 15px; }
+.cat-search-meta { display: block; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--cs-secondary, #514746); margin-top: 2px; }
+.cat-search-why { display: block; font-size: 13.5px; color: var(--cs-secondary, #514746); margin-top: 4px; }
+.cat-search-empty { margin: 8px 0 0; font-size: 14px; color: var(--cs-secondary, #514746); }
+.cs-lecture, .cat-choose { scroll-margin-top: 96px; }
+.is-found { animation: cat-found 2s ease-out; }
+@keyframes cat-found { 0% { background: rgb(110 85 219 / .18); } 100% { background: transparent; } }
+@media (max-width: 620px) {
+  .cat-page { padding: 4px 16px 56px; }
+}
+
+/* The course page sits on the Library's own paper: cream behind, a paper sheet
+   for the lessons, the purple accent the Library uses. */
+.library-main { background: #f7f4ec; min-height: 60vh; padding-bottom: 8px; }
+.cat-page { background: #fcfaf3; color: #241d1d; max-width: 1000px; margin: 26px auto 56px; padding: 34px 40px 48px; border: 1px solid #e2dbca; border-radius: 3px; }
+.cat-back { max-width: 1000px; margin: 22px auto -12px; padding: 0 4px; }
+@media (max-width: 620px) {
+  .cat-page { margin: 14px 10px 40px; padding: 22px 16px 34px; }
+  .cat-back { margin: 16px auto -6px; padding: 0 14px; }
+}

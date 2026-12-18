@@ -1,0 +1,150 @@
+/* Confusable words: the section block the Library build carries, plus the
+   page's own sheet, contents list and source cards. The paper, the hairline
+   and the purple are the Library's, taken from .cat-page and from the tokens
+   the bundle sets on .cs-page. */
+
+.library-main { background: #f7f4ec; min-height: 60vh; padding-bottom: 8px; }
+
+.cw-page {
+    background: #fcfaf3;
+    color: #241d1d;
+    max-width: 1000px;
+    margin: 26px auto 56px;
+    padding: 34px 40px 48px;
+    border: 1px solid #e2dbca;
+    border-radius: 3px;
+    /* The bundle reads these two names but never defines them outside the
+       app card, so they are set here for the type the Library uses. */
+    --ds-font-display: var(--font-display);
+    --ds-font-text: var(--font-text);
+    --ds-hairline: #d9d2c0;
+    --ds-ink: #17141f;
+}
+.cw-back { max-width: 1000px; margin: 22px auto -12px; padding: 0 4px; font-size: 14px; letter-spacing: .02em; }
+.cw-back a { color: var(--cs-accent-ink); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.cw-back a:hover { color: var(--cs-ink); }
+
+.cw-note {
+    margin: 12px 0 0;
+    max-width: 64ch;
+    padding-inline-start: 12px;
+    border-inline-start: 2px solid var(--cs-accent-line);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--cs-secondary);
+}
+
+.cw-block { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.cw-part {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font: 400 clamp(20px, 3vw, 25px)/1.15 var(--ds-font-display);
+    letter-spacing: -0.02em;
+}
+.cw-part-line {
+    max-width: 62ch;
+    font: 400 15px/1.5 var(--ds-font-text);
+    letter-spacing: 0;
+    color: var(--cs-secondary);
+}
+
+/* ---- the words of a pair ---- */
+.cw-words { margin: 0; display: grid; gap: 14px; }
+.cw-word { padding-inline-start: 12px; border-inline-start: 2px solid var(--cs-accent-line); }
+.cw-word dt { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.cw-w { font: 600 17px/1.25 var(--ds-font-text); color: var(--ds-ink); }
+.cw-pos {
+    font: 600 10px/1 var(--ds-font-text);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--cs-secondary);
+    border: 1px solid var(--ds-hairline);
+    border-radius: 999px;
+    padding: 4px 7px 3px;
+    background: #fff;
+    white-space: nowrap;
+}
+.cw-word dd { margin: 0; }
+.cw-mean { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.cw-eg { margin: 6px 0 0; font: italic 400 15px/1.5 var(--font-read); color: #3c3946; }
+
+/* ---- the trap, and the sources an entry rests on ---- */
+.cw-trap {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--cs-accent-line);
+    border-radius: 10px;
+    background: var(--cs-accent-wash);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--cs-ink);
+}
+.cw-trap-t {
+    display: block;
+    margin-bottom: 5px;
+    font: 600 10px/1 var(--ds-font-text);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cs-accent-ink);
+}
+.cw-src { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 13.5px; color: var(--cs-secondary); }
+.cw-src-label { letter-spacing: .02em; }
+.cw-tag {
+    font: 600 11px/1 var(--ds-font-text);
+    letter-spacing: .06em;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 4px;
+    padding: 3px 6px;
+    background: #fff;
+    color: var(--cs-accent-ink);
+}
+
+/* ---- the three sources ---- */
+.cw-sources { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.cw-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 12px;
+    background: #fff;
+}
+.cw-card-eyebrow { margin: 0; font: 600 10px/1 var(--ds-font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--cs-accent-ink); }
+.cw-card h4 { margin: 0; font: 600 17px/1.25 var(--ds-font-text); color: var(--ds-ink); }
+.cw-by { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--cs-secondary); }
+.cw-good { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.cw-card-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--cs-secondary); }
+.cw-card a { margin-top: auto; padding-top: 4px; font-size: 14px; color: var(--cs-accent-ink); text-underline-offset: 3px; }
+.cw-card a:hover { color: var(--cs-ink); }
+
+/* ---- contents ---- */
+.cw-contents { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.cw-contents li { display: flex; gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--ds-hairline); }
+.cw-contents li:last-child { border-bottom: 1px solid var(--ds-hairline); }
+.cw-contents a { font: 600 15px/1.3 var(--ds-font-text); color: var(--cs-accent-ink); text-decoration: none; text-underline-offset: 3px; }
+.cw-contents a:hover { color: var(--cs-ink); text-decoration: underline; }
+.cw-contents a:focus-visible { outline: 2px solid var(--cs-accent-ink); outline-offset: 3px; border-radius: 4px; }
+.cw-contents-n { min-width: 20px; font: 500 11px/1 var(--ds-font-text); letter-spacing: .08em; color: var(--cs-secondary); }
+.cw-contents-part { margin: 14px 0 0; font: 600 11px/1 var(--ds-font-text); letter-spacing: .12em; text-transform: uppercase; color: var(--cs-secondary); }
+.cw-contents-part:first-child { margin-top: 0; }
+
+/* ---- closing ---- */
+.cw-close { margin: 0; max-width: 68ch; font-size: 15px; line-height: 1.6; }
+.cw-close + .cw-close { margin-top: 10px; }
+
+.cw-block, .cw-page .cs-lecture { scroll-margin-top: 96px; }
+
+@media (max-width: 620px) {
+    .cw-page { margin: 14px 10px 40px; padding: 22px 16px 34px; }
+    .cw-back { margin: 16px auto -6px; padding: 0 14px; }
+    .cw-sources { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+    .cw-page { border-color: #cfc7b4; }
+    .cw-card, .cw-trap { break-inside: avoid; }
+    .cw-tag, .cw-pos { border-color: #999; }
+}
