@@ -1,4 +1,0 @@
-Sound recordings: "Learn IPA - American English" series by Elise Linh learn English (YouTube),
-licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), as labeled by the uploader.
-Cut, normalised and packaged by github.com/vocamax/ipa-audios.
-Combined sounds (x, qu, ear, air, ure) were made by joining the above recordings.
