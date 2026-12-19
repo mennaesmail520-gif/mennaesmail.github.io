@@ -1,11 +1,15 @@
-The recorded sounds live here, one file per sound, with manifest.json listing
-which file is which. An empty manifest means the section synthesises every
-sound, which is how it shipped first.
+The sounds live here, one file per sound, with manifest.json listing which file
+is which. The keys are the sound ids used by phonics/data.js.
 
-To fill it: open /phonics/record/ on the phone, record each sound, keep it,
-then Export. Unzip the export into the site folder and push. It lands exactly
-here.
+Source: the "Learn IPA - American English" recordings by Elise Linh Learn
+English, licensed CC BY 3.0, cut and normalised by the ipa-audios project.
+See CREDITS.txt. The attribution is also printed on the phonics page itself,
+which the licence requires.
 
-The keys in manifest.json are the sound ids used by phonics/data.js:
-  s a t p i n m d g o c k ck e u r h b f l j v w x y z qu ch sh th ng
-  th-voiced ai ee igh oa oo-long oo-short ar or ur ow oi ear air ure er
+All 47 sounds are present. They are American English. The IPA on the page and
+the key words are British, so a few vowels sound American: o is closer to
+"ah", and ar, or and er carry the r.
+
+Menna's own British recordings of 43 of these sounds are kept separately and
+can replace any of them: open /phonics/record/ on the phone, record, keep,
+Export, unzip here, push.
