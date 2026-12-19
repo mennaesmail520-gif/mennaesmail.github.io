@@ -158,14 +158,83 @@
     o.start(t); o.stop(t + dur + 0.05);
   }
 
-  var RECORDED = {};   /* e.g. { s: 'sounds/s.mp3', a: 'sounds/a.mp3' } */
-  var clip = null;
+  /* ---------- recorded sounds ----------
+     A real recording always wins over the synthesised voice. Two places are
+     read, in this order:
+
+       1. phonics/sounds/manifest.json   the published set
+       2. this browser's own storage     what the recording page has kept
+
+     The second one means she hears her own voice on her own phone the moment
+     she keeps a take, before anything is published. If there is no manifest
+     and nothing kept, the page synthesises as before: a missing file is not
+     an error. */
+  var REC = {};          /* id -> object URL */
+  var player = null;
+
+  function addRec(id, url) { if (id && url) REC[id] = url; }
+
+  function loadManifest() {
+    if (!window.fetch) return;
+    try {
+      fetch('/phonics/sounds/manifest.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (m) {
+          if (!m) return;
+          var list = (m && m.sounds) || m;
+          Object.keys(list).forEach(function (id) { addRec(id, '/phonics/sounds/' + list[id]); });
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  function idb() {
+    return new Promise(function (res, rej) {
+      try {
+        var req = indexedDB.open('phonics-sounds', 1);
+        req.onupgradeneeded = function () {
+          if (!req.result.objectStoreNames.contains('files')) req.result.createObjectStore('files');
+        };
+        req.onsuccess = function () { res(req.result); };
+        req.onerror = function () { rej(req.error); };
+      } catch (e) { rej(e); }
+    });
+  }
+
+  function loadLocal() {
+    if (!window.indexedDB) return;
+    idb().then(function (db) {
+      var store = db.transaction('files', 'readonly').objectStore('files');
+      var keys = store.getAllKeys();
+      keys.onsuccess = function () {
+        keys.result.forEach(function (id) {
+          var got = store.get(id);
+          got.onsuccess = function () {
+            if (got.result) {
+              var blob = got.result.blob || got.result;
+              addRec(id, URL.createObjectURL(blob));
+            }
+          };
+        });
+      };
+    }).catch(function () {});
+  }
+
+  function playRecorded(url) {
+    try {
+      if (!player) { player = new Audio(); player.preload = 'auto'; }
+      player.pause();
+      player.src = url;
+      player.currentTime = 0;
+      var p = player.play();
+      if (p && p.catch) p.catch(function () {});
+      return true;
+    } catch (e) { return false; }
+  }
 
   function playSound(s) {
     if (!s || muted) return;
-    if (RECORDED[s.g]) {
-      try { if (clip) clip.pause(); clip = new Audio(RECORDED[s.g]); clip.play(); return; } catch (e) {}
-    }
+    if (REC[s.id] && playRecorded(REC[s.id])) return;
     var c = wake(); if (!c) return;
     var t = c.currentTime + 0.06;
     switch (s.kind) {
@@ -303,10 +372,16 @@
 
   function art(key) { return key && ART[key] ? ART[key] : ''; }
 
+  loadManifest();
+  loadLocal();
+
   window.PC = {
     D: D, ART: ART,
     segment: segment, spellingsAt: spellingsAt, soundFor: soundFor,
     play: playSound, chime: chime, say: say, stopVoice: stopVoice,
+    hasRecording: function (s) { return !!(s && REC[s.id]); },
+    reloadRecordings: function () { loadLocal(); },
+    recordings: REC,
     setMuted: function (m) { muted = m; if (m) stopVoice(); },
     isMuted: function () { return muted; },
     el: el, esc: esc, shuffle: shuffle, pick: pick, store: store,

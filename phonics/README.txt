@@ -84,6 +84,20 @@ What is deliberately left for later
 
 Your voice on the sounds
 ------------------------
+There is a recording page built for exactly this: open
+
+    https://mennaesmail520-gif.github.io/phonics/record/
+
+It lists every sound with the guidance for saying it cleanly, records, plays
+back, keeps or redoes, keeps everything in that browser across sittings, and
+exports one zip with a folder inside called phonics/sounds/. Unzip that into
+the site folder and push: the section plays your recordings instead of the
+browser voice, and any sound you have not recorded falls back on its own.
+
+A ready-made set works too: the same page takes uploaded files, named after the
+sound (s.wav, sh.wav, ai.wav, oo-long.wav, th-voiced.wav).
+
+If you would rather do it by hand, the old way still works:
 The sounds are made in the browser, the same way the Library's phonetics page
 makes them: filtered noise for the sounds that hiss, a buzz for the voice, and
 three moving resonances for the vowels. Real words and sentences are spoken by
