@@ -232,7 +232,10 @@
     'transition:border-color .25s var(--ease,ease),color .25s var(--ease,ease)}',
     '.visit-eye:hover,.visit-eye:focus-visible,.visit-eye[aria-expanded="true"]{border-color:#35353f;color:var(--text,#edebf2)}',
     '.visit-eye .ico{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}',
-    '.visit-eye-n{min-width:1ch;text-align:center}',
+    '.visit-eye-txt{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1}',
+    '.visit-eye-n{min-width:1ch;text-align:center;font-size:.74rem}',
+    '.visit-eye-l{font-size:.42rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3,#8b8797);',
+    'font-weight:500;line-height:1}',
     '.visit-eye.is-stale{border-color:#26262d}',
     '.visit-eye.is-stale .visit-eye-n{color:var(--text-3,#8b8797)}',
     '.visit-eye-dot{display:none;width:4px;height:4px;border-radius:50%;background:var(--purple-soft,#b9a7ff)}',
@@ -249,9 +252,15 @@
     '.visit-row dt{margin:0;font-family:var(--font-text,system-ui,sans-serif);font-size:.76rem;color:var(--text-3,#8b8797)}',
     '.visit-row dd{margin:0;font-family:var(--font-text,system-ui,sans-serif);font-size:.92rem;font-weight:500;',
     'color:var(--text,#edebf2);font-variant-numeric:tabular-nums}',
-    '.visit-bots{margin:12px 0 0;font-family:var(--font-text,system-ui,sans-serif);font-size:.65rem;',
-    'line-height:1.5;color:var(--text-3,#8b8797)}',
-    '.visit-bots[hidden]{display:none}',
+    '.visit-group{margin:0}',
+    '.visit-group[hidden]{display:none}',
+    '.visit-group + .visit-group{margin-top:13px;padding-top:12px;border-top:1px solid var(--line-soft,#1b1b21)}',
+    '.visit-group-h{margin:0;display:flex;align-items:center;gap:7px;font-family:var(--font-text,system-ui,sans-serif);',
+    'font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-2,#b9b6c4)}',
+    '.visit-dot{width:6px;height:6px;border-radius:50%;background:var(--purple-soft,#b9a7ff);flex:none}',
+    '.visit-group.is-robots .visit-dot{background:#565463}',
+    '.visit-group-s{margin:5px 0 10px;font-family:var(--font-text,system-ui,sans-serif);font-size:.63rem;',
+    'line-height:1.45;color:var(--text-3,#8b8797)}',
     '.visit-chart{display:flex;align-items:flex-end;gap:6px;height:44px;margin:15px 0 0;border-bottom:1px solid var(--line-soft,#1b1b21)}',
     '.visit-chart[hidden],.visit-days[hidden]{display:none}',
     '.visit-col{flex:1;display:flex;align-items:flex-end;height:100%}',
@@ -268,7 +277,7 @@
     '.visit-again[hidden]{display:none}',
     '.visit-note{margin:12px 0 0;font-family:var(--font-text,system-ui,sans-serif);font-size:.65rem;line-height:1.55;',
     'color:var(--text-3,#8b8797)}',
-    '@media (max-width:420px){.site-head-in{gap:12px}.visit-eye{padding:8px 9px}}',
+    '@media (max-width:430px){.visit-eye .ico{display:none}.visit-eye{padding:8px 9px}.visit-eye-l{font-size:.4rem;letter-spacing:.1em}}',
     '@media print{.visit-wrap{display:none!important}}'
   ].join('');
 
@@ -279,22 +288,34 @@
       '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
         '<path d="M2.8 12s3.5-6.1 9.2-6.1S21.2 12 21.2 12s-3.5 6.1-9.2 6.1S2.8 12 2.8 12z"/>' +
         '<circle cx="12" cy="12" r="2.8"/>' +
-      '</svg><i class="visit-eye-dot" aria-hidden="true"></i><span class="visit-eye-n">&ndash;</span>' +
+      '</svg><i class="visit-eye-dot" aria-hidden="true"></i>' +
+      '<span class="visit-eye-txt"><span class="visit-eye-n">&ndash;</span><span class="visit-eye-l">People</span></span>' +
     '</button>' +
-    '<div class="visit-panel" id="visit-panel" role="dialog" aria-label="Visitor numbers" hidden>' +
-      '<p class="visit-h">Visitors</p>' +
-      '<dl class="visit-rows">' +
-        '<div class="visit-row" data-row="dev"><dt>Devices</dt><dd>0</dd></div>' +
-        '<div class="visit-row" data-row="vis"><dt>Visits</dt><dd>0</dd></div>' +
-        '<div class="visit-row" data-row="avg"><dt>Visits per device</dt><dd>0</dd></div>' +
-        '<div class="visit-row" data-row="mine"><dt>This device</dt><dd>0</dd></div>' +
-      '</dl>' +
-      '<p class="visit-bots" hidden></p>' +
-      '<div class="visit-chart" aria-hidden="true"></div>' +
-      '<div class="visit-days" aria-hidden="true"></div>' +
-      '<p class="visit-again" hidden>Showing the last numbers saved on this device.</p>' +
+    '<div class="visit-panel" id="visit-panel" role="dialog" aria-label="Who visited" hidden>' +
+      '<p class="visit-h">Who visited</p>' +
+      '<div class="visit-group is-people">' +
+        '<p class="visit-group-h"><i class="visit-dot" aria-hidden="true"></i><span>People</span></p>' +
+        '<p class="visit-group-s">Real visitors. Each browser counts once, however many pages it opens.</p>' +
+        '<dl class="visit-rows">' +
+          '<div class="visit-row" data-row="dev"><dt>Devices</dt><dd>0</dd></div>' +
+          '<div class="visit-row" data-row="vis"><dt>Pages opened</dt><dd>0</dd></div>' +
+          '<div class="visit-row" data-row="avg"><dt>Pages per device</dt><dd>0</dd></div>' +
+          '<div class="visit-row" data-row="mine"><dt>Pages on this browser</dt><dd>0</dd></div>' +
+        '</dl>' +
+        '<div class="visit-chart" aria-hidden="true"></div>' +
+        '<div class="visit-days" aria-hidden="true"></div>' +
+      '</div>' +
+      '<div class="visit-group is-robots" hidden>' +
+        '<p class="visit-group-h"><i class="visit-dot" aria-hidden="true"></i><span>Robots and checks</span></p>' +
+        '<p class="visit-group-s">Automated browsers: the checks Instinct runs on the site. Never added to the people above.</p>' +
+        '<dl class="visit-rows">' +
+          '<div class="visit-row" data-row="bdev"><dt>Devices</dt><dd>0</dd></div>' +
+          '<div class="visit-row" data-row="bvis"><dt>Pages opened</dt><dd>0</dd></div>' +
+        '</dl>' +
+      '</div>' +
+      '<p class="visit-again" hidden>Showing the last numbers saved on this browser.</p>' +
       '<p class="visit-off" hidden>Numbers are unavailable right now.</p>' +
-      '<p class="visit-note">A device is counted once; a visit is one page opened here. Not the number of people.</p>' +
+      '<p class="visit-note">The number beside the eye is the people count: one per browser, so one person on two browsers counts twice. Robots are never in it.</p>' +
     '</div>';
 
   const btn = wrap.querySelector('.visit-eye');
@@ -304,7 +325,7 @@
   const daysRow = wrap.querySelector('.visit-days');
   const off = wrap.querySelector('.visit-off');
   const again = wrap.querySelector('.visit-again');
-  const bots = wrap.querySelector('.visit-bots');
+  const bots = wrap.querySelector('.visit-group.is-robots');
   const rows = {};
   wrap.querySelectorAll('.visit-row').forEach((r) => { rows[r.getAttribute('data-row')] = r; });
 
@@ -341,13 +362,13 @@
   const show = (n) => {
     if (seen(n)) {
       num.textContent = n.toLocaleString('en-GB');
-      btn.setAttribute('aria-label', 'Visitor numbers, ' + num.textContent + ' devices');
+      btn.setAttribute('aria-label', 'Who visited: ' + num.textContent + ' people, counted by browser');
     } else {
       num.textContent = '\u2013';
-      btn.setAttribute('aria-label', 'Visitor numbers, not known yet');
+      btn.setAttribute('aria-label', 'Who visited: not known yet');
       btn.classList.add('is-stale');
     }
-    btn.title = 'Visitor numbers';
+    btn.title = 'Who visited';
   };
   const settled = () => { clearTimeout(quiet); btn.classList.remove('is-stale'); };
 
@@ -429,27 +450,34 @@
   };
 
   const paint = (d, stale) => {
-    put('dev', d.dev === null ? null : d.dev.toLocaleString('en-GB'));
-    put('vis', d.vis === null ? null : d.vis.toLocaleString('en-GB'));
-    put('avg', d.dev === null || d.vis === null ? null : (d.dev > 0 ? (d.vis / d.dev).toFixed(1) : '0'));
+    /* a number the service did not answer this time falls back to the last one
+       this browser saved, so the panel never tells half the story */
+    let saved = stale;
+    const keep = (fresh, old) => {
+      if (fresh !== null) return fresh;
+      if (seen(old)) { saved = true; return old; }
+      return null;
+    };
+    const dev = keep(d.dev, memo.dev);
+    const vis = keep(d.vis, memo.vis);
+    const days = d.days.map((v, i) => keep(v, memo.days[keys[i].k]));
+
+    put('dev', dev === null ? null : dev.toLocaleString('en-GB'));
+    put('vis', vis === null ? null : vis.toLocaleString('en-GB'));
+    put('avg', dev === null || vis === null ? null : (dev > 0 ? (vis / dev).toFixed(1) : '0'));
     put('mine', mine.toLocaleString('en-GB'));
 
-    /* the checks, on one quiet line, never mixed into the numbers above */
+    /* robots and checks: their own labelled group, never mixed into the people
+       numbers above and never added to the number on the eye */
     const bdev = seen(d.bdev) ? d.bdev : botSeen.dev;
     const bvis = seen(d.bvis) ? d.bvis : botSeen.vis;
-    if (!seen(bdev) && !seen(bvis)) {
-      bots.hidden = true;
-    } else {
-      const count = (v) => (seen(v) ? v.toLocaleString('en-GB') : '\u2013');
-      bots.hidden = false;
-      bots.textContent = 'From Instinct (not counted): ' +
-        count(bdev) + (bdev === 1 ? ' device, ' : ' devices, ') +
-        count(bvis) + (bvis === 1 ? ' visit.' : ' visits.');
-    }
+    bots.hidden = !seen(bdev) && !seen(bvis);
+    put('bdev', seen(bdev) ? bdev.toLocaleString('en-GB') : null);
+    put('bvis', seen(bvis) ? bvis.toLocaleString('en-GB') : null);
 
-    const vals = d.days.map((v) => (v === null ? 0 : v));
+    const vals = days.map((v) => (v === null ? 0 : v));
     const top = Math.max(1, Math.max.apply(null, vals));
-    const knownDays = d.days.some((v) => v !== null);
+    const knownDays = days.some((v) => v !== null);
     chart.hidden = !knownDays;
     daysRow.hidden = !knownDays;
     if (knownDays) {
@@ -460,9 +488,9 @@
         cols[i].day.textContent = labels[keys[i].d.getDay()];
       }
     }
-    const any = d.dev !== null || d.vis !== null || knownDays;
+    const any = dev !== null || vis !== null || knownDays;
     off.hidden = any;
-    again.hidden = !any || !stale;
+    again.hidden = !any || !saved;
   };
 
   /* sit under the eye on a wide screen, across the page on a phone */
