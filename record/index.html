@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record the sounds - phonics - Menna Ismail Abdelmoneam Elfiky</title>
+<meta name="description" content="Record the forty-four sounds of English for the phonics section: one sound at a time, with the guidance for saying each one cleanly, kept in this browser and exported as one file.">
+<meta name="author" content="Menna Ismail Abdelmoneam Elfiky">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f4ec">
+<link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon-180.png">
+<link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/phonics/phonics.css">
+<link rel="stylesheet" href="/phonics/record/record.css">
+</head>
+<body class="is-phonics">
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="brand" href="/"><img class="brand-mark" src="/assets/logo/mark-96.png" srcset="/assets/logo/mark-96.png 1x, /assets/logo/mark-192.png 2x" alt="" width="38" height="38" decoding="async"><span class="brand-txt"><span class="brand-name">Menna Ismail</span><span class="brand-full">Abdelmoneam Elfiky</span></span><span class="brand-ar" lang="ar" dir="rtl">منة إسماعيل</span></a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="/phonics/">Phonics</a><a href="/phonics/lessons/">The child's path</a><a href="/phonics/teach/">For the teacher</a>
+    </nav>
+    <button class="menu-btn" type="button" id="menu-open" aria-expanded="false" aria-controls="site-index">
+      <span class="bars" aria-hidden="true"><i></i><i></i></span>Index
+    </button>
+  </div>
+</header>
+
+<div class="index-overlay" id="site-index" hidden>
+  <div class="index-top">
+    <span class="brand"><span class="brand-name">Menna Ismail</span><span class="brand-full">Abdelmoneam Elfiky</span></span>
+    <button class="index-close" type="button" id="menu-close">Close</button>
+  </div>
+  <ul class="index-list">
+    <li><a href="/phonics/"><span class="n">01</span>Phonics for children</a></li>
+    <li><a href="/phonics/lessons/"><span class="n">02</span>The child's path</a></li>
+    <li><a href="/phonics/teach/"><span class="n">03</span>For the teacher</a></li>
+    <li><a href="/phonics/record/" aria-current="true"><span class="n">04</span>Record the sounds</a></li>
+  </ul>
+  <p class="index-foot"><a href="mailto:mennaesmail520@gmail.com">mennaesmail520@gmail.com</a></p>
+</div>
+
+<main class="ph-main">
+  <div class="ph-sheet ph-sheet--tight">
+
+    <header class="ph-hero">
+      <p class="ph-kicker">Phonics &middot; your voice</p>
+      <h1 class="ph-title">Record the sounds.</h1>
+      <p class="ph-lede">The browser's own voice says letter names, which is the one thing a phonics lesson cannot do. Your voice fixes it. Record each sound once, here, and the section plays you instead. There are forty-seven rows: the forty-four sounds, and three more for <i>x</i>, <i>qu</i> and <i>ck</i>, which are letters rather than sounds of their own.</p>
+
+      <ol class="rc-rules">
+        <li>Quiet room. Phone about a hand's width from your mouth, slightly to the side, not in front of it.</li>
+        <li>Say the sound once, on its own, with no vowel after it: <i>sss</i>, not <i>suh</i>. The guidance under each one tells you what the mouth does.</li>
+        <li>Hold the ones that can be held (<i>s</i>, <i>m</i>, <i>f</i>, <i>l</i>, <i>sh</i>, <i>ee</i>). The short ones (<i>t</i>, <i>p</i>, <i>b</i>, <i>d</i>, <i>k</i>, <i>g</i>) are one quick tap.</li>
+        <li>Tap Record, say it, tap Stop. Listen. If it is right, tap Keep it. If not, record again.</li>
+        <li>You do not have to do all of them at once. Everything kept stays in this browser until you clear it, so you can come back tomorrow.</li>
+      </ol>
+
+      <p class="ph-note">Everything is kept on this phone only, in this browser. Nothing is uploaded anywhere until you export and send it. Clearing the site data removes the recordings, so export when you are done.</p>
+    </header>
+
+    <section class="ph-sec">
+      <div class="ph-sec-head"><span class="ph-n">All</span><h2>The sounds</h2></div>
+      <p class="rc-count" id="rc-count">Nothing recorded yet.</p>
+      <ul class="rc-list" id="rc-list"></ul>
+    </section>
+
+    <section class="ph-sec">
+      <div class="ph-sec-head"><span class="ph-n">Set</span><h2>A whole set at once</h2></div>
+      <p>If you find a ready-made set instead, upload it here. The file names have to be the sound itself: <i>s.wav</i>, <i>sh.wav</i>, <i>ai.wav</i>, <i>oo-long.wav</i>, <i>th-voiced.wav</i>. Anything else is listed and left alone.</p>
+      <div class="ph-actions" style="justify-content:flex-start">
+        <button class="ph-btn" id="rc-upload-btn" type="button">Choose files</button>
+        <input type="file" id="rc-upload" accept="audio/*" multiple hidden>
+      </div>
+      <p class="rc-report" id="rc-report"></p>
+    </section>
+
+    <section class="ph-sec">
+      <div class="ph-sec-head"><span class="ph-n">Out</span><h2>Take them out of here</h2></div>
+      <p>One file with every sound you kept, named and listed, ready to drop into the site or to send me. The folder inside is <b>phonics/sounds/</b>, which is exactly where the section looks.</p>
+      <div class="ph-actions" style="justify-content:flex-start">
+        <button class="ph-btn ph-btn--go" id="rc-export" type="button">Export all the sounds</button>
+        <button class="ph-btn ph-btn--quiet" id="rc-clear" type="button">Clear everything</button>
+      </div>
+      <p class="rc-report" id="rc-export-note"></p>
+    </section>
+
+    <div class="rc-bar" id="rc-bar" hidden>
+      <span class="rc-bar-t" id="rc-bar-t"></span>
+      <button class="ph-btn ph-btn--go" id="rc-bar-export" type="button">Export</button>
+    </div>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div>
+        <p class="foot-name">Menna Ismail Abdelmoneam Elfiky</p>
+        <p class="foot-ar" lang="ar" dir="rtl">منة إسماعيل عبدالمنعم الفقي</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="/phonics/">Phonics</a></li>
+        <li><a href="/phonics/lessons/">The child's path</a></li>
+        <li><a href="mailto:mennaesmail520@gmail.com">Email</a></li>
+      </ul>
+    </div>
+    <div class="foot-rule"></div>
+    <p class="foot-note">This page needs the microphone. Nothing leaves this browser until you export.</p>
+    <p class="foot-note">The sound recordings are by Elise Linh Learn English, &ldquo;Learn IPA &ndash; American English&rdquo;, used under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, cut and normalised by the ipa-audios project. They are American English; the IPA and the key words on this page are British.</p>
+    <p class="foot-copy"><a href="/terms/">&copy; 2026 Menna Ismail Abdelmoneam Elfiky. All rights reserved.</a></p>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script src="/phonics/art.js" defer></script>
+<script src="/phonics/data.js" defer></script>
+<script src="/phonics/core.js" defer></script>
+<script src="/phonics/record/record.js" defer></script>
+</body>
+</html>

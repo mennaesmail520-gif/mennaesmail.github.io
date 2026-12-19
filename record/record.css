@@ -1,0 +1,66 @@
+/* The recording page: one row per sound, built for a phone held in one hand. */
+
+.rc-rules{margin:6px 0 14px;padding-left:20px;max-width:64ch}
+.rc-rules li{font-size:.95rem;line-height:1.62;color:var(--ph-ink2);margin-bottom:7px}
+.rc-rules i{font-style:italic;color:var(--ph-ink)}
+
+.rc-count{
+  font-family:var(--font-text);font-size:.82rem;color:var(--ph-ink3);
+  border-left:2px solid var(--ph-line-2);padding-left:12px;margin:0 0 14px;
+}
+.rc-count b{color:var(--ph-ink);font-weight:600}
+
+.rc-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rc-row{
+  background:var(--ph-card);border:1px solid var(--ph-line);border-radius:12px;
+  padding:12px 14px 12px;
+}
+.rc-row.is-saved{border-color:#bcd8c5;background:#fbfdfb}
+.rc-row.is-rec{border-color:#d9a3a0;background:#fdf6f5}
+.rc-row.is-pending{border-color:#d5caf6;background:#fbf8ff}
+
+.rc-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rc-g{font-family:var(--font-display);font-size:1.55rem;line-height:1;letter-spacing:-.01em;color:var(--ph-ink);min-width:1.4em}
+.rc-ipa{font-family:var(--font-text);font-size:.78rem;color:var(--ph-purple-ink)}
+.rc-key{font-family:var(--font-text);font-size:.78rem;color:var(--ph-ink3)}
+.rc-state{
+  margin-left:auto;font-family:var(--font-text);font-size:.6rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ph-ink3);
+  border:1px solid var(--ph-line);border-radius:999px;padding:3px 9px;line-height:1.2;white-space:nowrap;
+}
+.is-saved .rc-state{color:var(--ph-green);border-color:#bcd8c5;background:var(--ph-green-wash)}
+.is-rec .rc-state{color:var(--ph-red);border-color:#dfa9a4;background:var(--ph-red-wash)}
+.is-pending .rc-state{color:var(--ph-purple-ink);border-color:#d5caf6;background:var(--ph-purple-wash)}
+
+.rc-how{font-size:.9rem;line-height:1.55;color:var(--ph-ink2);margin:8px 0 10px;max-width:56ch}
+
+.rc-acts{display:flex;flex-wrap:wrap;gap:8px}
+.rc-btn{
+  min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ph-line-2);
+  background:var(--ph-card);color:var(--ph-ink);cursor:pointer;
+  font-family:var(--font-text);font-size:.85rem;font-weight:500;
+  display:inline-flex;align-items:center;gap:7px;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.rc-btn:hover{border-color:#c3b6ee}
+.rc-btn--rec{background:var(--ph-red);border-color:var(--ph-red);color:#fff}
+.rc-btn--rec:hover{background:#963b35;border-color:#963b35;color:#fff}
+.rc-btn--keep{background:var(--ph-green);border-color:var(--ph-green);color:#fff}
+.rc-btn--keep:hover{background:#245c3d;border-color:#245c3d;color:#fff}
+.rc-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rc-btn--rec svg{fill:currentColor;stroke:none}
+.rc-btn--keep svg{stroke:#fff}
+
+.rc-report{font-family:var(--font-text);font-size:.82rem;line-height:1.55;color:var(--ph-ink3);margin:10px 0 0;max-width:60ch}
+.rc-report b{color:var(--ph-ink)}
+
+/* the bar that follows the page on a phone */
+.rc-bar{
+  position:sticky;bottom:0;z-index:40;margin:18px -16px 0;
+  background:rgb(246 242 233 / .96);border-top:1px solid var(--ph-line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  padding:10px 16px;display:flex;align-items:center;gap:12px;
+}
+.rc-bar-t{font-family:var(--font-text);font-size:.76rem;color:var(--ph-ink3);flex:1}
+.rc-bar-t b{color:var(--ph-ink);font-weight:600;font-variant-numeric:tabular-nums}
+@media (min-width:720px){ .rc-bar{margin-inline:0;border-radius:12px;border:1px solid var(--ph-line)} }
